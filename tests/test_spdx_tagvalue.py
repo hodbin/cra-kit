@@ -36,3 +36,14 @@ def test_reads_packages_files_and_implicit_containment(tmp_path):
     assert a.purl == "pkg:generic/a@1.0"  # first one wins
     assert doc.contained_files("SPDXRef-a") == ["./x.c"]
     assert doc.contained_files("SPDXRef-b") == []
+
+
+def test_rejects_non_spdx2_documents(tmp_path):
+    import pytest
+
+    from cra_kit.detect.spdx_tagvalue import TagValueError
+
+    path = tmp_path / "doc.spdx"
+    path.write_text("SPDXVersion: SPDX-3.1\n")
+    with pytest.raises(TagValueError, match="spdx-version 2.3"):
+        read(path)

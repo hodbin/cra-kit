@@ -61,7 +61,8 @@ src/cra_kit/
   identity/purl.py  PURL derivation (CPE comes in M3, from a curated table only)
   sbom/spdx.py      internal model -> spdx-tools Document -> JSON
   i18n/{en,tr}.yaml user-facing messages
-schemas/            JSON Schemas (cra-components.yaml, later the questionnaire)
+schemas/            JSON Schemas (M2: cra-components.yaml; M4: questionnaire).
+                    Schema 0 of cra-components.yaml is validated in code.
 docs/reference/     official texts; the only source of requirements
 tests/
   conftest.py       network guard
@@ -79,8 +80,9 @@ the network. Running `west` is optional and never used in tests.
 - `west spdx` output (`<build>/spdx/*.spdx`, SPDX 2.3 tag-value); default
   build dir `build/`, or `--build-dir`. When present, only modules with at
   least one compiled file are listed, with identity from `modules-deps.spdx`.
-  The customer build needs `CONFIG_BUILD_OUTPUT_META=y` and
-  `west spdx --init` before `west build`.
+  The customer build needs `CONFIG_BUILD_OUTPUT_META=y`,
+  `west spdx --init` before `west build`, and `west spdx --spdx-version 2.3`
+  (the default in Zephyr 4.5; SPDX 3.x output is rejected with an error).
 - Resolved west manifest, used only when there is no build output:
   `west-resolved.yml` in the project directory, or `--west-manifest <file>`
   (produced with `west manifest --resolve`). Every project is then listed

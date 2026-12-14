@@ -10,6 +10,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from cra_kit.errors import CraKitError
+from cra_kit.i18n import t
+
+
+class TagValueError(CraKitError):
+    pass
+
 
 @dataclass
 class TVPackage:
@@ -61,7 +68,11 @@ def read(path: Path) -> TVDocument:
     package: TVPackage | None = None  # package whose fields are being read
     owner: str | None = None  # last package seen; files after it belong to it
     pending_name: tuple[str, str] | None = None  # ("package"|"file", name)
-    for tag, value in _pairs(path.read_text(encoding="utf-8")):
+    pairs = _pairs(path.read_text(encoding="utf-8"))
+    first = next(pairs, (None, None))
+    if first[0] != "SPDXVersion" or not first[1].startswith("SPDX-2."):
+        raise TagValueError(t("error_spdx_version", path=path, found=first[1] or "?"))
+    for tag, value in pairs:
         if tag == "PackageName":
             pending_name, package = ("package", value), None
         elif tag == "FileName":
