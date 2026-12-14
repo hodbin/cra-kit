@@ -78,3 +78,40 @@ def test_output_is_deterministic(run_sbom):
     second = run_sbom("b.json").read_bytes()
     assert first == second
     assert json.loads(first)["creationInfo"]["created"] == "2026-01-01T00:00:00Z"
+
+
+def test_edge_cases_produce_valid_spdx(tmp_path, monkeypatch):
+    """Unknown version, no supplier, no identity, LicenseRef: still valid and still listed."""
+    from cra_kit.model import Component, IdentitySource, Origin, Product, Project, Usage
+    from cra_kit.sbom.spdx import write_spdx_json
+
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", EPOCH)
+    project = Project(
+        project_type="test",
+        product=Product("p", "1", "M"),
+        components=[
+            Component(
+                name="no-version",
+                origin=Origin.CRA_COMPONENTS,
+                usage=Usage.USER_DECLARED,
+                identity_source=IdentitySource.NONE,
+                license_declared="LicenseRef-Vendor-Proprietary",
+            ),
+            Component(
+                name="no-version",
+                origin=Origin.CRA_COMPONENTS,
+                usage=Usage.USER_DECLARED,
+                identity_source=IdentitySource.NONE,
+            ),
+        ],
+    )
+    out = tmp_path / "edge.spdx.json"
+    write_spdx_json(project, out)
+    assert validate_full_spdx_document(parse_file(str(out))) == []
+    doc = json.loads(out.read_text())
+    components = [p for p in doc["packages"] if p["name"] == "no-version"]
+    assert len(components) == 2
+    assert all("versionInfo" not in p for p in components)
+    assert all("cra-kit:version=unknown" in p["comment"] for p in components)
+    assert len({p["SPDXID"] for p in components}) == 2
+    assert doc["hasExtractedLicensingInfos"][0]["licenseId"] == "LicenseRef-Vendor-Proprietary"

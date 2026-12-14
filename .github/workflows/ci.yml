@@ -50,6 +50,9 @@ jobs:
         run: |
           mkdir -p out
           cra-kit sbom tests/fixtures/zephyr-sample -o out/zephyr-sample.spdx.json
+          # Same project without build output (manifest-only mode).
+          cra-kit sbom tests/fixtures/zephyr-sample --build-dir /nonexistent \
+            -o out/zephyr-sample-manifest-only.spdx.json
       - name: Validate generated SBOMs
         run: tools/validate-spdx.sh out/*.spdx.json
       - uses: actions/upload-artifact@v4

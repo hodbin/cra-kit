@@ -56,6 +56,8 @@ src/cra_kit/
     __init__.py     project type detection and dispatch
     zephyr.py       resolved west manifest + `west spdx` output
     manifest.py     cra-components.yaml (first-class input for all types)
+    spdx_tagvalue.py  minimal reader for `west spdx` tag-value files (spdx-tools'
+                    full parser takes seconds per hundred files)
   identity/purl.py  PURL derivation (CPE comes in M3, from a curated table only)
   sbom/spdx.py      internal model -> spdx-tools Document -> JSON
   i18n/{en,tr}.yaml user-facing messages
@@ -76,7 +78,8 @@ the network. Running `west` is optional and never used in tests.
 - `cra-kit.yaml` (required): product name, version, manufacturer.
 - Resolved west manifest: `west-resolved.yml` in the project directory, or
   `--west-manifest <file>`. Produced with `west manifest --resolve`.
-- `west spdx` output in the build directory (`<build>/spdx/*.spdx`, SPDX 2.3
+- `west spdx` output in the build directory (the customer build needs
+  `CONFIG_BUILD_OUTPUT_META=y` and `west spdx --init` before `west build`) (`<build>/spdx/*.spdx`, SPDX 2.3
   tag-value), default build dir `build/`, or `--build-dir`. When present, only
   modules that the build actually used are listed; otherwise every manifest
   project is listed with status "declared in manifest, usage not verified".
@@ -103,8 +106,7 @@ pip install -e '.[dev]'
 pytest                       # all tests, no network
 ruff check . && ruff format --check .
 cra-kit sbom tests/fixtures/zephyr-sample -o /tmp/sbom.spdx.json
-tools/fetch-spdx-validator.sh          # downloads pinned tools-java jar
-java -jar .cache/tools-java/tools-java-*-jar-with-dependencies.jar Verify /tmp/sbom.spdx.json
+tools/validate-spdx.sh /tmp/sbom.spdx.json   # official validator (tools-java 2.0.7, pinned)
 ```
 
 Regenerating the recorded Zephyr outputs (needs network, west, host gcc):
