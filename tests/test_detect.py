@@ -3,9 +3,10 @@
 import shutil
 
 import pytest
-from helpers import FIXTURES, load_expected
 
 from cra_kit.detect import detect_project
+
+from helpers import FIXTURES, load_expected
 
 
 def test_zephyr_with_build_output():

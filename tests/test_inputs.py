@@ -1,6 +1,7 @@
 """cra-kit.yaml and cra-components.yaml loading."""
 
 import pytest
+
 from cra_kit.config import ConfigError, load_product
 from cra_kit.detect.manifest import ManifestError, load_components
 

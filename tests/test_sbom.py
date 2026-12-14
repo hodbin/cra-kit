@@ -3,12 +3,13 @@
 import json
 
 import pytest
-from helpers import FIXTURES, load_expected
 from spdx_tools.spdx.parser.parse_anything import parse_file
 from spdx_tools.spdx.validation.document_validator import validate_full_spdx_document
 from typer.testing import CliRunner
 
 from cra_kit.cli import app
+
+from helpers import FIXTURES, load_expected
 
 EPOCH = "1767225600"  # 2026-01-01T00:00:00Z
 
