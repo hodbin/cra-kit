@@ -76,13 +76,15 @@ the network. Running `west` is optional and never used in tests.
 
 ### Inputs read for a Zephyr project
 - `cra-kit.yaml` (required): product name, version, manufacturer.
-- Resolved west manifest: `west-resolved.yml` in the project directory, or
-  `--west-manifest <file>`. Produced with `west manifest --resolve`.
-- `west spdx` output in the build directory (the customer build needs
-  `CONFIG_BUILD_OUTPUT_META=y` and `west spdx --init` before `west build`) (`<build>/spdx/*.spdx`, SPDX 2.3
-  tag-value), default build dir `build/`, or `--build-dir`. When present, only
-  modules that the build actually used are listed; otherwise every manifest
-  project is listed with status "declared in manifest, usage not verified".
+- `west spdx` output (`<build>/spdx/*.spdx`, SPDX 2.3 tag-value); default
+  build dir `build/`, or `--build-dir`. When present, only modules with at
+  least one compiled file are listed, with identity from `modules-deps.spdx`.
+  The customer build needs `CONFIG_BUILD_OUTPUT_META=y` and
+  `west spdx --init` before `west build`.
+- Resolved west manifest, used only when there is no build output:
+  `west-resolved.yml` in the project directory, or `--west-manifest <file>`
+  (produced with `west manifest --resolve`). Every project is then listed
+  with status "declared in manifest, usage not verified".
 - `cra-components.yaml` (optional): components west cannot see (vendored code)
   and identity overrides.
 
