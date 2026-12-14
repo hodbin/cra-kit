@@ -1,0 +1,119 @@
+# cra-kit
+
+Command-line toolkit that helps small device manufacturers (5–50 person
+firmware teams, not security specialists) prepare evidence for the EU Cyber
+Resilience Act, Regulation (EU) 2024/2847 ("CRA").
+
+Commands (MVP):
+
+| Command | Milestone | What it does |
+|---|---|---|
+| `cra-kit sbom <project>` | M1 (Zephyr), M2 (CMake/FreeRTOS, Makefile) | Builds an SBOM (SPDX 2.3 JSON; CycloneDX later) from a firmware project |
+| `cra-kit vulns <sbom>` | M3 | Matches components with known vulnerabilities (OSV, then NVD, EUVD) |
+| `cra-kit assess` | M4 | Scope and gap questionnaire defined in YAML (interactive or from file) |
+| `cra-kit report` | M5 | Turns the three outputs into one report, tr and en, Markdown and PDF |
+
+Out of scope: web UI, binary analysis, multi-product dashboard, automatic
+notification to authorities, user accounts, databases.
+
+## Hard rules
+
+1. **No legal interpretation.** Requirements come only from the official texts
+   in `docs/reference/` (see its README). Every questionnaire item and report
+   line carries its source Article or Annex point (e.g. `Annex I, Part II(1)`).
+   If something is not in those texts, do not invent it: ask the user.
+2. **The report never says "compliant".** It says which evidence exists and
+   which does not. Every report carries a "this is not legal advice" notice.
+3. **Customer source code never leaves the machine.** Only component name and
+   version (and a public upstream commit id, only when it is verified locally
+   to exist upstream) may be sent out. `--offline` mode and a local cache exist.
+4. **No network in tests.** OSV/NVD responses come from recorded files.
+   `tests/conftest.py` makes any socket connection fail.
+5. **Test first.** Fixture projects live in `tests/fixtures/`, hand-written
+   expected outputs in `tests/expected/`. Expected outputs are never generated
+   by cra-kit itself.
+6. **The SBOM gate is the official SPDX validator** (`spdx/tools-java`,
+   `Verify`), run in CI. Its result is the acceptance criterion, not our own
+   judgement.
+7. **Unmatched components are shown, never hidden.** Every component carries
+   an explicit identity/match status.
+8. Code, comments and commit messages in English. User-facing text in
+   Turkish and English (`src/cra_kit/i18n/`).
+9. Small commits. Run the tests at the end of every step and show the output.
+10. Stack: Python 3.11+, Typer, spdx-tools, Jinja2, pytest, ruff. Ask the user,
+    with reasons, before changing any of these or adding a runtime dependency.
+11. Work milestone by milestone. Stop at the end of each one; the user decides
+    when the next one starts.
+
+## Architecture
+
+```
+src/cra_kit/
+  cli.py            Typer app; one subcommand per command
+  model.py          Product, Component, Identity: neutral internal model
+  config.py         cra-kit.yaml (product name, version, manufacturer)
+  detect/           project directory -> list[Component]
+    __init__.py     project type detection and dispatch
+    zephyr.py       resolved west manifest + `west spdx` output
+    manifest.py     cra-components.yaml (first-class input for all types)
+  identity/purl.py  PURL derivation (CPE comes in M3, from a curated table only)
+  sbom/spdx.py      internal model -> spdx-tools Document -> JSON
+  i18n/{en,tr}.yaml user-facing messages
+schemas/            JSON Schemas (cra-components.yaml, later the questionnaire)
+docs/reference/     official texts; the only source of requirements
+tests/
+  conftest.py       network guard
+  fixtures/<name>/  sample projects, laid out like a customer project
+  expected/<name>/  hand-written expected outputs
+tools/              helper scripts (fixture regeneration, validator download)
+```
+
+Flow: `detect` produces `Component`s from files on disk only; `identity`
+attaches PURLs; `sbom` serialises. Detectors never run builds and never touch
+the network. Running `west` is optional and never used in tests.
+
+### Inputs read for a Zephyr project
+- `cra-kit.yaml` (required): product name, version, manufacturer.
+- Resolved west manifest: `west-resolved.yml` in the project directory, or
+  `--west-manifest <file>`. Produced with `west manifest --resolve`.
+- `west spdx` output in the build directory (`<build>/spdx/*.spdx`, SPDX 2.3
+  tag-value), default build dir `build/`, or `--build-dir`. When present, only
+  modules that the build actually used are listed; otherwise every manifest
+  project is listed with status "declared in manifest, usage not verified".
+- `cra-components.yaml` (optional): components west cannot see (vendored code)
+  and identity overrides.
+
+### Component identity (PURL/CPE strategy)
+Priority: explicit identifier (cra-components.yaml or Zephyr `module.yml`
+`security.external-references`) > derived PURL > none.
+Derived PURL for git sources: `pkg:github/<owner>/<repo>@<version>` (same for
+gitlab, bitbucket), otherwise `pkg:generic/<name>@<version>?vcs_url=...`.
+Version is the release tag when the pinned revision is a tag, otherwise the
+commit id. CPE only from a reviewed mapping table, never guessed.
+
+### Determinism
+`SOURCE_DATE_EPOCH` sets the SPDX `created` time. `documentNamespace` is
+derived from product name, version and a hash of the inputs, not a random UUID.
+
+## Commands
+
+```sh
+python3.11 -m venv .venv && . .venv/bin/activate
+pip install -e '.[dev]'
+pytest                       # all tests, no network
+ruff check . && ruff format --check .
+cra-kit sbom tests/fixtures/zephyr-sample -o /tmp/sbom.spdx.json
+tools/fetch-spdx-validator.sh          # downloads pinned tools-java jar
+java -jar .cache/tools-java/tools-java-*-jar-with-dependencies.jar Verify /tmp/sbom.spdx.json
+```
+
+Regenerating the recorded Zephyr outputs (needs network, west, host gcc):
+`tools/regen-zephyr-fixture.sh` (see the script header).
+
+## Milestones
+- M1: skeleton, three fixtures, `sbom` for Zephyr, SPDX validation, CI.
+- M2: CMake/FreeRTOS and bare-metal support, full `cra-components.yaml` schema.
+- M3: `vulns` (OSV, then NVD, EUVD), cache, `--offline`.
+- M4: `assess`: questionnaire schema and ~30 draft questions, each tied to a
+  source Article/Annex point; the user approves question wording.
+- M5: `report`: tr and en templates, Markdown and PDF (PDF tool to be agreed).
