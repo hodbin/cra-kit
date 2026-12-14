@@ -1,0 +1,23 @@
+# Bare-metal projects have no package or build metadata cra-kit can read,
+# so every third-party component is declared here.
+schema_version: 0
+components:
+  - name: CMSIS
+    version: 5.9.0
+    supplier: "Organization: Arm Limited"
+    path: Drivers/CMSIS
+    license: Apache-2.0
+    download_location: https://github.com/ARM-software/CMSIS_5
+    purl: pkg:github/arm-software/cmsis_5@5.9.0
+  - name: stm32f4xx-hal-driver
+    version: 1.8.3
+    supplier: "Organization: STMicroelectronics"
+    path: Drivers/STM32F4xx_HAL_Driver
+    license: BSD-3-Clause
+    download_location: https://github.com/STMicroelectronics/stm32f4xx-hal-driver
+    purl: pkg:github/stmicroelectronics/stm32f4xx-hal-driver@v1.8.3
+  # Copied years ago; the exact upstream revision is not known.
+  - name: tinyprintf
+    path: Middlewares/tinyprintf
+    license: BSD-3-Clause
+    download_location: https://github.com/cjlano/tinyprintf

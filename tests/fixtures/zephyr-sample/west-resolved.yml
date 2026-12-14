@@ -1,0 +1,30 @@
+manifest:
+  group-filter:
+  - -babblesim
+  - -optional
+  - -testing
+  projects:
+  - name: zephyr
+    url: https://github.com/zephyrproject-rtos/zephyr
+    revision: v4.5.0
+    west-commands: scripts/west-commands.yml
+  - name: littlefs
+    url: https://github.com/zephyrproject-rtos/littlefs
+    revision: e9a8638fc228e43a3156ed3ac602229af3e3c1d5
+    path: modules/fs/littlefs
+    groups:
+    - fs
+  - name: mbedtls
+    url: https://github.com/zephyrproject-rtos/mbedtls
+    revision: c43f34b93797e81fd0257c30004dcd0ae332ae51
+    path: modules/crypto/mbedtls
+    groups:
+    - crypto
+  - name: tf-psa-crypto
+    url: https://github.com/zephyrproject-rtos/tf-psa-crypto
+    revision: 765af96a20a2b408474dcd950372ba9af4d26b62
+    path: modules/crypto/tf-psa-crypto
+    groups:
+    - crypto
+  self:
+    path: zephyr-sample

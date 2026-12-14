@@ -1,0 +1,42 @@
+{
+  "_comment": "Hand-written, M2 target. Everything comes from cra-components.yaml. tinyprintf has no version and no PURL and must still be listed.",
+  "product": {"name": "sample-meter", "version": "0.9.0", "manufacturer": "Example Devices Ltd."},
+  "components": [
+    {
+      "name": "CMSIS",
+      "version": "5.9.0",
+      "supplier": "Organization: Arm Limited",
+      "download_location": "https://github.com/ARM-software/CMSIS_5",
+      "license_declared": "Apache-2.0",
+      "purl": "pkg:github/arm-software/cmsis_5@5.9.0",
+      "cpe": null,
+      "origin": "cra-components",
+      "usage": "user-declared",
+      "identity_source": "cra-components"
+    },
+    {
+      "name": "stm32f4xx-hal-driver",
+      "version": "1.8.3",
+      "supplier": "Organization: STMicroelectronics",
+      "download_location": "https://github.com/STMicroelectronics/stm32f4xx-hal-driver",
+      "license_declared": "BSD-3-Clause",
+      "purl": "pkg:github/stmicroelectronics/stm32f4xx-hal-driver@v1.8.3",
+      "cpe": null,
+      "origin": "cra-components",
+      "usage": "user-declared",
+      "identity_source": "cra-components"
+    },
+    {
+      "name": "tinyprintf",
+      "version": null,
+      "supplier": null,
+      "download_location": "https://github.com/cjlano/tinyprintf",
+      "license_declared": "BSD-3-Clause",
+      "purl": null,
+      "cpe": null,
+      "origin": "cra-components",
+      "usage": "user-declared",
+      "identity_source": "none"
+    }
+  ]
+}

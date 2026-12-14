@@ -1,0 +1,54 @@
+{
+  "_comment": "Hand-written. Build output present: littlefs is in the manifest but no file of it was built, so it is not listed. Identity of Zephyr modules comes verbatim from west spdx (modules-deps.spdx), which takes it from each module's zephyr/module.yml.",
+  "product": {"name": "sample-sensor", "version": "1.0.0", "manufacturer": "Example Devices Ltd."},
+  "components": [
+    {
+      "name": "cJSON",
+      "version": "1.7.18",
+      "supplier": null,
+      "download_location": "https://github.com/DaveGamble/cJSON",
+      "license_declared": "MIT",
+      "purl": "pkg:github/davegamble/cjson@v1.7.18",
+      "cpe": null,
+      "origin": "cra-components",
+      "usage": "built",
+      "identity_source": "cra-components"
+    },
+    {
+      "name": "mbedtls",
+      "version": "4.1.1",
+      "supplier": "Organization: The Zephyr Project",
+      "download_location": "git+https://github.com/zephyrproject-rtos/mbedtls@c43f34b93797e81fd0257c30004dcd0ae332ae51",
+      "license_declared": null,
+      "purl": "pkg:github/Mbed-TLS/mbedtls@v4.1.1",
+      "cpe": "cpe:2.3:a:trustedfirmware:mbed_tls:4.1.1:*:*:*:*:*:*:*",
+      "origin": "west-spdx",
+      "usage": "built",
+      "identity_source": "west-spdx"
+    },
+    {
+      "name": "tf-psa-crypto",
+      "version": "1.1.1",
+      "supplier": "Organization: The Zephyr Project",
+      "download_location": "git+https://github.com/zephyrproject-rtos/tf-psa-crypto@765af96a20a2b408474dcd950372ba9af4d26b62",
+      "license_declared": null,
+      "purl": "pkg:github/Mbed-TLS/TF-PSA-Crypto@v1.1.1",
+      "cpe": "cpe:2.3:a:trustedfirmware:tf-psa-crypto:1.1.1:*:*:*:*:*:*:*",
+      "origin": "west-spdx",
+      "usage": "built",
+      "identity_source": "west-spdx"
+    },
+    {
+      "name": "zephyr",
+      "version": "4.5.0",
+      "supplier": "Organization: The Zephyr Project",
+      "download_location": "git+https://github.com/zephyrproject-rtos/zephyr@41d10b59730406bbab4ca9f1fbbe9e96aafb4966",
+      "license_declared": null,
+      "purl": "pkg:github/zephyrproject-rtos/zephyr@41d10b59730406bbab4ca9f1fbbe9e96aafb4966",
+      "cpe": "cpe:2.3:o:zephyrproject:zephyr:4.5.0:-:*:*:*:*:*:*",
+      "origin": "west-spdx",
+      "usage": "built",
+      "identity_source": "west-spdx"
+    }
+  ]
+}

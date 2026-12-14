@@ -1,0 +1,66 @@
+{
+  "_comment": "Hand-written. Same project without build output: every project of the resolved west manifest is listed as declared but unverified, with PURLs derived from the manifest (url + revision). No CPE is guessed.",
+  "product": {"name": "sample-sensor", "version": "1.0.0", "manufacturer": "Example Devices Ltd."},
+  "components": [
+    {
+      "name": "cJSON",
+      "version": "1.7.18",
+      "supplier": null,
+      "download_location": "https://github.com/DaveGamble/cJSON",
+      "license_declared": "MIT",
+      "purl": "pkg:github/davegamble/cjson@v1.7.18",
+      "cpe": null,
+      "origin": "cra-components",
+      "usage": "user-declared",
+      "identity_source": "cra-components"
+    },
+    {
+      "name": "littlefs",
+      "version": "e9a8638fc228e43a3156ed3ac602229af3e3c1d5",
+      "supplier": null,
+      "download_location": "git+https://github.com/zephyrproject-rtos/littlefs@e9a8638fc228e43a3156ed3ac602229af3e3c1d5",
+      "license_declared": null,
+      "purl": "pkg:github/zephyrproject-rtos/littlefs@e9a8638fc228e43a3156ed3ac602229af3e3c1d5",
+      "cpe": null,
+      "origin": "west-manifest",
+      "usage": "declared-unverified",
+      "identity_source": "derived"
+    },
+    {
+      "name": "mbedtls",
+      "version": "c43f34b93797e81fd0257c30004dcd0ae332ae51",
+      "supplier": null,
+      "download_location": "git+https://github.com/zephyrproject-rtos/mbedtls@c43f34b93797e81fd0257c30004dcd0ae332ae51",
+      "license_declared": null,
+      "purl": "pkg:github/zephyrproject-rtos/mbedtls@c43f34b93797e81fd0257c30004dcd0ae332ae51",
+      "cpe": null,
+      "origin": "west-manifest",
+      "usage": "declared-unverified",
+      "identity_source": "derived"
+    },
+    {
+      "name": "tf-psa-crypto",
+      "version": "765af96a20a2b408474dcd950372ba9af4d26b62",
+      "supplier": null,
+      "download_location": "git+https://github.com/zephyrproject-rtos/tf-psa-crypto@765af96a20a2b408474dcd950372ba9af4d26b62",
+      "license_declared": null,
+      "purl": "pkg:github/zephyrproject-rtos/tf-psa-crypto@765af96a20a2b408474dcd950372ba9af4d26b62",
+      "cpe": null,
+      "origin": "west-manifest",
+      "usage": "declared-unverified",
+      "identity_source": "derived"
+    },
+    {
+      "name": "zephyr",
+      "version": "v4.5.0",
+      "supplier": null,
+      "download_location": "git+https://github.com/zephyrproject-rtos/zephyr@v4.5.0",
+      "license_declared": null,
+      "purl": "pkg:github/zephyrproject-rtos/zephyr@v4.5.0",
+      "cpe": null,
+      "origin": "west-manifest",
+      "usage": "declared-unverified",
+      "identity_source": "derived"
+    }
+  ]
+}

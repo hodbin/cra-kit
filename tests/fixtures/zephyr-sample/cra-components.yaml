@@ -1,0 +1,9 @@
+# Components that west cannot see: code copied into this repository.
+schema_version: 0
+components:
+  - name: cJSON
+    version: 1.7.18
+    path: src/third_party/cjson
+    license: MIT
+    download_location: https://github.com/DaveGamble/cJSON
+    purl: pkg:github/davegamble/cjson@v1.7.18

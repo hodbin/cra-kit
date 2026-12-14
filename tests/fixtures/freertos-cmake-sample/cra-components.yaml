@@ -1,0 +1,8 @@
+# Components that cannot be detected automatically.
+schema_version: 0
+components:
+  - name: acme-sensor-driver
+    version: 3.2.0
+    supplier: "Organization: ACME Sensors"
+    path: vendor/acme-sensor
+    license: LicenseRef-ACME-Proprietary

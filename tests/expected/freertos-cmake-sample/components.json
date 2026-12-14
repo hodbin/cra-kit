@@ -1,0 +1,42 @@
+{
+  "_comment": "Hand-written, M2 target. FreeRTOS-Kernel from .gitmodules plus the version macro; lwIP from copied sources plus the version macro (no upstream URL is known, so a generic PURL without vcs_url); the vendor driver only from cra-components.yaml, without PURL. All three are used by CMake targets linked into the firmware.",
+  "product": {"name": "sample-gateway", "version": "2.4.1", "manufacturer": "Example Devices Ltd."},
+  "components": [
+    {
+      "name": "acme-sensor-driver",
+      "version": "3.2.0",
+      "supplier": "Organization: ACME Sensors",
+      "download_location": null,
+      "license_declared": "LicenseRef-ACME-Proprietary",
+      "purl": null,
+      "cpe": null,
+      "origin": "cra-components",
+      "usage": "built",
+      "identity_source": "none"
+    },
+    {
+      "name": "FreeRTOS-Kernel",
+      "version": "V11.1.0",
+      "supplier": null,
+      "download_location": "git+https://github.com/FreeRTOS/FreeRTOS-Kernel.git@V11.1.0",
+      "license_declared": null,
+      "purl": "pkg:github/freertos/freertos-kernel@V11.1.0",
+      "cpe": null,
+      "origin": "git-submodule",
+      "usage": "built",
+      "identity_source": "derived"
+    },
+    {
+      "name": "lwip",
+      "version": "2.2.0",
+      "supplier": null,
+      "download_location": null,
+      "license_declared": null,
+      "purl": "pkg:generic/lwip@2.2.0",
+      "cpe": null,
+      "origin": "copied-source",
+      "usage": "built",
+      "identity_source": "derived"
+    }
+  ]
+}

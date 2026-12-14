@@ -1,0 +1,4 @@
+product:
+  name: sample-sensor
+  version: 1.0.0
+  manufacturer: Example Devices Ltd.
