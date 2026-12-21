@@ -1,9 +1,10 @@
 """Zephyr projects: resolved west manifest and `west spdx` output.
 
 With build output (`<build>/spdx/`), a module is listed only if the build
-compiled at least one of its files, and its identity (version, PURL, CPE) is
-taken verbatim from `modules-deps.spdx`, which west takes from each module's
-`zephyr/module.yml`. Without build output, every project of the resolved
+compiled at least one of its files (`zephyr.spdx`); its identity comes from
+`modules-deps.spdx`, which west takes from each module's `zephyr/module.yml`,
+see `_modules_from_build`. Works with Zephyr 3.7 (LTS) and 4.x output.
+Without build output, every project of the resolved
 manifest is listed as declared but unverified, with a PURL derived from its
 URL and revision.
 """
@@ -62,32 +63,65 @@ def detect(
     )
 
 
-def _modules_from_build(spdx_dir: Path) -> list[Component]:
-    deps = spdx_tagvalue.read(spdx_dir / "modules-deps.spdx")
-    sources = spdx_tagvalue.read(spdx_dir / "zephyr.spdx")
+# Zephyr 3.7 writes its own PURL with the host name as type
+# ("pkg:github.com/..."); the PURL types are "github", "gitlab", "bitbucket".
+_HOST_PURL_TYPES = {
+    "pkg:github.com/": "pkg:github/",
+    "pkg:gitlab.com/": "pkg:gitlab/",
+    "pkg:bitbucket.org/": "pkg:bitbucket/",
+}
 
-    built = {
-        pkg.name.removesuffix("-sources")
-        for pkg in sources.packages.values()
-        if sources.contained_files(pkg.spdx_id)
+
+def normalize_west_purl(purl: str | None) -> str | None:
+    if purl is None:
+        return None
+    for wrong, right in _HOST_PURL_TYPES.items():
+        if purl.startswith(wrong):
+            return right + purl.removeprefix(wrong)
+    return purl
+
+
+def _modules_from_build(spdx_dir: Path) -> list[Component]:
+    """Modules with at least one compiled file.
+
+    Version and download location come from the '-sources' package (the
+    pinned revision). Any non-empty version, supplier, PURL or CPE on the
+    matching '-deps' package (taken by west from the module's module.yml,
+    and in Zephyr 4.x also the release version) takes precedence. Zephyr 3.7
+    has no 'zephyr-deps' package, so Zephyr itself comes from 'zephyr-sources'.
+    """
+    sources = spdx_tagvalue.read(spdx_dir / "zephyr.spdx")
+    deps = {
+        pkg.name.removesuffix("-deps"): pkg
+        for pkg in spdx_tagvalue.read(spdx_dir / "modules-deps.spdx").packages.values()
     }
+
     components = []
-    for pkg in deps.packages.values():
-        name = pkg.name.removesuffix("-deps")
-        if name not in built:
+    for src in sources.packages.values():
+        if not sources.contained_files(src.spdx_id):
             continue
-        has_identity = bool(pkg.purl or pkg.cpe)
+        name = src.name.removesuffix("-sources")
+        dep = deps.get(name)
+        version = (dep and dep.version) or src.version
+        supplier = (dep and dep.supplier) or src.supplier
+        if dep and (dep.purl or dep.cpe):
+            purl, cpe = dep.purl, dep.cpe
+        else:
+            purl, cpe = src.purl, src.cpe
+        purl = normalize_west_purl(purl)
         components.append(
             Component(
                 name=name,
-                version=pkg.version,
-                supplier=pkg.supplier,
-                download_location=pkg.download_location,
-                purl=pkg.purl,
-                cpe=pkg.cpe,
+                version=version,
+                supplier=supplier,
+                download_location=src.download_location,
+                purl=purl,
+                cpe=cpe,
                 origin=Origin.WEST_SPDX,
                 usage=Usage.BUILT,
-                identity_source=IdentitySource.WEST_SPDX if has_identity else IdentitySource.NONE,
+                identity_source=(
+                    IdentitySource.WEST_SPDX if (purl or cpe) else IdentitySource.NONE
+                ),
             )
         )
     return components

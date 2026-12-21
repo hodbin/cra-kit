@@ -1,5 +1,6 @@
 # West manifest of the sample application (T2 "star" topology).
-# mbedtls and tf-psa-crypto are used by the application; littlefs is fetched but not used,
+# Pinned to the current Zephyr LTS (3.7, "LTS3").
+# mbedtls is used by the application; littlefs is fetched but not used,
 # so it must not appear as a build component when build output is available.
 manifest:
   remotes:
@@ -8,11 +9,10 @@ manifest:
   projects:
     - name: zephyr
       remote: zephyrproject-rtos
-      revision: v4.5.0
+      revision: v3.7.2
       import:
         name-allowlist:
           - mbedtls
-          - tf-psa-crypto
           - littlefs
   self:
     path: zephyr-sample

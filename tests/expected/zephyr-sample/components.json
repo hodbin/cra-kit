@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-written. Build output present: littlefs is in the manifest but no file of it was built, so it is not listed. Identity of Zephyr modules comes verbatim from west spdx (modules-deps.spdx), which takes it from each module's zephyr/module.yml.",
+  "_comment": "Hand-written for Zephyr v3.7.2 (LTS3). Build output present: littlefs is in the manifest but none of its files were built, so it is not listed. Version and download location come from the '-sources' packages of zephyr.spdx; PURL/CPE from modules-deps.spdx (each module's zephyr/module.yml) where present. mbedtls therefore shows the pinned commit next to the upstream identity v3.6.5 that module.yml declares. Zephyr 3.7 writes its own PURL with the invalid type 'github.com'; cra-kit corrects the type to 'github'.",
   "product": {"name": "sample-sensor", "version": "1.0.0", "manufacturer": "Example Devices Ltd."},
   "components": [
     {
@@ -16,36 +16,24 @@
     },
     {
       "name": "mbedtls",
-      "version": "4.1.1",
-      "supplier": "Organization: The Zephyr Project",
-      "download_location": "git+https://github.com/zephyrproject-rtos/mbedtls@c43f34b93797e81fd0257c30004dcd0ae332ae51",
+      "version": "be1dd5b11d8f59af0ab0995985e348a429999013",
+      "supplier": null,
+      "download_location": "git+https://github.com/zephyrproject-rtos/mbedtls@be1dd5b11d8f59af0ab0995985e348a429999013",
       "license_declared": null,
-      "purl": "pkg:github/Mbed-TLS/mbedtls@v4.1.1",
-      "cpe": "cpe:2.3:a:trustedfirmware:mbed_tls:4.1.1:*:*:*:*:*:*:*",
-      "origin": "west-spdx",
-      "usage": "built",
-      "identity_source": "west-spdx"
-    },
-    {
-      "name": "tf-psa-crypto",
-      "version": "1.1.1",
-      "supplier": "Organization: The Zephyr Project",
-      "download_location": "git+https://github.com/zephyrproject-rtos/tf-psa-crypto@765af96a20a2b408474dcd950372ba9af4d26b62",
-      "license_declared": null,
-      "purl": "pkg:github/Mbed-TLS/TF-PSA-Crypto@v1.1.1",
-      "cpe": "cpe:2.3:a:trustedfirmware:tf-psa-crypto:1.1.1:*:*:*:*:*:*:*",
+      "purl": "pkg:github/Mbed-TLS/mbedtls@v3.6.5",
+      "cpe": "cpe:2.3:a:arm:mbed_tls:3.6.5:*:*:*:*:*:*:*",
       "origin": "west-spdx",
       "usage": "built",
       "identity_source": "west-spdx"
     },
     {
       "name": "zephyr",
-      "version": "4.5.0",
-      "supplier": "Organization: The Zephyr Project",
-      "download_location": "git+https://github.com/zephyrproject-rtos/zephyr@41d10b59730406bbab4ca9f1fbbe9e96aafb4966",
+      "version": "3.7.2",
+      "supplier": null,
+      "download_location": "git+https://github.com/zephyrproject-rtos/zephyr@bbbf8b30094dacd0d6830946ba206bcec8af6b0c",
       "license_declared": null,
-      "purl": "pkg:github/zephyrproject-rtos/zephyr@41d10b59730406bbab4ca9f1fbbe9e96aafb4966",
-      "cpe": "cpe:2.3:o:zephyrproject:zephyr:4.5.0:-:*:*:*:*:*:*",
+      "purl": "pkg:github/zephyrproject-rtos/zephyr@v3.7.2",
+      "cpe": "cpe:2.3:o:zephyrproject:zephyr:3.7.2:-:*:*:*:*:*:*",
       "origin": "west-spdx",
       "usage": "built",
       "identity_source": "west-spdx"

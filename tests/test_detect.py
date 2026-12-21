@@ -37,3 +37,75 @@ def test_freertos_cmake():
 def test_baremetal_make():
     project = detect_project(FIXTURES / "baremetal-make-sample")
     assert project.to_dict() == load_expected("baremetal-make-sample")
+
+
+ZEPHYR_4X_DEPS = """SPDXVersion: SPDX-2.3
+SPDXID: SPDXRef-DOCUMENT
+
+PackageName: zephyr-deps
+SPDXID: SPDXRef-zephyr-deps
+PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/zephyr@aaaa
+PackageVersion: 4.5.0
+PackageSupplier: Organization: The Zephyr Project
+ExternalRef: PACKAGE-MANAGER purl pkg:github/zephyrproject-rtos/zephyr@aaaa
+ExternalRef: SECURITY cpe23Type cpe:2.3:o:zephyrproject:zephyr:4.5.0:-:*:*:*:*:*:*
+
+PackageName: mbedtls-deps
+SPDXID: SPDXRef-mbedtls-deps
+PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/mbedtls@bbbb
+PackageVersion: 4.1.1
+PackageSupplier: Organization: The Zephyr Project
+ExternalRef: PACKAGE-MANAGER purl pkg:github/Mbed-TLS/mbedtls@v4.1.1
+"""
+
+ZEPHYR_4X_SOURCES = """SPDXVersion: SPDX-2.3
+SPDXID: SPDXRef-DOCUMENT
+
+PackageName: zephyr-sources
+SPDXID: SPDXRef-zephyr-sources
+PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/zephyr@aaaa
+PackageVersion: 4.5.0
+ExternalRef: PACKAGE-MANAGER purl pkg:github/zephyrproject-rtos/zephyr@aaaa
+
+FileName: ./zephyr/kernel/sched.c
+SPDXID: SPDXRef-File-sched.c
+
+PackageName: mbedtls-sources
+SPDXID: SPDXRef-mbedtls-sources
+PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/mbedtls@bbbb
+PackageVersion: bbbb
+
+FileName: ./library/sha256.c
+SPDXID: SPDXRef-File-sha256.c
+"""
+
+
+def test_zephyr_4x_output_shape(tmp_path):
+    """Zephyr 4.x puts versions and suppliers on the -deps packages, and has a zephyr-deps."""
+    (tmp_path / "west.yml").write_text("manifest: {}\n")
+    (tmp_path / "cra-kit.yaml").write_text("product: {name: p, version: '1', manufacturer: M}\n")
+    spdx = tmp_path / "build" / "spdx"
+    spdx.mkdir(parents=True)
+    (spdx / "modules-deps.spdx").write_text(ZEPHYR_4X_DEPS)
+    (spdx / "zephyr.spdx").write_text(ZEPHYR_4X_SOURCES)
+    components = {c.name: c.to_dict() for c in detect_project(tmp_path).components}
+    assert components["zephyr"]["version"] == "4.5.0"
+    assert components["zephyr"]["cpe"] == "cpe:2.3:o:zephyrproject:zephyr:4.5.0:-:*:*:*:*:*:*"
+    assert components["zephyr"]["supplier"] == "Organization: The Zephyr Project"
+    assert components["mbedtls"]["version"] == "4.1.1"
+    assert components["mbedtls"]["purl"] == "pkg:github/Mbed-TLS/mbedtls@v4.1.1"
+    assert components["mbedtls"]["download_location"] == (
+        "git+https://github.com/zephyrproject-rtos/mbedtls@bbbb"
+    )
+
+
+def test_zephyr_37_purl_type_is_corrected():
+    """Zephyr 3.7 writes pkg:github.com/...; the PURL type is 'github'."""
+    from cra_kit.detect.zephyr import normalize_west_purl
+
+    assert (
+        normalize_west_purl("pkg:github.com/zephyrproject-rtos/zephyr@v3.7.2")
+        == "pkg:github/zephyrproject-rtos/zephyr@v3.7.2"
+    )
+    assert normalize_west_purl("pkg:gitlab.com/a/b@1") == "pkg:gitlab/a/b@1"
+    assert normalize_west_purl("pkg:github/a/b@1") == "pkg:github/a/b@1"

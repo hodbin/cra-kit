@@ -80,9 +80,14 @@ the network. Running `west` is optional and never used in tests.
 - `west spdx` output (`<build>/spdx/*.spdx`, SPDX 2.3 tag-value); default
   build dir `build/`, or `--build-dir`. When present, only modules with at
   least one compiled file are listed, with identity from `modules-deps.spdx`.
-  The customer build needs `CONFIG_BUILD_OUTPUT_META=y`,
-  `west spdx --init` before `west build`, and `west spdx --spdx-version 2.3`
-  (the default in Zephyr 4.5; SPDX 3.x output is rejected with an error).
+  Supported: Zephyr 3.7 LTS (fixture pin: v3.7.2) and 4.x. The customer build
+  needs `CONFIG_BUILD_OUTPUT_META=y`, `west spdx --init` before `west build`,
+  the application to be a git repository (3.7 meta output fails otherwise),
+  and the Zephyr checkout to carry its release tag (else Zephyr gets no
+  version, PURL or CPE). On 4.x, SPDX 2.3 is the default; SPDX 3.x output
+  (`--spdx-version 3.1`) is rejected with an error.
+  Zephyr 3.7 writes its own PURL as `pkg:github.com/...`; cra-kit corrects
+  the type to `github`.
 - Resolved west manifest, used only when there is no build output:
   `west-resolved.yml` in the project directory, or `--west-manifest <file>`
   (produced with `west manifest --resolve`). Every project is then listed

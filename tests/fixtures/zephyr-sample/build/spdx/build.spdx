@@ -3,63 +3,68 @@ DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: build
 DocumentNamespace: https://example.invalid/cra-kit/zephyr-sample/build
-ExternalDocumentRef: DocumentRef-app https://example.invalid/cra-kit/zephyr-sample/app SHA1: b1e3b40caf339940c7c9614d00b9c5ace6a7066b
-ExternalDocumentRef: DocumentRef-zephyr https://example.invalid/cra-kit/zephyr-sample/zephyr SHA1: 8e4e9a81c671571a1d2532a83f306eb8564f1796
-Creator: Organization: The Zephyr Project
-Creator: Tool: Zephyr SPDX builder-4.5.0
-Created: 2026-12-14T22:19:18Z
+Creator: Tool: Zephyr SPDX builder
+Created: 2026-12-21T22:26:15Z
+
+ExternalDocumentRef: DocumentRef-app https://example.invalid/cra-kit/zephyr-sample/app SHA1: 53ddb4813fb61e8b0adaeabd2631334f6cd27995
+ExternalDocumentRef: DocumentRef-zephyr https://example.invalid/cra-kit/zephyr-sample/zephyr SHA1: 38aacb2da4a40c778ad9e55f3c2be0b4459fbb4c
 
 ##### Package: app
 
 PackageName: app
 SPDXID: SPDXRef-app
-PackageLicenseConcluded: NOASSERTION
+PackageLicenseConcluded: Apache-2.0
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
 PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
+PackageLicenseInfoFromFiles: Apache-2.0
 FilesAnalyzed: true
-PackageVerificationCode: 1c7bc5d83d181cb82301241441d35d19b5526c3c
+PackageVerificationCode: 11f6552a32a9b4292f1791fe71423724cc828b52
+
+Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
 
 FileName: ./app/libapp.a
 SPDXID: SPDXRef-File-libapp.a
-FileChecksum: SHA1: 47fff40a54fe96e70e905cf61bcd86e667fb5d96
-FileChecksum: SHA256: 4c4ec757e500a387bf5464d215438347017ffeeee6d5021384aafbe147e59842
-FileChecksum: SHA512: 1fd73eee9543302f9090272d21bab152120c72c98210f3e95a630f8cf5e6ceec576f304b6e993a1fbfa886179f0fdb5539ff053b56ffa6c98f8072e17053984b
+FileChecksum: SHA1: 0e0d0b643b08babc29a19eef450922c59713e286
+FileChecksum: SHA256: 9b9987506f7b029a40fe72c42b291037a49c466fc7407c59bbf1ebd1dba2cb96
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-app:SPDXRef-File-main.c
 Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-app:SPDXRef-File-cJSON.c
+
+FileName: ./zephyr/misc/generated/configs.c
+SPDXID: SPDXRef-File-configs.c
+FileChecksum: SHA1: a3e73aff892ecb638ac8ee3189b956f82f600418
+FileChecksum: SHA256: 97c039c994405219f600f0565d457be2f1e09a1d6e1f8d3efef616f3daa7e531
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
 ##### Package: arch--common
 
-PackageName: arch__common
+PackageName: arch--common
 SPDXID: SPDXRef-arch--common
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
 PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 59634a9eb657c123f8090973118cb012a9159d45
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-FileName: ./zephyr/arch/common/libarch__common.a
-SPDXID: SPDXRef-File-libarch--common.a
-FileChecksum: SHA1: aca5bbef1b09eff974f52722be8b215542acef82
-FileChecksum: SHA256: 8ace0d8db365756e67de0346866995104d4db9952b97c937f19628d2c9429495
-FileChecksum: SHA512: f1f49b00855ba47e4dacca6700077c96e714083cdd1f84ee59df914e3389845de3cc7d917d9ad7046ec774723deff90cad07d89e9915e61e2da009da52676d96
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+Relationship: SPDXRef-arch--common HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-arch--common HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-arch--common HAS_PREREQUISITE SPDXRef-kobj-types-h-target
 
-Relationship: SPDXRef-File-libarch--common.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.c
-Relationship: SPDXRef-File-libarch--common.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-instr-mem.c
 ##### Package: arch--posix--core
 
-PackageName: arch__posix__core
+PackageName: arch--posix--core
 SPDXID: SPDXRef-arch--posix--core
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
@@ -68,13 +73,17 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 61a10c6ae2be4e3d4df97d568fcd27c581c44f1e
+PackageVerificationCode: 73a5af9b781d15d9316841b0d87b0fb178546e67
+
+Relationship: SPDXRef-arch--posix--core HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-arch--posix--core HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-arch--posix--core HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-arch--posix--core HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
 
 FileName: ./zephyr/arch/arch/posix/core/libarch__posix__core.a
 SPDXID: SPDXRef-File-libarch--posix--core.a
-FileChecksum: SHA1: ee132c0076524f001a3d7ec066577c0fef8b3f7c
-FileChecksum: SHA256: 4b113fdabe3e589fee036e10380419a20edf58d75a4aa6138766fa0e1d8f388f
-FileChecksum: SHA512: 9879dfba3915b00abe2bd6e52f706d1e6255b9fade88ad4c28d04bb04cffd2424a394856d7f99143cb61976ddd114128d1271dc342ef9da005092d8f205963c5
+FileChecksum: SHA1: 07a2c31cb1c45ff85a8463bdd66b58312d7d46ed
+FileChecksum: SHA256: 65a75139a281e45b2baf6a7c7a500a71b8976f2f2eff565768131e2d8a8950a7
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -85,9 +94,54 @@ Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zep
 Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-swap.c
 Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.c
 Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-core-nsi.c
+
+##### Package: asm
+
+PackageName: asm
+SPDXID: SPDXRef-asm
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: attach
+
+PackageName: attach
+SPDXID: SPDXRef-attach
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: bintools
+
+PackageName: bintools
+SPDXID: SPDXRef-bintools
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: boards
+
+PackageName: boards
+SPDXID: SPDXRef-boards
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
 ##### Package: boards--native--native-sim
 
-PackageName: boards__native__native_sim
+PackageName: boards--native--native-sim
 SPDXID: SPDXRef-boards--native--native-sim
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
@@ -96,13 +150,17 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 1918347295c5a2d1a8442ce6fca4feaf96f96264
+PackageVerificationCode: 7848c941add717b58c000288c78dc2c84140a720
+
+Relationship: SPDXRef-boards--native--native-sim HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-boards--native--native-sim HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-boards--native--native-sim HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-boards--native--native-sim HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
 
 FileName: ./zephyr/boards/native/native_sim/libboards__native__native_sim.a
 SPDXID: SPDXRef-File-libboards--native--native-sim.a
-FileChecksum: SHA1: 14e4b35cc6de5e8b794eb5d1ad5791d1722fec1c
-FileChecksum: SHA256: 3c9f06cee7ebe194d5dee5c4222e674c73bb24d138abc6b1e35b3d9e5cd8c483
-FileChecksum: SHA512: cab39826d5701c5c79795fa46b1f53f8c4e55aa3aca948acee3240ee30d083552814460399876237c04f5a504d8251526140efe446b573b5fd503b0dd5e1e892
+FileChecksum: SHA1: ca4601959b46b574ce27df93793031e76684cf9e
+FileChecksum: SHA256: 3cdea1740bdfad3067181dded428bd3b6e00007d979f78f0497317ad731a710e
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -113,77 +171,89 @@ Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM Docume
 Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-handler.c
 Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-misc.c
 Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-arch-if.c
-##### Package: builtin
 
-PackageName: builtin
-SPDXID: SPDXRef-builtin
+##### Package: code-data-relocation-target
+
+PackageName: code-data-relocation-target
+SPDXID: SPDXRef-code-data-relocation-target
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 45b31515558c7f4a1a12e8f50e43eff76fff6358
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aes.c.obj
-SPDXID: SPDXRef-File-aes.c.obj
-FileChecksum: SHA1: 29037eded53cfc7e111bff4f51efa2754b19b70a
-FileChecksum: SHA256: 79cb01c38fecb685683de21a5dd6fe4707261c35ad73d0013f0e1b3c6a9daa7d
-FileChecksum: SHA512: bb10c99f3325a4e6cee86bcf87ae187b4c894b5f49805e3cae7694dd4b42ca3cd0f096e92aceb9136fe2ebbff0b6c91817e5767d7887c53d324f2701c0e82609
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+##### Package: compiler
 
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-aes.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-aesce.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-aesni.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-aria.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum-core.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum-mod.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum-mod-raw.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-block-cipher.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-camellia.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ccm.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-chacha20.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-chacha20-neon.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-chachapoly.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cipher.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cipher-wrap.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cmac.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ctr-drbg.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecdsa.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecjpake.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecp.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecp-curves.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecp-curves-new.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-entropy.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-entropy-poll.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcm.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-hmac-drbg.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-md5.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-poly1305.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-aead.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-cipher.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-ecp.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-ffdh.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-hash.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-mac.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-pake.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-rsa.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-xof.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-util-internal.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ripemd160.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rsa.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rsa-alt-helpers.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha1.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha256.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha3.c
-Relationship: SPDXRef-File-aes.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha512.c
+PackageName: compiler
+SPDXID: SPDXRef-compiler
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: compiler-cpp
+
+PackageName: compiler-cpp
+SPDXID: SPDXRef-compiler-cpp
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: config-twister
+
+PackageName: config-twister
+SPDXID: SPDXRef-config-twister
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: debug
+
+PackageName: debug
+SPDXID: SPDXRef-debug
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: devicetree-target
+
+PackageName: devicetree-target
+SPDXID: SPDXRef-devicetree-target
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: driver-validation-h-target
+
+PackageName: driver-validation-h-target
+SPDXID: SPDXRef-driver-validation-h-target
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-driver-validation-h-target HAS_PREREQUISITE SPDXRef-parse-syscalls-target
+
 ##### Package: drivers--console
 
-PackageName: drivers__console
+PackageName: drivers--console
 SPDXID: SPDXRef-drivers--console
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
@@ -192,44 +262,26 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 55f6cbf358534938c3946cc332254c791abc9363
+PackageVerificationCode: ec315362d18f8df80df70fe9b539082833fd23d6
+
+Relationship: SPDXRef-drivers--console HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-drivers--console HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-drivers--console HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-drivers--console HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
 
 FileName: ./zephyr/drivers/console/libdrivers__console.a
 SPDXID: SPDXRef-File-libdrivers--console.a
-FileChecksum: SHA1: a9baff2921ae7c9a58a37e1aff23f07d4859aab4
-FileChecksum: SHA256: 484bb1739f4674ac1929366208ee5ce87b19e9bb120f5be661056bddb9efae2b
-FileChecksum: SHA512: c65c779a3ec810834c788022336a5790586988d0ec357865babb7ca7939b20ad607018519b627bb6df311e80605d13f603b9b8b988d68606277dc3e2489de65f
+FileChecksum: SHA1: e57afb8791dbd3b1e849a39e6af3a8d2faa02441
+FileChecksum: SHA256: 029315c52fa121a24c4a384238c202c7d492537be1c62d8332ea6d4c5a4848ae
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-arch-console.c
-##### Package: drivers--entropy
 
-PackageName: drivers__entropy
-SPDXID: SPDXRef-drivers--entropy
-PackageLicenseConcluded: NOASSERTION
-PackageLicenseDeclared: NOASSERTION
-PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
-PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 7e2a1281f2dbcd374656267da550d7c246b7a629
-
-FileName: ./zephyr/drivers/entropy/libdrivers__entropy.a
-SPDXID: SPDXRef-File-libdrivers--entropy.a
-FileChecksum: SHA1: db2be07f49376d1f2656b3653b0b9da6fe32b386
-FileChecksum: SHA256: 6e45037a1e44d3daa4bfef2e57c4fd88ddbd0fdff28bb865ca9d34c40bfefe39
-FileChecksum: SHA512: cd96afb0cce1eef9f5218d460ffe87d4427087329cc4572f53b90f2ec573ffcb7299c495f6c716ef9f1a2650c1fcddb7f57c4dcfd4d413f398bdf6159279f446
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-Relationship: SPDXRef-File-libdrivers--entropy.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fake-entropy-native-sim.c
 ##### Package: drivers--interrupt-controller
 
-PackageName: drivers__interrupt_controller
+PackageName: drivers--interrupt-controller
 SPDXID: SPDXRef-drivers--interrupt-controller
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
@@ -237,10 +289,15 @@ PackageCopyrightText: NOASSERTION
 PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-drivers--interrupt-controller HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-drivers--interrupt-controller HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-drivers--interrupt-controller HAS_PREREQUISITE SPDXRef-kobj-types-h-target
 
 ##### Package: drivers--timer
 
-PackageName: drivers__timer
+PackageName: drivers--timer
 SPDXID: SPDXRef-drivers--timer
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
@@ -249,99 +306,84 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: fade017720d01a4626b42b394f182daf62d4bcbe
+PackageVerificationCode: cd1d7046d8f1cfd75b3742fcc09c1bae80ebdf31
+
+Relationship: SPDXRef-drivers--timer HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-drivers--timer HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-drivers--timer HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-drivers--timer HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
 
 FileName: ./zephyr/drivers/timer/libdrivers__timer.a
 SPDXID: SPDXRef-File-libdrivers--timer.a
-FileChecksum: SHA1: 103c70cd817449cf05fa5baba0ea610f75c339d8
-FileChecksum: SHA256: 65d8881482f762518b5b15efee2ca6924ed59df4e7d1f864d3cdee29aba02b39
-FileChecksum: SHA512: aab98c2285921d4a0293e4c04ad12d32fa744e8149f96ac64ff1bb255efd3a29cc23a0348ff181d5503a8d830745e88418ba1c4a6cd423cb7c2cabad4ed58fdf
+FileChecksum: SHA1: e77446b25c8b52b42d27143e3c71472c4f1055c9
+FileChecksum: SHA256: 1f85ad33173aaf1294daf9b78441d6127d8c27569f9a3b3562da2d6b65bd68e4
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock-init.c
-Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-lpm-hooks-stubs.c
-Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-native-sim-timer.c
-##### Package: everest
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-native-posix-timer.c
 
-PackageName: everest
-SPDXID: SPDXRef-everest
+##### Package: flash
+
+PackageName: flash
+SPDXID: SPDXRef-flash
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: edd7e04618c7db65a9828d8d6613464c7a254187
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/CMakeFiles/everest.dir/library/x25519.c.obj
-SPDXID: SPDXRef-File-x25519.c.obj
-FileChecksum: SHA1: 8a4f3927b525943e933966420577d25dd438f6b5
-FileChecksum: SHA256: b34d7cc19540d21c424e2c84f63b495ad6069814acaedeb867ec4a7b5366ace6
-FileChecksum: SHA512: ac7398e80097909a6228e7966ffab460da5390f57d6190ba6483cc87bc9c04d21e6e2574fb36edcafcbbb36a6ab884e53769dbe01aa5d11dad987b1e87534808
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+##### Package: footprint
 
-Relationship: SPDXRef-File-x25519.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x25519.c
-Relationship: SPDXRef-File-x25519.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-Hacl-Curve25519-joined.c
-##### Package: extras
-
-PackageName: extras
-SPDXID: SPDXRef-extras
+PackageName: footprint
+SPDXID: SPDXRef-footprint
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 0460878205e24f16527d113046431492655cb020
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/lmots.c.obj
-SPDXID: SPDXRef-File-lmots.c.obj
-FileChecksum: SHA1: e30255c3f796c1573ec55d12bf960ebe11680ddf
-FileChecksum: SHA256: 3570efd3ab5607ecd7f322dfbed8ffe3a90ab2e3f6458914c8e552f4e04fe21b
-FileChecksum: SHA512: b11caf96f5a74589c5c6f430471ed08701466bfea9a81029704a94c1d896675e742135f0f5530d8637dba256c93c1c9b47a9d1dbc28527d23fcc174f1bdbe85e
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+Relationship: SPDXRef-footprint HAS_PREREQUISITE SPDXRef-zephyr-pre0
 
-Relationship: SPDXRef-File-lmots.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-lmots.c
-Relationship: SPDXRef-File-lmots.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-lms.c
-Relationship: SPDXRef-File-lmots.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-md.c
-Relationship: SPDXRef-File-lmots.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nist-kw.c
-Relationship: SPDXRef-File-lmots.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk.c
-Relationship: SPDXRef-File-lmots.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk-ecc.c
-Relationship: SPDXRef-File-lmots.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk-rsa.c
-Relationship: SPDXRef-File-lmots.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk-wrap.c
-Relationship: SPDXRef-File-lmots.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pkparse.c
-Relationship: SPDXRef-File-lmots.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pkwrite.c
-##### Package: heap-constants
+##### Package: guiconfig
 
-PackageName: heap_constants
-SPDXID: SPDXRef-heap-constants
+PackageName: guiconfig
+SPDXID: SPDXRef-guiconfig
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 67ae314dd8ea06f461229b1571e10fb3daee14bf
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-FileName: ./zephyr/lib/heap/CMakeFiles/heap_constants.dir/heap_constants.c.obj
-SPDXID: SPDXRef-File-heap-constants.c.obj
-FileChecksum: SHA1: 9b2302a142122e5516f8b56ef9184d78d8b30a3d
-FileChecksum: SHA256: cc93c9197cd9c1be72963f56830cac841752b5b6f077e8782d98d0c0a102a30e
-FileChecksum: SHA512: 8228286a91a555452fcb422e990b803533b0b700d6d77894f65972f4f13f2ab97339eb9977adb9700ecc2f7a5b151de425274d178766f65619402613d068621e
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+##### Package: hardenconfig
 
-Relationship: SPDXRef-File-heap-constants.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-heap-constants.c
+PackageName: hardenconfig
+SPDXID: SPDXRef-hardenconfig
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: initlevels
+
+PackageName: initlevels
+SPDXID: SPDXRef-initlevels
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-initlevels HAS_PREREQUISITE SPDXRef-zephyr-pre0
+Relationship: SPDXRef-initlevels HAS_PREREQUISITE SPDXRef-native-runner-executable
+
 ##### Package: kernel
 
 PackageName: kernel
@@ -353,22 +395,29 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 69c67e9c8dfb556d9cce6d2e5a20fdc71dfef8d5
+PackageVerificationCode: 463f5251c867ac38d6af1248ac7dab8f88bf2244
+
+Relationship: SPDXRef-kernel HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-kernel HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-kernel HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-kernel HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
 
 FileName: ./zephyr/kernel/libkernel.a
 SPDXID: SPDXRef-File-libkernel.a
-FileChecksum: SHA1: f1581bd76e89218d0d88be6ed8d70a291b88e164
-FileChecksum: SHA256: 49310eef0e88a35314a06048610d4b02181d467ace5f902a3aa36d68eb8f03e2
-FileChecksum: SHA512: 5287005f7cd9bc5c117102a8707031296b6269e6a4f8f2349feff4ed149345fc6b23c5dfa2dbc2a3ad8da8845332cef5626d26f4471543c34b4f9cba4df676ac
+FileChecksum: SHA1: 0ce7fcbf90390252995614c9362e423066d76d44
+FileChecksum: SHA256: 9072e496a85a35ba16f0d98afcfe8eefa52bb3eb6da5fcf08eb07fe573b1d921
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-main-weak.c
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-banner.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-busy-wait.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.c
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-errno.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal.c-2
-Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.c-2
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.c
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init-static.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kheap.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-slab.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-float.c
@@ -383,20 +432,69 @@ Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-system-work-q.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-work.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-condvar.c
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-priority-queues.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.c-2
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sched.c
-Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sleep.c
-Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pipe.c
-Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-scheduler.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timeslicing.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timeout.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timer.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mempool.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dynamic-disabled.c
-##### Package: mbedtls
 
-PackageName: mbedtls
-SPDXID: SPDXRef-mbedtls
+##### Package: kobj-types-h-target
+
+PackageName: kobj-types-h-target
+SPDXID: SPDXRef-kobj-types-h-target
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-kobj-types-h-target HAS_PREREQUISITE SPDXRef-parse-syscalls-target
+
+##### Package: linker
+
+PackageName: linker
+SPDXID: SPDXRef-linker
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: linker-zephyr-prebuilt-script-target
+
+PackageName: linker-zephyr-prebuilt-script-target
+SPDXID: SPDXRef-linker-zephyr-prebuilt-script-target
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-linker-zephyr-prebuilt-script-target HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
+
+##### Package: llext-edk
+
+PackageName: llext-edk
+SPDXID: SPDXRef-llext-edk
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-llext-edk HAS_PREREQUISITE SPDXRef-zephyr-pre0
+
+##### Package: mbedTLSBase
+
+PackageName: mbedTLSBase
+SPDXID: SPDXRef-mbedTLSBase
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
@@ -404,46 +502,87 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 34133d4e3b3853002189ecfe65c4ba5d980d8ea3
+PackageVerificationCode: ade1dc56a0d08f9dc976f744449d8b3b8a16886e
 
-Relationship: SPDXRef-mbedtls HAS_PREREQUISITE SPDXRef-tfpsacrypto
-Relationship: SPDXRef-mbedtls HAS_PREREQUISITE SPDXRef-mbedx509
-FileName: ./modules/mbedtls/mbedtls/library/libmbedtls.a
-SPDXID: SPDXRef-File-libmbedtls.a
-FileChecksum: SHA1: 93891ea077d744fad64ced8fbe188469ce3ffafc
-FileChecksum: SHA256: ae9ec8203ff535a41b80ae95f395e4897af0b56230d005fe11ba11e8eae81125
-FileChecksum: SHA512: 06040a7542ce8faf986df48efdeffb143cddeb2561bcda34f3e3592895b139d3494102ae0bac591e5b776cc047775f9996e173a451df3c03c25a672086330fb9
+Relationship: SPDXRef-mbedTLSBase HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-mbedTLSBase HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-mbedTLSBase HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-mbedTLSBase HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
+
+FileName: ./modules/mbedtls/libmbedTLSBase.a
+SPDXID: SPDXRef-File-libmbedTLSBase.a
+FileChecksum: SHA1: d7abdb4572ead42ef761e682e862f44a4b4bf1ea
+FileChecksum: SHA256: f13df70f4245af916ff915c02eae3209d78b132e86c1b0a39a91a4dc044f5ada
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-debug.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mps-reader.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mps-trace.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-net-sockets.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-cache.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-ciphersuites.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-client.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-cookie.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-debug-helpers-generated.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-msg.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-ticket.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls12-client.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls12-server.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls13-keys.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls13-server.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls13-client.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls13-generic.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timing.c
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-version.c-2
-Relationship: SPDXRef-File-libmbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-version-features.c
-Relationship: SPDXRef-File-libmbedtls.a STATIC_LINK SPDXRef-File-libtfpsacrypto.a
-Relationship: SPDXRef-File-libmbedtls.a STATIC_LINK SPDXRef-File-libmbedx509.a
-##### Package: mbedx509
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-aes.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-aesni.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-aria.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asn1parse.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asn1write.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-base64.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum-core.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum-mod-raw.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum-mod.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-block-cipher.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-camellia.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ccm.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-chacha20.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-chachapoly.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cipher-wrap.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cipher.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cmac.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-constant-time.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ctr-drbg.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-debug.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-des.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dhm.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecdh.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecdsa.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecjpake.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecp-curves-new.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecp-curves.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecp.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-entropy-poll.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-entropy.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-error.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcm.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-hkdf.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-hmac-drbg.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-lmots.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-lms.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-md.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-md5.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-memory-buffer-alloc.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mps-reader.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mps-trace.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nist-kw.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-oid.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-padlock.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-platform-util.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-platform.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-poly1305.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-util.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ripemd160.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rsa-alt-helpers.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rsa.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha1.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha256.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha512.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha3.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-threading.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timing.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-version-features.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-version.c-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-zephyr-init.c
 
-PackageName: mbedx509
-SPDXID: SPDXRef-mbedx509
+##### Package: mbedTLSCrypto
+
+PackageName: mbedTLSCrypto
+SPDXID: SPDXRef-mbedTLSCrypto
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
@@ -451,34 +590,78 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 5a33b2019c7bc298627ef5eaf736ed7794a84f64
+PackageVerificationCode: 593f290f4308a4ed39ae4a4041fcd76bf5150e12
 
-Relationship: SPDXRef-mbedx509 HAS_PREREQUISITE SPDXRef-tfpsacrypto
-FileName: ./modules/mbedtls/mbedtls/library/libmbedx509.a
-SPDXID: SPDXRef-File-libmbedx509.a
-FileChecksum: SHA1: 3c1d23ef836b5bfd17cfe5d7a6f459fa13063b55
-FileChecksum: SHA256: d838b980d313c18fa7376b5ed0ac1d39f21739cde00f74c67aa7d5d7fcea6454
-FileChecksum: SHA512: af5b2209cc7648a278ef522d03de8cdd9a1fabf8967da2861a4ed41c41db33179ad1e51df4a16fc8c0bb102da25bd09f457776b4fea42100eb1d5576b487dc37
+Relationship: SPDXRef-mbedTLSCrypto HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-mbedTLSCrypto HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-mbedTLSCrypto HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-mbedTLSCrypto HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
+
+FileName: ./modules/mbedtls/libmbedTLSCrypto.a
+SPDXID: SPDXRef-File-libmbedTLSCrypto.a
+FileChecksum: SHA1: f6b91a4d46e142604d650e608963d414a9489f7d
+FileChecksum: SHA256: 402f77049ac8b45c0be418f4cbf2fe3d874ee26e9b2578389b8728a2ff86f429
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-error.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mbedtls-config.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pkcs7.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-create.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-crl.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-crt.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-csr.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-oid.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509write.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509write-crt.c
-Relationship: SPDXRef-File-libmbedx509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509write-csr.c
-Relationship: SPDXRef-File-libmbedx509.a STATIC_LINK SPDXRef-File-libtfpsacrypto.a
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pem.c
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pkcs12.c
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pkcs5.c
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pkparse.c
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pkwrite.c
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk.c
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk-ecc.c
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk-wrap.c
+
+##### Package: mbedTLSX509
+
+PackageName: mbedTLSX509
+SPDXID: SPDXRef-mbedTLSX509
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PrimaryPackagePurpose: LIBRARY
+PackageDownloadLocation: NOASSERTION
+PackageLicenseInfoFromFiles: NOASSERTION
+FilesAnalyzed: true
+PackageVerificationCode: 142e8477d8219d27d223a4c4a8f3e49abfd74e92
+
+Relationship: SPDXRef-mbedTLSX509 HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-mbedTLSX509 HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-mbedTLSX509 HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-mbedTLSX509 HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
+
+FileName: ./modules/mbedtls/libmbedTLSX509.a
+SPDXID: SPDXRef-File-libmbedTLSX509.a
+FileChecksum: SHA1: 27309e1ca4e88d7104baaa3e64b20a399eab42d2
+FileChecksum: SHA256: 219c8ed1a738b62e2a9474a33d685fc0ab23777995d2b59fe1bb9760aca2438b
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509.c
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-create.c
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-crl.c
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-crt.c
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-csr.c
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509write-crt.c
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509write-csr.c
+
+##### Package: menuconfig
+
+PackageName: menuconfig
+SPDXID: SPDXRef-menuconfig
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
 ##### Package: modules--mbedtls
 
-PackageName: modules__mbedtls
+PackageName: modules--mbedtls
 SPDXID: SPDXRef-modules--mbedtls
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
@@ -487,19 +670,56 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 6f4a34f94b778adb036484039c26b1242143c532
+PackageVerificationCode: 84c198efdce32bf479fea02aee34c60c1f0385f6
+
+Relationship: SPDXRef-modules--mbedtls HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-modules--mbedtls HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-modules--mbedtls HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-modules--mbedtls HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
+Relationship: SPDXRef-modules--mbedtls HAS_PREREQUISITE SPDXRef-mbedTLSBase
+Relationship: SPDXRef-modules--mbedtls HAS_PREREQUISITE SPDXRef-mbedTLSCrypto
+Relationship: SPDXRef-modules--mbedtls HAS_PREREQUISITE SPDXRef-mbedTLSX509
 
 FileName: ./modules/mbedtls/libmodules__mbedtls.a
 SPDXID: SPDXRef-File-libmodules--mbedtls.a
-FileChecksum: SHA1: 1d4c484f8a0108b731a4b9031817b3f0a9ea2397
-FileChecksum: SHA256: 95681957b13e75e9757b66e46e42e3054ab02ed16636dacc7b027893362bfbf1
-FileChecksum: SHA512: a011bd21dcd9effed02462f47d286a903190108d2fa1ed55843931285a4b5276436234f53ac3cb2fe7614415a671f57e837ab38bce9b46684a1157b485ecda0c
+FileChecksum: SHA1: 4dd5ea8ebe6a070bcb822e0a2ddf98d184d895e5
+FileChecksum: SHA256: 327fc0f40e787af49cbf946113bec06c2d3ad0df776286d9c6358c4ed16922c1
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
-Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-zephyr-entropy.c
-Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-zephyr-init.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-net-sockets.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-cache.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-ciphersuites.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-client.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-cookie.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-debug-helpers-generated.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-msg.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-ticket.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls12-client.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls12-server.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls13-client.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls13-generic.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls13-keys.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls13-server.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a STATIC_LINK SPDXRef-File-libmbedTLSBase.a
+Relationship: SPDXRef-File-libmodules--mbedtls.a STATIC_LINK SPDXRef-File-libmbedTLSCrypto.a
+Relationship: SPDXRef-File-libmodules--mbedtls.a STATIC_LINK SPDXRef-File-libmbedTLSX509.a
+
+##### Package: native-runner-executable
+
+PackageName: native-runner-executable
+SPDXID: SPDXRef-native-runner-executable
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-native-runner-executable HAS_PREREQUISITE SPDXRef-zephyr-pre0
+
 ##### Package: offsets
 
 PackageName: offsets
@@ -511,95 +731,157 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 50ca20dc324ce4ab80414f1b504bcfb096bda99f
+PackageVerificationCode: 5c6a7ef2b5aaf361e8812f240a57914ff2297fc6
+
+Relationship: SPDXRef-offsets HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-offsets HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-offsets HAS_PREREQUISITE SPDXRef-kobj-types-h-target
 
 FileName: ./zephyr/CMakeFiles/offsets.dir/arch/posix/core/offsets/offsets.c.obj
-SPDXID: SPDXRef-File-offsets.c.obj
-FileChecksum: SHA1: bdd110339eb427667d68f9e963f1905141c126e7
-FileChecksum: SHA256: c6c11635d83bf12e6d750d5cc7231ef7ae4c605c4e2588d2b4e365e5d33454cd
-FileChecksum: SHA512: 95784e43b08c65519cab4b938a1532c684c3c491e7751641e64736b6001f5d66aa011aaee57f6965ad78e353e7fe6822f784eec032a3ba9047e5d184d7a1758c
+SPDXID: SPDXRef-File-
+FileChecksum: SHA1: ab5de3096fa9b52eede52cadb559f150db039d0e
+FileChecksum: SHA256: 4a2eb02d36595de34e423716162217e00c72bc4a0fdb6bb12d18ab936486e67c
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
-Relationship: SPDXRef-File-offsets.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-offsets.c
-##### Package: p256-m
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-offsets.c
 
-PackageName: p256-m
-SPDXID: SPDXRef-p256-m
+##### Package: offsets-h
+
+PackageName: offsets-h
+SPDXID: SPDXRef-offsets-h
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 981fd0d02b1b9bfe6693ce73c5b8596ef6eb63b2
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/CMakeFiles/p256-m.dir/p256-m_driver_entrypoints.c.obj
-SPDXID: SPDXRef-File-p256-m-driver-entrypoints.c.obj
-FileChecksum: SHA1: 0d55ba84ac316036daeae2931e3251d4a008ffeb
-FileChecksum: SHA256: 154089040909a8d2ca67c040a685388e751584fca9d34042042e3fc61af1f8d5
-FileChecksum: SHA512: 081152ecee0ef62ca5d2d37ba92429f026e89c50f7f55f0799fa5a4d6ca4d6a644fa8928d98db9dcb9b17a71b5af47622a4bef6294af4c925e6f004e9a9154a8
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+Relationship: SPDXRef-offsets-h HAS_PREREQUISITE SPDXRef-offsets
 
-Relationship: SPDXRef-File-p256-m-driver-entrypoints.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-p256-m-driver-entrypoints.c
-Relationship: SPDXRef-File-p256-m-driver-entrypoints.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-p256-m.c
-##### Package: platform
+##### Package: parse-syscalls-target
 
-PackageName: platform
-SPDXID: SPDXRef-platform
+PackageName: parse-syscalls-target
+SPDXID: SPDXRef-parse-syscalls-target
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 0cfc515b300973b72137daa3259cd38f671e8ff4
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/platform/CMakeFiles/platform.dir/memory_buffer_alloc.c.obj
-SPDXID: SPDXRef-File-memory-buffer-alloc.c.obj
-FileChecksum: SHA1: ed75555ead14146eccb13024ec310199798c6db9
-FileChecksum: SHA256: c2a240d58c586279ad8b499397f4ad61cd1ab2cf0d40df6d169b922013f79361
-FileChecksum: SHA512: f371fda15d1968abce2206ce10d34d94cf9284d0cea82007ae6b295aa7770b0cc480de5aae7b6b295a07df0d186b26dcbd18fc04598d6649acacfcf6a1315b58
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+##### Package: pristine
 
-Relationship: SPDXRef-File-memory-buffer-alloc.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-memory-buffer-alloc.c
-Relationship: SPDXRef-File-memory-buffer-alloc.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-platform.c
-Relationship: SPDXRef-File-memory-buffer-alloc.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-platform-util.c
-Relationship: SPDXRef-File-memory-buffer-alloc.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-threading.c
-##### Package: pqcp
-
-PackageName: pqcp
-SPDXID: SPDXRef-pqcp
+PackageName: pristine
+SPDXID: SPDXRef-pristine
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: ebcd4f389945c4edd43052a7b9fdbd534a790279
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/CMakeFiles/pqcp.dir/src/psa_crypto_mldsa.c.obj
-SPDXID: SPDXRef-File-psa-crypto-mldsa.c.obj
-FileChecksum: SHA1: 3205ec75d5a09d57cb6fbad98723f9067781a0d6
-FileChecksum: SHA256: 5f01e2e0b34edd9b5298dc3fc824e05ab16332259b5c608b9302bc6501bc1c1a
-FileChecksum: SHA512: 0e2ee84241136ebdedcb4f6fa5cff883de61edf2490bbbfedf32712bead9591c40ca42effb44cc832aff4bbdbd5a0b861267fa99bf353fbc51142b2eb5c609e4
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+##### Package: ram-report
 
-Relationship: SPDXRef-File-psa-crypto-mldsa.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-mldsa.c
-Relationship: SPDXRef-File-psa-crypto-mldsa.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-wrap-mldsa-native.c
+PackageName: ram-report
+SPDXID: SPDXRef-ram-report
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-ram-report HAS_PREREQUISITE SPDXRef-zephyr-pre0
+
+##### Package: rom-report
+
+PackageName: rom-report
+SPDXID: SPDXRef-rom-report
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-rom-report HAS_PREREQUISITE SPDXRef-zephyr-pre0
+
+##### Package: run
+
+PackageName: run
+SPDXID: SPDXRef-run
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-run HAS_PREREQUISITE SPDXRef-run-native
+
+##### Package: run-native
+
+PackageName: run-native
+SPDXID: SPDXRef-run-native
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-run-native HAS_PREREQUISITE SPDXRef-zephyr-pre0
+Relationship: SPDXRef-run-native HAS_PREREQUISITE SPDXRef-native-runner-executable
+
+##### Package: runners-yaml-props-target
+
+PackageName: runners-yaml-props-target
+SPDXID: SPDXRef-runners-yaml-props-target
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: shields
+
+PackageName: shields
+SPDXID: SPDXRef-shields
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: snippets
+
+PackageName: snippets
+SPDXID: SPDXRef-snippets
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+##### Package: snippets-scope
+
+PackageName: snippets-scope
+SPDXID: SPDXRef-snippets-scope
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
 ##### Package: soc--native--inf-clock
 
-PackageName: soc__native__inf_clock
+PackageName: soc--native--inf-clock
 SPDXID: SPDXRef-soc--native--inf-clock
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
@@ -608,848 +890,59 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 1a29e5146d2ef31b722da9aa0a5a77471806f890
+PackageVerificationCode: 7e84882ffe372ec685673762ac938ce026759438
+
+Relationship: SPDXRef-soc--native--inf-clock HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-soc--native--inf-clock HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-soc--native--inf-clock HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-soc--native--inf-clock HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
 
 FileName: ./zephyr/soc/soc/native/libsoc__native__inf_clock.a
 SPDXID: SPDXRef-File-libsoc--native--inf-clock.a
-FileChecksum: SHA1: 17f0cc095f1aa15909e6c959ddc913af48b8a797
-FileChecksum: SHA256: 8bafce87c24f805c669713babfb0f98be54758bdd0e2485e211c109874377c1c
-FileChecksum: SHA512: b70a35fed4d059d30eb3765e946865e99916ee117404170f684cc4b64ca55c51ee593759f8175fb075fcaac29bc1e833b4313a39ebe53d8fd98b55db4662646e
+FileChecksum: SHA1: 35a2cb1f6411b95621f10361f837b95b3a770d0f
+FileChecksum: SHA256: 53d8566dde0c2f9a94b7bbbf1114dc950297ef8e168c84e9567b28a8276427b6
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc.c
 Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-native-tasks.c
-Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-native-remap.c
-##### Package: subsys--random
 
-PackageName: subsys__random
-SPDXID: SPDXRef-subsys--random
+##### Package: syscall-list-h-target
+
+PackageName: syscall-list-h-target
+SPDXID: SPDXRef-syscall-list-h-target
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 715328b92b3d75de04c453176c2f1c85351f6318
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-FileName: ./zephyr/subsys/random/libsubsys__random.a
-SPDXID: SPDXRef-File-libsubsys--random.a
-FileChecksum: SHA1: 58328cb685b8b4919ff61259a599a9e9c6cc1b63
-FileChecksum: SHA256: a9c6aa350ced0bc54be7a23fed6ea8c8c2c8253021db5d49cb4a01fb7f74960c
-FileChecksum: SHA512: 88925f8e156af29d79167ac6c4061864e398dd2fa3ce1a253827d874b8b42f3355ea52a6bc3c464f5b0acb7d110d95d3022ee561a54ccfc9be036aea60cd4535
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+Relationship: SPDXRef-syscall-list-h-target HAS_PREREQUISITE SPDXRef-parse-syscalls-target
 
-Relationship: SPDXRef-File-libsubsys--random.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-random-entropy-device.c
-##### Package: tfpsacrypto
+##### Package: usage
 
-PackageName: tfpsacrypto
-SPDXID: SPDXRef-tfpsacrypto
+PackageName: usage
+SPDXID: SPDXRef-usage
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 309804e8a81554f9ad63ef4fd7db6c2c341bdd4c
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-Relationship: SPDXRef-tfpsacrypto HAS_PREREQUISITE SPDXRef-everest
-Relationship: SPDXRef-tfpsacrypto HAS_PREREQUISITE SPDXRef-p256-m
-Relationship: SPDXRef-tfpsacrypto HAS_PREREQUISITE SPDXRef-builtin
-Relationship: SPDXRef-tfpsacrypto HAS_PREREQUISITE SPDXRef-pqcp
-Relationship: SPDXRef-tfpsacrypto HAS_PREREQUISITE SPDXRef-extras
-Relationship: SPDXRef-tfpsacrypto HAS_PREREQUISITE SPDXRef-platform
-Relationship: SPDXRef-tfpsacrypto HAS_PREREQUISITE SPDXRef-utilities
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/core/libtfpsacrypto.a
-SPDXID: SPDXRef-File-libtfpsacrypto.a
-FileChecksum: SHA1: e1530396fec7125dd4d1ab52ae7b925c682bab2e
-FileChecksum: SHA256: f0c3163f170f4153eac5d100d9e917fb47c02191abb667adb530f3010a9c6555
-FileChecksum: SHA512: 66cc5df25d577f7668bef1ca320466ad25d5da5b8eb387cb79e178faab9f179325277bb8e9af93a38be5dff2f1634547d0f303515c66913e8d15de8af8a6cc52
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+##### Package: version-h
 
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto.c
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-client.c
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-random.c
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-slot-management.c
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-storage.c
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-its-file.c
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-util.c
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tf-psa-crypto-config.c
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tf-psa-crypto-version.c
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-crypto-driver-wrappers-no-static.c
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-aes.c.obj-2
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-aesce.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-aesni.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-aria.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-bignum.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-bignum-core.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-bignum-mod.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-bignum-mod-raw.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-block-cipher.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-camellia.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-ccm.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-chacha20.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-chacha20-neon.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-chachapoly.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-cipher.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-cipher-wrap.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-cmac.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-ctr-drbg.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-ecdsa.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-ecjpake.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-ecp.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-ecp-curves.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-ecp-curves-new.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-entropy.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-entropy-poll.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-gcm.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-hmac-drbg.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-md5.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-poly1305.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-crypto-aead.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-crypto-cipher.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-crypto-ecp.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-crypto-ffdh.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-crypto-hash.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-crypto-mac.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-crypto-pake.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-crypto-rsa.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-crypto-xof.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-util-internal.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-ripemd160.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-rsa.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-rsa-alt-helpers.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-sha1.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-sha256.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-sha3.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-sha512.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-x25519.c.obj-2
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-Hacl-Curve25519-joined.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-p256-m-driver-entrypoints.c.obj-2
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-p256-m.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-psa-crypto-mldsa.c.obj-2
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-wrap-mldsa-native.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-lmots.c.obj-2
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-lms.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-md.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-nist-kw.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-pk.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-pk-ecc.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-pk-rsa.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-pk-wrap.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-pkparse.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-pkwrite.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-memory-buffer-alloc.c.obj-2
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-platform.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-platform-util.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-threading.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-asn1parse.c.obj-2
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-asn1write.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-base64.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-constant-time.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-oid.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-pem.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a GENERATED_FROM SPDXRef-File-pkcs5.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a STATIC_LINK SPDXRef-File-x25519.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a STATIC_LINK SPDXRef-File-p256-m-driver-entrypoints.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a STATIC_LINK SPDXRef-File-aes.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a STATIC_LINK SPDXRef-File-psa-crypto-mldsa.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a STATIC_LINK SPDXRef-File-lmots.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a STATIC_LINK SPDXRef-File-memory-buffer-alloc.c.obj
-Relationship: SPDXRef-File-libtfpsacrypto.a STATIC_LINK SPDXRef-File-asn1parse.c.obj
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aes.c.obj
-SPDXID: SPDXRef-File-aes.c.obj-2
-FileChecksum: SHA1: 29037eded53cfc7e111bff4f51efa2754b19b70a
-FileChecksum: SHA256: 79cb01c38fecb685683de21a5dd6fe4707261c35ad73d0013f0e1b3c6a9daa7d
-FileChecksum: SHA512: bb10c99f3325a4e6cee86bcf87ae187b4c894b5f49805e3cae7694dd4b42ca3cd0f096e92aceb9136fe2ebbff0b6c91817e5767d7887c53d324f2701c0e82609
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aesce.c.obj
-SPDXID: SPDXRef-File-aesce.c.obj
-FileChecksum: SHA1: 6a54ea4c1f8c30a112408000b2c309fdfe802b6b
-FileChecksum: SHA256: f56219fb515678f0b79ccd43b9f2c7ebe49f2f89bc0d113e128cf501d8ea5ed6
-FileChecksum: SHA512: 599d140d3da7e19fa64a8fc3273515d4a8afbe5757fe91541a0449ed7944d45d2d81dd1acc97d2f23cc13298b96f5bee4909e3e74f7aa355ae640766a6799477
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aesni.c.obj
-SPDXID: SPDXRef-File-aesni.c.obj
-FileChecksum: SHA1: a884af7b7db2cc21aa405070854471b91cb9bfa3
-FileChecksum: SHA256: 6e6bc1d05ff1b25be169a459c5d6d1a822f0fa021dfde9bed8dc746cb3e6cd72
-FileChecksum: SHA512: 191da80b2854ce8f3a4511d3bfb2591ff4267e758f48bbd70dccd172166d6d84ce7817be2c62d8b7bae3e99d24a644ed0f846f218c22aa9bb08a94f721e7c1bd
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/aria.c.obj
-SPDXID: SPDXRef-File-aria.c.obj
-FileChecksum: SHA1: d791b94d84f5b14c5556bb4464a52e516cae330c
-FileChecksum: SHA256: 6d19a19fe0db74ce4fd0af04c066da06c0033e7907888ee625c13265760e267b
-FileChecksum: SHA512: 8ba9629f0255f2910dbc162afddf03e24ef12c67b2b7562c56a98066f86ec29acbdee3ac4a53f2dcb6fa9187bab0695bd25b1980029b405060ccd2284ec03951
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum.c.obj
-SPDXID: SPDXRef-File-bignum.c.obj
-FileChecksum: SHA1: c3a06e4f03cb41cd410b251acaf7e2fb72b60d16
-FileChecksum: SHA256: d2cbe7a2b6ec24e0e855e9e21757905cb449dde68dd4836f05a6aacf5438c78d
-FileChecksum: SHA512: 2d49bb4405ace600a7ae54df7939f0d3389f3e1dc6b2ae3930b8bb0e466d1a571fda29d2fbe8625c249ff3f14f6057221f809fc036b7b465af660dc223b01e0c
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum_core.c.obj
-SPDXID: SPDXRef-File-bignum-core.c.obj
-FileChecksum: SHA1: ce5cd29cfad3c018f01a8898c87d6f11fb57eb35
-FileChecksum: SHA256: 2cc7b0f6e77e40bbc00ef9982e61433b276309a2eb2671d6783cbc9add9c10d0
-FileChecksum: SHA512: 3c6297c41917ae32a6c7993477e20b141e90b0d5e20c598052b0db251a06893f21e4b0ba5645d3c29009471d0342513ba5cad3292d95ae4ee6195642da145014
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum_mod.c.obj
-SPDXID: SPDXRef-File-bignum-mod.c.obj
-FileChecksum: SHA1: a3190cbdc311f5f7b03ba5ba07c10c46c1bfbbdf
-FileChecksum: SHA256: bdfae41d35b21018bef952a4ba6486459bb5f1ddf94c35bacb1a174384c2fbf9
-FileChecksum: SHA512: cf26adf838114bbd24305fa3773f5751050b617bf16f1b310dc6c63266b124937e4c4fc392629ef2c68785da6545c264ba0aef731c34e4a0d41a627a4a09291d
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/bignum_mod_raw.c.obj
-SPDXID: SPDXRef-File-bignum-mod-raw.c.obj
-FileChecksum: SHA1: 1b36f27580f2a4513eecdf0dc2aaffdaed228450
-FileChecksum: SHA256: e52922fb031b9450920607b9828e10427c0ddbbd2fe1d6b3a51814ae92876fb7
-FileChecksum: SHA512: 10732b99289994f407aad3b8f8f68cfa4725609d168a1ae2948bef8a72e4b2086f3438b1b41e276a1fbe184841e1f2b59733012ae802628368d1f591792a076a
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/block_cipher.c.obj
-SPDXID: SPDXRef-File-block-cipher.c.obj
-FileChecksum: SHA1: 2b127701049156552cae7d1ef9c3d574ad3b08af
-FileChecksum: SHA256: 31281bc4590f039c280feb3831bae7ddfc4c143c873141ced0d5b6463db7387b
-FileChecksum: SHA512: e553c032c75a382620fdf2e9f95a6e1bf20078c73835ab7634876d25eb16737d87cbbcdcd75d65dcb5b8c1a98271dbe6166c153c65f9e7f38a3bc5f784252785
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/camellia.c.obj
-SPDXID: SPDXRef-File-camellia.c.obj
-FileChecksum: SHA1: b8a8735acb684cc7ae0a1c989a02152b33818c30
-FileChecksum: SHA256: 7b1d0ff1f112665ec29e96b50f8424a38512f0e499d8f4de73d29896e6b6a753
-FileChecksum: SHA512: 5c1c62b765e84825879f149da29130d07829277f443d60e5f12e206fee0495dcf9dcfe82b0ac26c81eb3d405bd8fb4bcd9668aa37d6721a757777ef870a9b339
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ccm.c.obj
-SPDXID: SPDXRef-File-ccm.c.obj
-FileChecksum: SHA1: 4ea7bcd344b88cc00f5deb7de05e68c35e369f03
-FileChecksum: SHA256: a8c14cb189ea77df57f391c3788c2229f56a9dbe04cbc5b7141e09062de0aa45
-FileChecksum: SHA512: dd98d9e056b2f4119a41a28c429bfec4b46d5a4618a0a4685ba8c29a29c2523ed8fbae0bdcb71ffa015e45c28e479564b6d3bac5433f1fdfadcbc29a36e80ccf
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/chacha20.c.obj
-SPDXID: SPDXRef-File-chacha20.c.obj
-FileChecksum: SHA1: 635f0928150747a999ce14c3771eac6d042c4699
-FileChecksum: SHA256: 981b854abfe6dc5ac47bdb675ab7fad6e980d4bf0e0b122d860f1667d56129ef
-FileChecksum: SHA512: bd6500acd3881233084504961133b986e36bc4eb2e48d2b0f0ebd3dfa9dbfb82a3957a2593f121c99fe06262a8723185616ebf91718a103280d554d4e7a055c0
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/chacha20_neon.c.obj
-SPDXID: SPDXRef-File-chacha20-neon.c.obj
-FileChecksum: SHA1: 4b25b044f4a85254f5f069eaa3867fc08054ef91
-FileChecksum: SHA256: baa592938a04838cb6150030726536f8e7ed9088e89b510d99243c9c45fdfefc
-FileChecksum: SHA512: 05790192e83dd5a83d7555c1a58a95e95fd09d9c01c90c83a7516685a7fff749a1adc27ed51c7dde3c060c39a4ff3a58f258fbd92568a1eb58859e9c115ca95b
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/chachapoly.c.obj
-SPDXID: SPDXRef-File-chachapoly.c.obj
-FileChecksum: SHA1: 2eca6439bb2081126ee2691a9fbef5e75d974eb8
-FileChecksum: SHA256: 809445c3f4760ded670ba2cd1afd85994e3dd6d0d4dd02615347f8f26594212d
-FileChecksum: SHA512: 9b71cd43c0816639897ccc6f11141c554298c1447c8aedfe228c1edf2a3b1a864823b584b011ba83aa08d5b2c127e8f8697fb3dd97e4c8f3799239d9016d6ac7
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/cipher.c.obj
-SPDXID: SPDXRef-File-cipher.c.obj
-FileChecksum: SHA1: 4e0a50fbae048f4c57bd7b3435652ed721786e2d
-FileChecksum: SHA256: 3661b3d2d229ace1506f696e60dc2290d9c4987b0f06f32596e00a184b54a817
-FileChecksum: SHA512: 773611ed0486aa02328287257f9fa118da45c36e3d9e991d3d2f10ac3a27335f2247b853234c9013b6be6cf56a6737e6635b72e83d75bc36f6a8118a443e4a6c
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/cipher_wrap.c.obj
-SPDXID: SPDXRef-File-cipher-wrap.c.obj
-FileChecksum: SHA1: 58c63940a10cc514cb893db5f07a25aefb191fda
-FileChecksum: SHA256: fc0f7694d783dd596c443e7e135a6b06c3c085e88aca57e283163cbf52208703
-FileChecksum: SHA512: 450b470a07f3495cb67e2cf48937cab28ff20272720a2177f5b21591ea4ae463e8d4ac2a3081bcf9a6496feccd64c47dbd90c04ecb7bcca8cd6779886392cbc6
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/cmac.c.obj
-SPDXID: SPDXRef-File-cmac.c.obj
-FileChecksum: SHA1: da561af642b12d682d6df8350740266df1070a3c
-FileChecksum: SHA256: 77f08ec3c3a01300d270bd98ecbf8e526ff7f7ddf114e41d2089429f9198fcbc
-FileChecksum: SHA512: 8cff66f36a5b9ab3616b6a2ad0262bcddae85f9a013cc9b3c9ab9df0e4eb4b7493f9ee634d9f787b44a91e063022e3952b15a21f8b6584fb4ad483ff65b270b3
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ctr_drbg.c.obj
-SPDXID: SPDXRef-File-ctr-drbg.c.obj
-FileChecksum: SHA1: 27a35c78daf21e6636bf4e3c5caa29e0d0047d88
-FileChecksum: SHA256: cd531abbea68a37a24d8356b292d747bbbee3eafac40adb426a315dfb8949a06
-FileChecksum: SHA512: 53c4e7108cd0590448fd5daa0a030e061c0d0102402ce103265c78e21fc431a75bdb7a0fabf3053495a7e953d9dce40011be0faafccd2eb42098bc18d57a25c1
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ecdsa.c.obj
-SPDXID: SPDXRef-File-ecdsa.c.obj
-FileChecksum: SHA1: 13fee47a0da2a36a77e80e1335db84bc6badf06d
-FileChecksum: SHA256: 7dfe3744b6abd6cfb39e4dc83e27257602ac7f03f32c507bbe8050c808dbdaee
-FileChecksum: SHA512: 909c483c6ca19c2d095ece85b6bccf79afac3e5e5f1aa8f349f17794c5dc96cc73c0c5bee09f9841e9d237b7e5445b9cdfdcd2e278f6d8b0e6ad83af99e5c2f7
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ecjpake.c.obj
-SPDXID: SPDXRef-File-ecjpake.c.obj
-FileChecksum: SHA1: 410af6eacc5a019b945e60755abf8a777a4f8894
-FileChecksum: SHA256: 7ff450733cce8468c7d5b602ee1a44e38b5d5228890ad8d7659e7b22adea7f22
-FileChecksum: SHA512: dfccb35ada363fa39bc2c143a3846aea7241f967b98a009e5387ab0d454a41c4ea790e13b036874253d6a067afeda764d6357929534dc96d4dd26b104709de62
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ecp.c.obj
-SPDXID: SPDXRef-File-ecp.c.obj
-FileChecksum: SHA1: ff2074b97239fa4e793561497d43acfbd8e83b3e
-FileChecksum: SHA256: 6bf9c0f2dc86603aa1aa02823e300f09c95f72cd6ce5fc759c3979d80d944a8e
-FileChecksum: SHA512: f32cddbdf433d253d559c6fcd5af2ff171d18e3c976f65754abe2bba40aa6c6a86910e15afe3dce2eeb83bfc16d2390608d97f46bd087ca2e20c9892bbe412bc
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ecp_curves.c.obj
-SPDXID: SPDXRef-File-ecp-curves.c.obj
-FileChecksum: SHA1: 843149a20f457cbe330b4427a98faaf40faf230f
-FileChecksum: SHA256: 1df94cc3bf937d2c4957ddee686865d6dbbcb51fe8481a23551a53884af9dcaf
-FileChecksum: SHA512: cd57523bbcd6d4cfce977a3c5c597ba14a2919c4442d8a2844df39438c0f3cd65c134a8a39c1f9d663074bfd0ea236d9e4900d711d6c01a3fb4720d08116f4ea
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ecp_curves_new.c.obj
-SPDXID: SPDXRef-File-ecp-curves-new.c.obj
-FileChecksum: SHA1: 82f6b7983d8fcdee5fc707ca4ea82ee8af294852
-FileChecksum: SHA256: d886e6ab009fe158d6e432b3397c0bb74ca73203a1a97a0cd4a81f48093cd66d
-FileChecksum: SHA512: 2c64f44d0c5f1dd2d404b137554eb80589a7454059a6b81256d6ee2548ea3ec792f1728dde28085476f531d6bd161c3d6d6801ba35a4dbd23c89ecbb07cbeda2
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/entropy.c.obj
-SPDXID: SPDXRef-File-entropy.c.obj
-FileChecksum: SHA1: 784725677db36273f9a73bfd611b0013ee23d354
-FileChecksum: SHA256: a20fd93bb818ec763e12a5ac192ac730ebb70ca6212f83e64d8aca8b7fd5a155
-FileChecksum: SHA512: 52816439fae19d205053f5c238ff5196632dd0f35080f09db109790848c6401ae9d40a577d81f95940b00c6a04ce83c60a072083d4e813622639dc9247e62882
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/entropy_poll.c.obj
-SPDXID: SPDXRef-File-entropy-poll.c.obj
-FileChecksum: SHA1: 1b20f565a0e956850ae08ee67690fa5bea9472f9
-FileChecksum: SHA256: fad1cf7ca338260deb9d61081717593080b68a20d849da49362bcc91a4ec883d
-FileChecksum: SHA512: d76f923cb8b3e18fadb605421a7aba011b81d91d73be068c779354a115e982567bba439a48e6d01ee23b1d60b882c15df17f6498b5c1ecba43a72b22c710f1cc
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/gcm.c.obj
-SPDXID: SPDXRef-File-gcm.c.obj
-FileChecksum: SHA1: b790f713c0a1231af7457076636ab16791a624df
-FileChecksum: SHA256: d36662237d89ba16db306c8abcda76139445054ff8565a3b1c9f565ffa7e4fa9
-FileChecksum: SHA512: 977a7527fbaf1d20f3995bebbf9689d1aa194fb70b38171c59d515983bef61577e9f15b67e0a0bd6afff92b8edf20920d8b1904f57c64be86101fea07a18210e
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/hmac_drbg.c.obj
-SPDXID: SPDXRef-File-hmac-drbg.c.obj
-FileChecksum: SHA1: 59ebc4ee8c2c7ecc4a9a8ed0561cf12b6e0b19d2
-FileChecksum: SHA256: 22859f16553bfb45a26ae84b8593d1695835f73a092bd50c5c4467d62d6b6c55
-FileChecksum: SHA512: 276e72698c7fd7c6b8b589409dc61ac7031787259a34cce9ce23748f05ad127daab8d070b9cf6b1afcc61b8513c880683bf5d65146f92142a725023cacf506d4
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/md5.c.obj
-SPDXID: SPDXRef-File-md5.c.obj
-FileChecksum: SHA1: 69b8e013ac717d7e7ab6371e56b1ff5c0508ddd1
-FileChecksum: SHA256: 7c757db154bc175f3072613eb5be8d73a666a89304d04602900f062dbc7c813e
-FileChecksum: SHA512: 919018648008300457475b3be55c002b93c0fd2a06be95488d5b1f641683b3469c0f420183a1731f3170f1281713a24ec0b11f2d34e7bf4c3dc053ce8e0e9ee9
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/poly1305.c.obj
-SPDXID: SPDXRef-File-poly1305.c.obj
-FileChecksum: SHA1: 755b4b761a99c7b7db970fc9b9ff11f94c88d372
-FileChecksum: SHA256: 452deffde1ef9857d97b985d44b2a5dd2e19c1e3cfa8743acc2ff35165755529
-FileChecksum: SHA512: 34b5c1aaa08e6869234fbc70e431578d30d4dd7e29f3a64f326daa064b00e43527485a3009b79860d9acab98edfa46f9fa6b63f0ca518990c487aa1d82562131
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_aead.c.obj
-SPDXID: SPDXRef-File-psa-crypto-aead.c.obj
-FileChecksum: SHA1: 32629457ba7433df124dbe58a751bbbb0f0d995d
-FileChecksum: SHA256: fc347a231fbc4ed0d0b15b557da455fda2bcb5ada471f32e777e30b7c7104464
-FileChecksum: SHA512: b6407859516f6a2bf48344fdde18790a469dfef1b185ba27dad506ca00944cf7d9a6645aea8af9b5c4664a7ef044dbc4058a8b410f2b295372690ac5a7068d16
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_cipher.c.obj
-SPDXID: SPDXRef-File-psa-crypto-cipher.c.obj
-FileChecksum: SHA1: afb53d82b09874978ef5b76b685b1dcd4c8e0cad
-FileChecksum: SHA256: d22639007a3258e0237252ec888e1f59012d00c76ae67bf2ae8d9440a169ebe6
-FileChecksum: SHA512: 7bcca75822429579a1ca066b4da17a951c06e9628d7e543070fe4f32b1c0a2dd9ad79121f9038d53f1c2dd1080b27f6a4f33bb9bb3c70b2e2562713e2f10aff2
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_ecp.c.obj
-SPDXID: SPDXRef-File-psa-crypto-ecp.c.obj
-FileChecksum: SHA1: f340eec644aa2db1b6cf84acf5d2837ebc3dff3c
-FileChecksum: SHA256: 3aac5917399445b9b477d4a7a632019a435572b3858b2aa1de166e8d724baa2d
-FileChecksum: SHA512: d92a884cd35d4a0f0e3e1bb352f88f36919708f2a845c3c117f45f490f00546bde328defac52bdf169dd52333a7827e0580415c73e552791d7cfc15771ccef81
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_ffdh.c.obj
-SPDXID: SPDXRef-File-psa-crypto-ffdh.c.obj
-FileChecksum: SHA1: 0c3cfbb032604f5acab3c1e0d3fd56af1864004b
-FileChecksum: SHA256: 45844b35cf06d32a4e00c13db1007338a807cf219b49bf476ff2c723ac7d16c6
-FileChecksum: SHA512: 1bdd0255152259b0f1b54f7398b68bb36d37a70f2a46d57384363638074df884c75f9208445587a62959587f6485b1c75b1c12b8a116c5494a20d497750a4101
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_hash.c.obj
-SPDXID: SPDXRef-File-psa-crypto-hash.c.obj
-FileChecksum: SHA1: 5e43d6375248c22d8b513c8d5b1dc12ffdb49f4a
-FileChecksum: SHA256: 407a2144bb813c26b80571decf0c0d19418cd4a0e1b9dbcd9fd72532e7a853e9
-FileChecksum: SHA512: 646f6565d24554d67cca29add829b9f269ae1b905ae7484d48a980d8857cab93cefc889d5ada95739465e7ff9761ce0ccf2aa4e5ef10afd8f04e48a7aa5dee5c
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_mac.c.obj
-SPDXID: SPDXRef-File-psa-crypto-mac.c.obj
-FileChecksum: SHA1: 64dc7469b253d9297492f6ae36336dca036be45f
-FileChecksum: SHA256: cf199741cecc40adb624fba2a4140195ffc9388e825dc24e0912f082bcde4c67
-FileChecksum: SHA512: c19827b84d8965719149918593f151cb358e90bc1658969600fbeeaeccccd971a43115ec9e3af35bf0285cc7b99cb50c1542eeb23e35f8941c8d997f70a9ab60
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_pake.c.obj
-SPDXID: SPDXRef-File-psa-crypto-pake.c.obj
-FileChecksum: SHA1: eaad506bf06332066eb4549b36528477ea54b2e7
-FileChecksum: SHA256: 3b18b19778d0c7e33457e5997002ddabac11ae90d3ac6c2e0ad596f6852b0462
-FileChecksum: SHA512: 58dd16b3513e0603795a8f5fcc9db63059b068c58861caa7a6305b1df9fdafeae7a2d52620dc49705e5a3ae640309d4ab7ef7b7b9ec7f7a054d9092251883c1c
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_rsa.c.obj
-SPDXID: SPDXRef-File-psa-crypto-rsa.c.obj
-FileChecksum: SHA1: abe532753331b3d972aca539d73ec2e97faeba43
-FileChecksum: SHA256: 0a1248ac0484e7cdd13aad5b2c6b543e527a492d095be1df9d80c0761ad08a70
-FileChecksum: SHA512: 979513f1f5fdc313202972d42703a2b50fa9282cbc19adbea02b812be5413c88aecfa0e2fc4b73dcf77bbdb8d2d0fef50ef371828e6ca426f865183ef666a2c7
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_crypto_xof.c.obj
-SPDXID: SPDXRef-File-psa-crypto-xof.c.obj
-FileChecksum: SHA1: 5426231a6e8570314f639db593ad4cd122a89440
-FileChecksum: SHA256: 76b2f2d59e0216244fe894670af8c5b0322d6fd2b3c00de94a58cf0045cf3117
-FileChecksum: SHA512: cfebf4ecbf57723146315a07655226d379696fa52585b191db0eb23bee8f8f35146399add3b466f8092b6d6d369429415d4ffe409dd57383c3cc81f1b6e358d9
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/psa_util_internal.c.obj
-SPDXID: SPDXRef-File-psa-util-internal.c.obj
-FileChecksum: SHA1: 9627c29ea28aba85eb37f03a67893f38bd4025f7
-FileChecksum: SHA256: e2002a6b3de12c1220b4ea13e85a8e19fe25f80d3d249c5b8886a32007278a87
-FileChecksum: SHA512: 0f43e3524004f911cb4dc5e29d521c53a7fa090f99c6d60f813fd5670d29e36e7cb88f99732360e882ca2214e561688b44580b548d1832ade341f4d05cc3ffe9
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/ripemd160.c.obj
-SPDXID: SPDXRef-File-ripemd160.c.obj
-FileChecksum: SHA1: 680949ad26a08334f2b68a8696778996eea8b406
-FileChecksum: SHA256: d6bb475138fe11502852e3f409b207d59d13754dd254c31b9a5433e2784e06a0
-FileChecksum: SHA512: 6cc8c3dcd74b5f0822b226aea1dcaf078f6241be7c69e939b1e94c52fa5d48ef52808599ef5cb584fc906928ee996dd5ff20465037b118bcf42007a7c4df8215
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/rsa.c.obj
-SPDXID: SPDXRef-File-rsa.c.obj
-FileChecksum: SHA1: 8cedb73b9c394b337753bcbb31b337d1e70e680f
-FileChecksum: SHA256: 701a762f448a8944a283fa0ca543bdf17db1fdd092da6137709a3d0eba647e4f
-FileChecksum: SHA512: 5def65d80006ee704404f17f5b09bfd19427ec847d8fb9501a8efd51ebfe409b43550ddf8e9fd609aec37d5921a63deba7be0615b21bd5b80bc87d06dec8a8d3
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/rsa_alt_helpers.c.obj
-SPDXID: SPDXRef-File-rsa-alt-helpers.c.obj
-FileChecksum: SHA1: 030a7f20429943488d02e514f2feebc7b11e75ad
-FileChecksum: SHA256: 40ee0243e607f57fa8e7eecc16acc422ca9a9577b58217c1d0cb570c23b86357
-FileChecksum: SHA512: 9ce2d00dbf8e99e2427e62c145f2ad1977e1f2e4b26ec647b3e2bf56af49a6b50bb4f260b8f36c961334466e7cec32fce4c12879f62504700f099912b2ef8d55
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/sha1.c.obj
-SPDXID: SPDXRef-File-sha1.c.obj
-FileChecksum: SHA1: c4182883b0c1444e80238800f4736bc70410b95a
-FileChecksum: SHA256: 42592c09ae6f31e94a2a89a6ffb56538fc7a6bf85f0a82a0caeecdedfb646dd2
-FileChecksum: SHA512: b77bcf31f9c308d2936b76bdb4d4a9c6fb79a8dd60d97f571660f9a1d824322efd97bd4410fdd99e4b39191689058fce6b533cd321174dd4dc322fc41374f546
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/sha256.c.obj
-SPDXID: SPDXRef-File-sha256.c.obj
-FileChecksum: SHA1: fbffcd6cd7e37612c4edb312837b8db3e00b020a
-FileChecksum: SHA256: d4ef1eeba90262abaeb8bda0a5db0d988e5a2cec4f4d3226bf6124531ed458a6
-FileChecksum: SHA512: aeaab5785e86e80855b306e9b4cd22970c2ae3ac11cf4a942c6a095c7f941bc40c903d4a146fbbfecad3027e3ab038815980990448f83dce8f10a5d22354a887
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/sha3.c.obj
-SPDXID: SPDXRef-File-sha3.c.obj
-FileChecksum: SHA1: 0a7cbf77e8ba82b1f5ffb9736c1a84ce4e429c53
-FileChecksum: SHA256: 01322158d363392d8a90a6a79098ecec765bedb68adac76633836edf1cfd69cb
-FileChecksum: SHA512: dd4d575ad77e92f664e3d8fa9ee7cac2c8b3d546ab13de10e24da81ae5e720f953bf7c179176d6a86193be845c310e67b7b5d167aab4b6f685bcbd7d3ac25191
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/builtin/CMakeFiles/builtin.dir/src/sha512.c.obj
-SPDXID: SPDXRef-File-sha512.c.obj
-FileChecksum: SHA1: 9e143a05d06d9ded4574da22d4a8bcb31649efd6
-FileChecksum: SHA256: b15aa689ead2b7c55368c2b71731a60448d4dc32855de005960d307d5a296e39
-FileChecksum: SHA512: 0ec5b9bf082b21d07a8a786bca91e2738bd37f201a643c7182a3ebf78164f9a2dc12f4d1fa28f13e2ad65365cb1fe66f1296052f718ef82ed165395e57d51fe9
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj
-SPDXID: SPDXRef-File-Hacl-Curve25519-joined.c.obj
-FileChecksum: SHA1: d3fe80abaec67111cf207e43dcadb4489d3093a0
-FileChecksum: SHA256: 3f7be230851e855207785fd70841cf8f2718d663f4e87ed72648dd367cf5fd84
-FileChecksum: SHA512: c3c3b4a94616f8e0770f6c996ee26aea3efc4cf8270b7945483d52d862a62342656349f12697b0409b8396fa9356999aed421e8c599b9c524ec5d3287c8a0c07
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/everest/CMakeFiles/everest.dir/library/x25519.c.obj
-SPDXID: SPDXRef-File-x25519.c.obj-2
-FileChecksum: SHA1: 8a4f3927b525943e933966420577d25dd438f6b5
-FileChecksum: SHA256: b34d7cc19540d21c424e2c84f63b495ad6069814acaedeb867ec4a7b5366ace6
-FileChecksum: SHA512: ac7398e80097909a6228e7966ffab460da5390f57d6190ba6483cc87bc9c04d21e6e2574fb36edcafcbbb36a6ab884e53769dbe01aa5d11dad987b1e87534808
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/CMakeFiles/p256-m.dir/p256-m/p256-m.c.obj
-SPDXID: SPDXRef-File-p256-m.c.obj
-FileChecksum: SHA1: 75c37c142032f0a57928dcbe8f3d28c493763118
-FileChecksum: SHA256: 36fa540ebf06f25a737b77aaa78547e8ed29e59125e4281358d8201abface174
-FileChecksum: SHA512: 2223eb000b818b7ffd06bf2c738b1f58eb2ca44139f1025d5b29b80327e2a5e5cac57470e2cc15f3ab219022f1d3713207a3321fc4bfb896f0c3aa6de600b39b
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/p256-m/CMakeFiles/p256-m.dir/p256-m_driver_entrypoints.c.obj
-SPDXID: SPDXRef-File-p256-m-driver-entrypoints.c.obj-2
-FileChecksum: SHA1: 0d55ba84ac316036daeae2931e3251d4a008ffeb
-FileChecksum: SHA256: 154089040909a8d2ca67c040a685388e751584fca9d34042042e3fc61af1f8d5
-FileChecksum: SHA512: 081152ecee0ef62ca5d2d37ba92429f026e89c50f7f55f0799fa5a4d6ca4d6a644fa8928d98db9dcb9b17a71b5af47622a4bef6294af4c925e6f004e9a9154a8
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/CMakeFiles/pqcp.dir/src/psa_crypto_mldsa.c.obj
-SPDXID: SPDXRef-File-psa-crypto-mldsa.c.obj-2
-FileChecksum: SHA1: 3205ec75d5a09d57cb6fbad98723f9067781a0d6
-FileChecksum: SHA256: 5f01e2e0b34edd9b5298dc3fc824e05ab16332259b5c608b9302bc6501bc1c1a
-FileChecksum: SHA512: 0e2ee84241136ebdedcb4f6fa5cff883de61edf2490bbbfedf32712bead9591c40ca42effb44cc832aff4bbdbd5a0b861267fa99bf353fbc51142b2eb5c609e4
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/drivers/pqcp/CMakeFiles/pqcp.dir/src/wrap_mldsa_native.c.obj
-SPDXID: SPDXRef-File-wrap-mldsa-native.c.obj
-FileChecksum: SHA1: 147676cce155cdf51b2b317488f49b06bd0b7070
-FileChecksum: SHA256: 1985169b323fe3cd5ef29a135661d7eb6b2fed3d1349c178919c54e70d2453aa
-FileChecksum: SHA512: 26cc09deb118b8eb973f1d1f691f952f9e5f1b6c18961ee55d3981e7fca36ae40f1f5bb10edcd1c4edb8d2cd8cafd629da0d2ad7e51b8abd13c27618e89e7995
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/lmots.c.obj
-SPDXID: SPDXRef-File-lmots.c.obj-2
-FileChecksum: SHA1: e30255c3f796c1573ec55d12bf960ebe11680ddf
-FileChecksum: SHA256: 3570efd3ab5607ecd7f322dfbed8ffe3a90ab2e3f6458914c8e552f4e04fe21b
-FileChecksum: SHA512: b11caf96f5a74589c5c6f430471ed08701466bfea9a81029704a94c1d896675e742135f0f5530d8637dba256c93c1c9b47a9d1dbc28527d23fcc174f1bdbe85e
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/lms.c.obj
-SPDXID: SPDXRef-File-lms.c.obj
-FileChecksum: SHA1: 56211c83d1439b8ecceebc3f86758562ec27b622
-FileChecksum: SHA256: 43edbcc02980236d7766eabad0a0228f6f9aa0922842297462d2f1510949dae1
-FileChecksum: SHA512: d6892375b45740959dfc5771e3feb98fed7d4543b4564083ec816c8dce45a8b648fb4c9c015db70b94423dd9c85f2d4d8230791724caca25a1d96febedba338a
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/md.c.obj
-SPDXID: SPDXRef-File-md.c.obj
-FileChecksum: SHA1: 05cb39ef2f8bd3354511d650c83fcfe59ad5903e
-FileChecksum: SHA256: fb1f069402d25068656cc7e54d99def72247a5a1b2713459f1002a308eef9b7b
-FileChecksum: SHA512: 59a6681889d3fc6e8d22894154ce1bd7197485956246b5bcb718532ad64e16d5168af8e576ac53cd2f8d0f0271ab39a3d5214640b8ad895c0a69569ab31d4239
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/nist_kw.c.obj
-SPDXID: SPDXRef-File-nist-kw.c.obj
-FileChecksum: SHA1: d2aea9a8bd9ef61a40ddea317ef36c49e4ce13b1
-FileChecksum: SHA256: 104bd0464f7815a11c594c4831de938712748384b867e169467f8a60ca1eea20
-FileChecksum: SHA512: 42dc6010103df55cacac05a8ab8fb1a48fd58a9f9adff0b8bc9b7d88096dd9f97e87564e3bbf638e92b185bf71e5aebe3daade3f09ffb7b7a934ff44e6adc6ca
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pk.c.obj
-SPDXID: SPDXRef-File-pk.c.obj
-FileChecksum: SHA1: 9c28930fb788b3b5c2feec11eebc1536b7e9d076
-FileChecksum: SHA256: 5269b29ba1d5ec3f27eb8a9a4756b95c3c8f6ea7e45c6fc562429d967965652b
-FileChecksum: SHA512: 3c39877557a248d3ce69b2b92aa91f6311a5ed28a1aa460323fdae604d3144736c821a787f95f3a94b6d290316b5e777a3d2fc083ad693136e8f799bf20a8ac8
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pk_ecc.c.obj
-SPDXID: SPDXRef-File-pk-ecc.c.obj
-FileChecksum: SHA1: 1efd6c3270f8601d765f58060784f8931253cc68
-FileChecksum: SHA256: b1d12292689624d675585a68ea923287b9b47308b22e7c0fec5972e12702a8e5
-FileChecksum: SHA512: f5d57829c7db1dd4763dd593fdf4f3a1b2ffb98a2bd2b85e7b7d68b150e7b45a70d61f1d3cd584988f40396505caf722bd10d79bd9fd0cc9c3726710fc2717bb
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pk_rsa.c.obj
-SPDXID: SPDXRef-File-pk-rsa.c.obj
-FileChecksum: SHA1: de19e01a7f8313e40b5e00005ca92f5b4d451fb9
-FileChecksum: SHA256: eaf552e47e4328786b44d6e44b180cddfec4f43b14524ef3e45d695b395bfb86
-FileChecksum: SHA512: 7d1ee099ad61c0752a6d62cd2d2c9ccfc96d1c9357e7bd6a5a75638483429f4615540c093516248213aa88d8053850bd9695c7ce2e13d2ff7bcc95a65899d867
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pk_wrap.c.obj
-SPDXID: SPDXRef-File-pk-wrap.c.obj
-FileChecksum: SHA1: b1f8c4921d3af8f07a2abf8d85321d74245511cd
-FileChecksum: SHA256: c5b543ec69e380c73029882ffeb5f6bcb16c5ff51542a4c78f9ff580b7e65aa5
-FileChecksum: SHA512: a9fee927116b57dcbcb8d138e519dc7198b42cea5fdab3f7cf327e50b6c48e7fbfa4bc444707a336c21c3a49e3f781def4733e7f65c15a0cae6bebb190760993
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pkparse.c.obj
-SPDXID: SPDXRef-File-pkparse.c.obj
-FileChecksum: SHA1: 626c3454b730c471a232e4c42fa8d545310c1b79
-FileChecksum: SHA256: d19cfe04859a94b0a50e397c3170532b96485997b8594dd09e6d17515dec6e45
-FileChecksum: SHA512: 5026e6ecc3ffba44c32a915bf69405cdc2fbc07e81c1a3246bd0e42ba5e3eb57923225892079c1f13cc5caa47ceedf6cd2ac597f8ffb0bfe39a6eb1ec7b85abb
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/extras/CMakeFiles/extras.dir/pkwrite.c.obj
-SPDXID: SPDXRef-File-pkwrite.c.obj
-FileChecksum: SHA1: 70de6b6a5fdb3103ce3a2146137fc05b0d8dbf30
-FileChecksum: SHA256: bb8c0039acf9a4e5e36deea0510d7becdf08aa62fe961eca7e884bc84a59481c
-FileChecksum: SHA512: 2f0d611c6c0fbed71ce1828603e6b79b52fb9991bd20a03dcf13af0d0329bd936b68257c0dfda4ff901bbc4b15721f7c59533a907f56f129c4df6347174d1e06
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/platform/CMakeFiles/platform.dir/memory_buffer_alloc.c.obj
-SPDXID: SPDXRef-File-memory-buffer-alloc.c.obj-2
-FileChecksum: SHA1: ed75555ead14146eccb13024ec310199798c6db9
-FileChecksum: SHA256: c2a240d58c586279ad8b499397f4ad61cd1ab2cf0d40df6d169b922013f79361
-FileChecksum: SHA512: f371fda15d1968abce2206ce10d34d94cf9284d0cea82007ae6b295aa7770b0cc480de5aae7b6b295a07df0d186b26dcbd18fc04598d6649acacfcf6a1315b58
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/platform/CMakeFiles/platform.dir/platform.c.obj
-SPDXID: SPDXRef-File-platform.c.obj
-FileChecksum: SHA1: c650b046a3ed5f612b71de3f2cd6f800ad504403
-FileChecksum: SHA256: cc86051b8ad28a083dfe8f453d7294cca00689fd10c600656d2e32313f2f0609
-FileChecksum: SHA512: 327a1df2184478541fd70da643cf0498e5a8faf4c80643fa046c02f13a0f7e4d1ce5ec856f224767fb5ef4a23702b77683d4824cded9b939eea35c9e6a4af035
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/platform/CMakeFiles/platform.dir/platform_util.c.obj
-SPDXID: SPDXRef-File-platform-util.c.obj
-FileChecksum: SHA1: 43528ba7b64078912407920a6ab9b0fe9cb2cb14
-FileChecksum: SHA256: 490211da1ee09628051d9b338027f4e86417b9303fecd6e03b2f0fd390028bff
-FileChecksum: SHA512: 8a96775a7a3968a9e630b3a252a1ce37e8d491bab3e772fee0de7be5110f1de383eb02abba4b12e671a240771aaa50c54e28b853cc7f6c0d64e07ed78f7e186d
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/platform/CMakeFiles/platform.dir/threading.c.obj
-SPDXID: SPDXRef-File-threading.c.obj
-FileChecksum: SHA1: 674b7b73385254e079f56c3495aa0acbf2ac20fd
-FileChecksum: SHA256: 9e5856602e8bf69d7c65ce214721de794e30f1300ed41d6194fe86f9d47dac35
-FileChecksum: SHA512: ed950f0ed15a282929a4cdef7079f2ae0eba55376c030d86b0fb27ac69266aee7c61cba2c0fc5d1b170ba2560d3fe882c38a26a16eb017be667e9b2ee73c580c
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/asn1parse.c.obj
-SPDXID: SPDXRef-File-asn1parse.c.obj-2
-FileChecksum: SHA1: c2756cce92d9a6207d0d70f8c1b5e1071d4be971
-FileChecksum: SHA256: 31a62489a8dfee91bca1f8dd49b8aa25c4464777aed0d0fd85574afba0e4e9f7
-FileChecksum: SHA512: 140438ddc0ee4812b117d2403f0c1d6538005b53091a74e868aff28bee6c9b944663bc2960b5cbb4f9f7ce8e4f0ac2cfb0a74d6c8655c52cafc1ea5f23ca703e
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/asn1write.c.obj
-SPDXID: SPDXRef-File-asn1write.c.obj
-FileChecksum: SHA1: 04b394d039a8bbf5eaa619b7be8ed8597098ff67
-FileChecksum: SHA256: 848668a566d8b2ba067e0a066da27381f63756ea1a0a8dec751a968a890963bb
-FileChecksum: SHA512: 870ab62ea189ed154f26178b40bb8849699ddef4d3d0bbeab72ffd519560402b8f8ff757937e774ca2e46e13edb442e02428f5202c45570278cdfd97b7afa417
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/base64.c.obj
-SPDXID: SPDXRef-File-base64.c.obj
-FileChecksum: SHA1: 132f22d65e2df467dea014b0eb7099621b8102d9
-FileChecksum: SHA256: 67f5de2ff08312d2eaab6fd75ba679f622abbccfcb48a8ddec2068d64ddafd2f
-FileChecksum: SHA512: 68549ea111d25c6e5ebaae29b7d06ee57fdfe71a147e70b9bc51211d38f0dab04ec7b67b0f10d1b1666112b9f0ee317185f8e233b6d4c62e6ad79a79b3ec52aa
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/constant_time.c.obj
-SPDXID: SPDXRef-File-constant-time.c.obj
-FileChecksum: SHA1: 7dccc2a87b5dd6a009cc32b5e96f63dcfd4fb411
-FileChecksum: SHA256: b06732b567b296243ca35f43779dbcbca849f9b285aaa9ce4bff6b8e0572a335
-FileChecksum: SHA512: 8c091eeb9b32b743074a576d199163dfd7cfeb6eebc4bacd53dd44d15f7102084eadf6e3fda79177b5d3f2ba6447824d72ace3c58a54fdbf19bdf49f93d68780
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/oid.c.obj
-SPDXID: SPDXRef-File-oid.c.obj
-FileChecksum: SHA1: 268a04261e8428fcaa011908c22092f71fd12954
-FileChecksum: SHA256: 4943e6ba41a55b69d2082e9ada9e7c429abdd1fedcd834891c1a84fd601a2fd9
-FileChecksum: SHA512: 1ddebf6dad723308b18610271fab4b4b7fb07f225e3e0519fed6b64e01efbc80e90e3502fefd9425c06f37f739b43d19b1914e36598a7bc64130b26da7c7b975
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/pem.c.obj
-SPDXID: SPDXRef-File-pem.c.obj
-FileChecksum: SHA1: 57f1551b5a69ab25abd69f03e554f99c8d9c6cc4
-FileChecksum: SHA256: db03dda6ad6f34f33dd970d0dc53e7376916a12db6cfc5ed626e0097a421dbd3
-FileChecksum: SHA512: 72707bcde018d21edff3652f3b433a4923b0d4984c7647981b65b4464c59744b4d539e8448ee98f1bf36823d532dc635368767be68f0412d6d7e1f38c6ba475e
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/pkcs5.c.obj
-SPDXID: SPDXRef-File-pkcs5.c.obj
-FileChecksum: SHA1: ac978e363a1654cbe678394ea2395007c420ba97
-FileChecksum: SHA256: 949d21f4851606a864d0b96fee69ef414695567318c9e7b2f6dad9afb626e49e
-FileChecksum: SHA512: 7650fbaba33d5af27e6ea9e762710d06fa2736a1fcce9964241a9920f56da843acb91e8cea681f63c11934099f8d346815c4a5e185a3dc578359c923f486f388
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-##### Package: utilities
-
-PackageName: utilities
-SPDXID: SPDXRef-utilities
+PackageName: version-h
+SPDXID: SPDXRef-version-h
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
-PackageLicenseInfoFromFiles: NOASSERTION
-FilesAnalyzed: true
-PackageVerificationCode: 97c138e73372b276a47e40721899dae726d64165
+FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-FileName: ./modules/mbedtls/mbedtls/tf-psa-crypto/utilities/CMakeFiles/utilities.dir/asn1parse.c.obj
-SPDXID: SPDXRef-File-asn1parse.c.obj
-FileChecksum: SHA1: c2756cce92d9a6207d0d70f8c1b5e1071d4be971
-FileChecksum: SHA256: 31a62489a8dfee91bca1f8dd49b8aa25c4464777aed0d0fd85574afba0e4e9f7
-FileChecksum: SHA512: 140438ddc0ee4812b117d2403f0c1d6538005b53091a74e868aff28bee6c9b944663bc2960b5cbb4f9f7ce8e4f0ac2cfb0a74d6c8655c52cafc1ea5f23ca703e
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
-
-Relationship: SPDXRef-File-asn1parse.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asn1parse.c
-Relationship: SPDXRef-File-asn1parse.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asn1write.c
-Relationship: SPDXRef-File-asn1parse.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-base64.c
-Relationship: SPDXRef-File-asn1parse.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-constant-time.c
-Relationship: SPDXRef-File-asn1parse.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-oid.c
-Relationship: SPDXRef-File-asn1parse.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pem.c
-Relationship: SPDXRef-File-asn1parse.c.obj GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pkcs5.c
 ##### Package: zephyr
 
 PackageName: zephyr
@@ -1461,50 +954,54 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 060789b9f4d25db6315616dd9e0bf2253ffc51e6
+PackageVerificationCode: a8dc2c921749d72fa39a714400d0345ece6eebb8
+
+Relationship: SPDXRef-zephyr HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-zephyr HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-zephyr HAS_PREREQUISITE SPDXRef-kobj-types-h-target
+Relationship: SPDXRef-zephyr HAS_PREREQUISITE SPDXRef-zephyr-generated-headers
 
 FileName: ./zephyr/libzephyr.a
 SPDXID: SPDXRef-File-libzephyr.a
-FileChecksum: SHA1: 8e55abf458061a16d87dc216c5b0377520f0a5ea
-FileChecksum: SHA256: 4243105fdd53a936d9d26d741a6677f61a80d8b91e10fd9e6b792f1e49fc0df5
-FileChecksum: SHA512: 9b8b2886510a84e1795e4ba8a9f066e9254df373f6979e995d8d1f2ee04f816e985cfda7f80780a0afff34efaddcb3eb5dbd1f99b399a54d7faaae1ab4a2e7a3
+FileChecksum: SHA1: 8b8004ca459bf81fca3943e1765222ad3f059301
+FileChecksum: SHA256: 790e5820b8547ccc3f4a00720b960eda20f0e62e064a3fa383ebd637c7a42c08
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-validate-libc.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-heap.c
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-boot-banner.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-packaged.c
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-clock.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-printk.c
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sem.c-2
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-entry.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-complete.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf.c
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-assert.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dec.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-hex.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rb.c
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-set.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timeutil.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bitarray.c
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bitmask.c
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-getopt.c
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-getopt-common.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM SPDXRef-File-configs.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-none.c
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sem.c-2
-Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-entry.c
-FileName: ./zephyr/misc/generated/configs.c
-SPDXID: SPDXRef-File-configs.c
-FileChecksum: SHA1: f7ce8b750cc923d34a0edfff9b33e3c96145392a
-FileChecksum: SHA256: 06af76d809b22019448934115c23a229262c75cd237293bf7d59e5e4e2f18b04
-FileChecksum: SHA512: bc3696f1d7e268222cb410e6ef8b89220551d62101464881f89aafc4b84034bde6ef7fd298af43d2a28824317c2bf40bb0e23d92b4f0cb55a9a4ff530413e85c
-LicenseConcluded: NOASSERTION
-LicenseInfoInFile: NONE
-FileCopyrightText: NOASSERTION
+
+##### Package: zephyr-generated-headers
+
+PackageName: zephyr-generated-headers
+SPDXID: SPDXRef-zephyr-generated-headers
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+
+Relationship: SPDXRef-zephyr-generated-headers HAS_PREREQUISITE SPDXRef-version-h
+Relationship: SPDXRef-zephyr-generated-headers HAS_PREREQUISITE SPDXRef-offsets-h
 
 ##### Package: zephyr-pre0
 
-PackageName: zephyr_pre0
+PackageName: zephyr-pre0
 SPDXID: SPDXRef-zephyr-pre0
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
@@ -1513,29 +1010,30 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 8f059e367650eedb41d3221cc019cb99b1ee3d1f
+PackageVerificationCode: 1154a7e48634996f3f86cd89ef60f54f4b21163e
 
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-app
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-zephyr
+Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-syscall-list-h-target
+Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-driver-validation-h-target
+Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-kobj-types-h-target
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-offsets
-Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-arch--common
+Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-linker-zephyr-prebuilt-script-target
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-arch--posix--core
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-soc--native--inf-clock
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-boards--native--native-sim
-Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-subsys--random
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-drivers--console
-Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-drivers--entropy
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-drivers--timer
+Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-mbedTLSBase
+Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-mbedTLSCrypto
+Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-mbedTLSX509
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-modules--mbedtls
-Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-tfpsacrypto
-Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-mbedx509
-Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-mbedtls
 Relationship: SPDXRef-zephyr-pre0 HAS_PREREQUISITE SPDXRef-kernel
+
 FileName: ./zephyr/zephyr.elf
 SPDXID: SPDXRef-File-zephyr.elf
-FileChecksum: SHA1: af19f062798fd9c4ddb8105b75b7889a1b0e9c63
-FileChecksum: SHA256: 04c1299658145e6afbe89588888e7261bd9228ec683d25b452e9421896f95fd5
-FileChecksum: SHA512: e0d0d29f6413072fc71479862a69fcafcc39e6e89a7ea9bd6530b3a661d542989c869e02408e34c2ca8bada832fd3dc73e4938712c5c393dfbe12c0b2aeaea7f
+FileChecksum: SHA1: f68eeb64fd444569ebd8dba5d36927ea71112c13
+FileChecksum: SHA256: ec08f1e69e80d88cca9daca31a60787e78fe25eef2788325a8e7b39f90593490
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -1543,17 +1041,26 @@ FileCopyrightText: NOASSERTION
 Relationship: SPDXRef-File-zephyr.elf GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-empty-file.c
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libapp.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libzephyr.a
-Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-offsets.c.obj
-Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libarch--common.a
+Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libarch--posix--core.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libsoc--native--inf-clock.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libboards--native--native-sim.a
-Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libsubsys--random.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libdrivers--console.a
-Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libdrivers--entropy.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libdrivers--timer.a
+Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libmbedTLSBase.a
+Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libmbedTLSCrypto.a
+Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libmbedTLSX509.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libmodules--mbedtls.a
-Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libtfpsacrypto.a
-Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libmbedx509.a
-Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libmbedtls.a
 Relationship: SPDXRef-File-zephyr.elf STATIC_LINK SPDXRef-File-libkernel.a
+
+##### Package: zephyr-property-target
+
+PackageName: zephyr-property-target
+SPDXID: SPDXRef-zephyr-property-target
+PackageLicenseConcluded: NOASSERTION
+PackageLicenseDeclared: NOASSERTION
+PackageCopyrightText: NOASSERTION
+PackageDownloadLocation: NOASSERTION
+FilesAnalyzed: false
+PackageComment: Utility target; no files
+

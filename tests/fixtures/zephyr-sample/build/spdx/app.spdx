@@ -3,9 +3,8 @@ DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: app-sources
 DocumentNamespace: https://example.invalid/cra-kit/zephyr-sample/app
-Creator: Organization: The Zephyr Project
-Creator: Tool: Zephyr SPDX builder-4.5.0
-Created: 2026-12-14T22:19:18Z
+Creator: Tool: Zephyr SPDX builder
+Created: 2026-12-21T22:26:15Z
 
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-app-sources
 
@@ -20,13 +19,12 @@ PrimaryPackagePurpose: SOURCE
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: NOASSERTION
 FilesAnalyzed: true
-PackageVerificationCode: 18c8da02e851771fc76d19d37aecce8c9334b148
+PackageVerificationCode: 1842c42246ba3a7f14aaaf14b223aa79d6172d65
 
 FileName: ./src/main.c
 SPDXID: SPDXRef-File-main.c
-FileChecksum: SHA1: 471a84e9aa66839925cf277aa8eaf380acd3e375
-FileChecksum: SHA256: f87a7c514a52c8a4a04fd67483105eba4cfa81422cdae3904a7a6afa6b5ac036
-FileChecksum: SHA512: 3e4ee1d936868a532121a9b40c55a62aba276c3fdf7d374114ead37b081f2ad276e7415f9e00aef3fba0fbb857617cae62c95ecceb0fc93bf76052aafa677d17
+FileChecksum: SHA1: ca49f3f656b5bfc2027ce091dbd7119adb19a4dd
+FileChecksum: SHA256: 8d265c7b73a684fa2c5f52a87c7ca7227a3b56f540da867adea7e9daad22f50e
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
@@ -35,7 +33,6 @@ FileName: ./src/third_party/cjson/cJSON.c
 SPDXID: SPDXRef-File-cJSON.c
 FileChecksum: SHA1: 56c90de767bc63cf29655fbf470bb49cb85443e2
 FileChecksum: SHA256: 12cf860b7ac732733baf5de53fae276a4791160a501dafe2935e317c979fab1f
-FileChecksum: SHA512: cd4f314641e122307ee22d1a2e674873ba6c66b8d968d8fd15e26b50c8e9e18db5612ae4e0d31b87e531add8425b456767ad63dcb08b79134add830f00bca88e
 LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION

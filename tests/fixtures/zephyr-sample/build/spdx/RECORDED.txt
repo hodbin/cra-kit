@@ -1,4 +1,4 @@
-zephyr_revision: 41d10b59730406bbab4ca9f1fbbe9e96aafb4966
+zephyr_revision: bbbf8b30094dacd0d6830946ba206bcec8af6b0c
 west_version: v1.5.0
 board: native_sim/native/64
 path_prefix_replaced_with: /work

@@ -3,26 +3,11 @@ DataLicense: CC0-1.0
 SPDXID: SPDXRef-DOCUMENT
 DocumentName: modules-deps
 DocumentNamespace: https://example.invalid/cra-kit/zephyr-sample/modules-deps
-Creator: Organization: The Zephyr Project
-Creator: Tool: Zephyr SPDX builder-4.5.0
-Created: 2026-12-14T22:19:18Z
+Creator: Tool: Zephyr SPDX builder
+Created: 2026-12-21T22:26:15Z
 
-Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-zephyr-deps
-
-##### Package: zephyr-deps
-
-PackageName: zephyr-deps
-SPDXID: SPDXRef-zephyr-deps
-PackageLicenseConcluded: NOASSERTION
-PackageLicenseDeclared: NOASSERTION
-PackageCopyrightText: NOASSERTION
-PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/zephyr@41d10b59730406bbab4ca9f1fbbe9e96aafb4966
-PackageVersion: 4.5.0
-PackageSupplier: Organization: The Zephyr Project
-ExternalRef: PACKAGE-MANAGER purl pkg:github/zephyrproject-rtos/zephyr@41d10b59730406bbab4ca9f1fbbe9e96aafb4966
-ExternalRef: SECURITY cpe23Type cpe:2.3:o:zephyrproject:zephyr:4.5.0:-:*:*:*:*:*:*
-PackageComment: <text>Reference-only package for the Zephyr RTOS itself, the common dependency shared by every module dependency package; it carries no files.</text>
-FilesAnalyzed: false
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-littlefs-deps
+Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-mbedtls-deps
 
 ##### Package: littlefs-deps
 
@@ -31,14 +16,10 @@ SPDXID: SPDXRef-littlefs-deps
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/littlefs@e9a8638fc228e43a3156ed3ac602229af3e3c1d5
-PackageVersion: e9a8638fc228e43a3156ed3ac602229af3e3c1d5
-PackageSupplier: Organization: The Zephyr Project
-ExternalRef: PACKAGE-MANAGER purl pkg:github/zephyrproject-rtos/littlefs@e9a8638fc228e43a3156ed3ac602229af3e3c1d5
-PackageComment: <text>Reference-only dependency package: identifies an upstream Zephyr module (download location, and PURL/CPE where known) for supply-chain and vulnerability tracking. One is emitted for every module in the west manifest, whether or not its code is built, and it carries no files.</text>
+PackageDownloadLocation: NOASSERTION
 FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-Relationship: SPDXRef-littlefs-deps DEPENDENCY_OF SPDXRef-zephyr-deps
 ##### Package: mbedtls-deps
 
 PackageName: mbedtls-deps
@@ -46,28 +27,9 @@ SPDXID: SPDXRef-mbedtls-deps
 PackageLicenseConcluded: NOASSERTION
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
-PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/mbedtls@c43f34b93797e81fd0257c30004dcd0ae332ae51
-PackageVersion: 4.1.1
-PackageSupplier: Organization: The Zephyr Project
-ExternalRef: SECURITY cpe23Type cpe:2.3:a:trustedfirmware:mbed_tls:4.1.1:*:*:*:*:*:*:*
-ExternalRef: PACKAGE-MANAGER purl pkg:github/Mbed-TLS/mbedtls@v4.1.1
-PackageComment: <text>Reference-only dependency package: identifies an upstream Zephyr module (download location, and PURL/CPE where known) for supply-chain and vulnerability tracking. One is emitted for every module in the west manifest, whether or not its code is built, and it carries no files.</text>
+PackageDownloadLocation: NOASSERTION
+ExternalRef: SECURITY cpe23Type cpe:2.3:a:arm:mbed_tls:3.6.5:*:*:*:*:*:*:*
+ExternalRef: PACKAGE_MANAGER purl pkg:github/Mbed-TLS/mbedtls@v3.6.5
 FilesAnalyzed: false
+PackageComment: Utility target; no files
 
-Relationship: SPDXRef-mbedtls-deps DEPENDENCY_OF SPDXRef-zephyr-deps
-##### Package: tf-psa-crypto-deps
-
-PackageName: tf-psa-crypto-deps
-SPDXID: SPDXRef-tf-psa-crypto-deps
-PackageLicenseConcluded: NOASSERTION
-PackageLicenseDeclared: NOASSERTION
-PackageCopyrightText: NOASSERTION
-PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/tf-psa-crypto@765af96a20a2b408474dcd950372ba9af4d26b62
-PackageVersion: 1.1.1
-PackageSupplier: Organization: The Zephyr Project
-ExternalRef: SECURITY cpe23Type cpe:2.3:a:trustedfirmware:tf-psa-crypto:1.1.1:*:*:*:*:*:*:*
-ExternalRef: PACKAGE-MANAGER purl pkg:github/Mbed-TLS/TF-PSA-Crypto@v1.1.1
-PackageComment: <text>Reference-only dependency package: identifies an upstream Zephyr module (download location, and PURL/CPE where known) for supply-chain and vulnerability tracking. One is emitted for every module in the west manifest, whether or not its code is built, and it carries no files.</text>
-FilesAnalyzed: false
-
-Relationship: SPDXRef-tf-psa-crypto-deps DEPENDENCY_OF SPDXRef-zephyr-deps
