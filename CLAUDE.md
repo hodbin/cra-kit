@@ -62,7 +62,9 @@ src/cra_kit/
     merge.py        how cra-components.yaml entries combine with detection
     spdx_tagvalue.py  minimal reader for `west spdx` tag-value files (spdx-tools'
                     full parser takes seconds per hundred files)
-  identity/purl.py  PURL derivation (CPE comes in M3, from a curated table only)
+  identity/purl.py  PURL derivation
+  identity/cpe.py   reviewed CPE table (FreeRTOS, lwIP, cJSON), checked against the
+                    NVD CPE dictionary (evidence: tests/data/nvd-cpe-evidence/)
   identity/known.py reviewed table of libraries whose version file cra-kit reads
                     (FreeRTOS-Kernel, lwIP, CMSIS-Core, STM32F4 HAL)
   sbom/spdx.py      internal model -> spdx-tools Document -> JSON

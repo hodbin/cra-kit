@@ -1,0 +1,12 @@
+{
+  "query": "keywordSearch=freertos",
+  "timestamp": "2026-12-21T23:19:38.517",
+  "totalResults": 248,
+  "part_vendor_product_counts": {
+    "o:amazon:freertos": 135,
+    "a:amazon:amazon_web_services_freertos": 31,
+    "a:amazon:freertos-plus-tcp": 20,
+    "a:freertos:coremqtt": 15,
+    "o:amazon:freertos\\+fat": 1
+  }
+}

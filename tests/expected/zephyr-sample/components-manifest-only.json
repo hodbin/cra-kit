@@ -1,6 +1,10 @@
 {
-  "_comment": "Hand-written for Zephyr v3.7.2. Same project without build output: every project of the resolved west manifest is listed as declared but unverified, with PURLs derived from the manifest (url + revision). No CPE is guessed.",
-  "product": {"name": "sample-sensor", "version": "1.0.0", "manufacturer": "Example Devices Ltd."},
+  "_comment": "Hand-written for Zephyr v3.7.2. Same project without build output: every project of the resolved west manifest is listed as declared but unverified, with PURLs derived from the manifest (url + revision). No CPE is guessed. CPEs of FreeRTOS-Kernel, lwIP and cJSON come from the reviewed table in identity/cpe.py (FreeRTOS: leading 'V' dropped, as in the NVD dictionary).",
+  "product": {
+    "name": "sample-sensor",
+    "version": "1.0.0",
+    "manufacturer": "Example Devices Ltd."
+  },
   "components": [
     {
       "name": "cJSON",
@@ -9,7 +13,7 @@
       "download_location": "https://github.com/DaveGamble/cJSON",
       "license_declared": "MIT",
       "purl": "pkg:github/davegamble/cjson@v1.7.18",
-      "cpe": null,
+      "cpe": "cpe:2.3:a:davegamble:cjson:1.7.18:*:*:*:*:*:*:*",
       "origin": "cra-components",
       "usage": "user-declared",
       "identity_source": "cra-components"

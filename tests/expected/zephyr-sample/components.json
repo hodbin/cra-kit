@@ -1,6 +1,10 @@
 {
-  "_comment": "Hand-written for Zephyr v3.7.2 (LTS3). Build output present: littlefs is in the manifest but none of its files were built, so it is not listed. Version and download location come from the '-sources' packages of zephyr.spdx; PURL/CPE from modules-deps.spdx (each module's zephyr/module.yml) where present. mbedtls therefore shows the pinned commit next to the upstream identity v3.6.5 that module.yml declares. Zephyr 3.7 writes its own PURL with the invalid type 'github.com'; cra-kit corrects the type to 'github'.",
-  "product": {"name": "sample-sensor", "version": "1.0.0", "manufacturer": "Example Devices Ltd."},
+  "_comment": "Hand-written for Zephyr v3.7.2 (LTS3). Build output present: littlefs is in the manifest but none of its files were built, so it is not listed. Version and download location come from the '-sources' packages of zephyr.spdx; PURL/CPE from modules-deps.spdx (each module's zephyr/module.yml) where present. mbedtls therefore shows the pinned commit next to the upstream identity v3.6.5 that module.yml declares. Zephyr 3.7 writes its own PURL with the invalid type 'github.com'; cra-kit corrects the type to 'github'. CPEs of FreeRTOS-Kernel, lwIP and cJSON come from the reviewed table in identity/cpe.py (FreeRTOS: leading 'V' dropped, as in the NVD dictionary).",
+  "product": {
+    "name": "sample-sensor",
+    "version": "1.0.0",
+    "manufacturer": "Example Devices Ltd."
+  },
   "components": [
     {
       "name": "cJSON",
@@ -9,7 +13,7 @@
       "download_location": "https://github.com/DaveGamble/cJSON",
       "license_declared": "MIT",
       "purl": "pkg:github/davegamble/cjson@v1.7.18",
-      "cpe": null,
+      "cpe": "cpe:2.3:a:davegamble:cjson:1.7.18:*:*:*:*:*:*:*",
       "origin": "cra-components",
       "usage": "built",
       "identity_source": "cra-components"

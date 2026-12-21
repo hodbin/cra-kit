@@ -1,6 +1,10 @@
 {
-  "_comment": "Hand-written, M2. Same project without the CMake File API reply: nothing is known about what is compiled, so detected components are declared but unverified and the vendor driver is only user-declared.",
-  "product": {"name": "sample-gateway", "version": "2.4.1", "manufacturer": "Example Devices Ltd."},
+  "_comment": "Hand-written, M2. Same project without the CMake File API reply: nothing is known about what is compiled, so detected components are declared but unverified and the vendor driver is only user-declared. CPEs of FreeRTOS-Kernel, lwIP and cJSON come from the reviewed table in identity/cpe.py (FreeRTOS: leading 'V' dropped, as in the NVD dictionary).",
+  "product": {
+    "name": "sample-gateway",
+    "version": "2.4.1",
+    "manufacturer": "Example Devices Ltd."
+  },
   "components": [
     {
       "name": "acme-sensor-driver",
@@ -21,7 +25,7 @@
       "download_location": "git+https://github.com/FreeRTOS/FreeRTOS-Kernel.git@V11.1.0",
       "license_declared": null,
       "purl": "pkg:github/freertos/freertos-kernel@V11.1.0",
-      "cpe": null,
+      "cpe": "cpe:2.3:o:amazon:freertos:11.1.0:*:*:*:*:*:*:*",
       "origin": "git-submodule",
       "usage": "declared-unverified",
       "identity_source": "derived"
@@ -33,7 +37,7 @@
       "download_location": null,
       "license_declared": null,
       "purl": "pkg:generic/lwip@2.2.0",
-      "cpe": null,
+      "cpe": "cpe:2.3:a:lwip_project:lwip:2.2.0:*:*:*:*:*:*:*",
       "origin": "copied-source",
       "usage": "declared-unverified",
       "identity_source": "derived"

@@ -1,0 +1,9 @@
+{
+  "query": "keywordSearch=cjson",
+  "timestamp": "2026-12-21T23:20:07.928",
+  "totalResults": 98,
+  "part_vendor_product_counts": {
+    "a:davegamble:cjson": 49,
+    "a:cjson_project:cjson": 1
+  }
+}

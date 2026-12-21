@@ -1,0 +1,8 @@
+{
+  "query": "keywordSearch=cmsis",
+  "timestamp": "2026-12-21T23:19:53.258",
+  "totalResults": 5,
+  "part_vendor_product_counts": {
+    "o:arm:cmsis-rtos": 5
+  }
+}
