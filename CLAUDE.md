@@ -202,6 +202,10 @@ originally planned order "OSV, then NVD":
 - Scope answers record the manufacturer's statements; cra-kit concludes
   nothing from them and never skips questions.
 - English quotes are the official text; Turkish wording is a translation.
+  Turkish terms (owner's choice, enforced by a test): "Ek" for Annex,
+  "Bölüm" for Part.
+- Every Article 13 and 14 paragraph is asked about, except those addressed
+  to the Commission (`not_asked`: 13(24), 14(9), 14(10)).
 - Wording approval: set `approved: true` per question after the user approves
   it, then regenerate `docs/questionnaire-review.md`
   (`python3 tools/questionnaire_review.py`; a test checks it is current).

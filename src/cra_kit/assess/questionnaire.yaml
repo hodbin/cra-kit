@@ -27,10 +27,9 @@ sources:
 
 # Article 13 and 14 paragraphs that no question asks about, so that they are
 # visibly left out rather than silently missing (see docs/questionnaire-review.md).
+# All three are addressed to the Commission, not to the manufacturer.
 not_asked:
-  cra: ["013.001", "013.007", "013.010", "013.011", "013.014", "013.020", "013.021", "013.022",
-        "013.023", "013.024", "013.025", "014.004", "014.005", "014.006", "014.007", "014.009",
-        "014.010"]
+  cra: ["013.024", "014.009", "014.010"]
 
 sections:
   - id: A
@@ -131,7 +130,7 @@ sections:
             quote: "listed in Annex III to Regulation (EU) 2024/2847 shall be as set out in Annex I to this Regulation"
         text:
           en: "According to the manufacturer, does the core functionality of the product match one of the categories in Annex III? The technical descriptions are in Annex I to Implementing Regulation (EU) 2025/2392."
-          tr: "Üreticiye göre ürünün temel işlevi Annex III'teki kategorilerden birine karşılık geliyor mu? Teknik tanımlar (AB) 2025/2392 sayılı Uygulama Tüzüğünün Annex I'indedir."
+          tr: "Üreticiye göre ürünün temel işlevi Ek III'teki kategorilerden birine karşılık geliyor mu? Teknik tanımlar (AB) 2025/2392 sayılı Uygulama Tüzüğünün Ek I'inde yer alır."
         options:
           - {id: III-I-1, cite: [{source: cra, ref: "Annex III, Class I, 1", element: anx_III, quote: "Identity management systems and privileged access management software and hardware"}], text: {en: "Class I, 1: identity management / privileged access management systems", tr: "Sınıf I, 1: kimlik yönetimi / ayrıcalıklı erişim yönetimi sistemleri"}}
           - {id: III-I-2, cite: [{source: cra, ref: "Annex III, Class I, 2", element: anx_III, quote: "Standalone and embedded browsers"}], text: {en: "Class I, 2: standalone and embedded browsers", tr: "Sınıf I, 2: bağımsız ve gömülü tarayıcılar"}}
@@ -171,7 +170,7 @@ sections:
             quote: "listed in Annex IV to Regulation (EU) 2024/2847 shall be as set out in the Annex II to this Regulation"
         text:
           en: "According to the manufacturer, does the core functionality of the product match one of the categories in Annex IV? The technical descriptions are in Annex II to Implementing Regulation (EU) 2025/2392."
-          tr: "Üreticiye göre ürünün temel işlevi Annex IV'teki kategorilerden birine karşılık geliyor mu? Teknik tanımlar (AB) 2025/2392 sayılı Uygulama Tüzüğünün Annex II'sindedir."
+          tr: "Üreticiye göre ürünün temel işlevi Ek IV'teki kategorilerden birine karşılık geliyor mu? Teknik tanımlar (AB) 2025/2392 sayılı Uygulama Tüzüğünün Ek II'sinde yer alır."
         options:
           - {id: IV-1, cite: [{source: cra, ref: "Annex IV, 1", element: anx_IV, quote: "Hardware Devices with Security Boxes"}], text: {en: "1: hardware devices with security boxes", tr: "1: güvenlik kutulu donanım cihazları"}}
           - {id: IV-2, cite: [{source: cra, ref: "Annex IV, 2", element: anx_IV, quote: "Smart meter gateways within smart metering systems"}], text: {en: "2: smart meter gateways", tr: "2: akıllı sayaç ağ geçitleri"}}
@@ -211,7 +210,7 @@ sections:
             quote: "Where certain essential cybersecurity requirements are not applicable to the product with digital elements, the manufacturer shall include a clear justification to that effect in that technical documentation"
         text:
           en: "Does the risk assessment state, for each requirement in Annex I, Part I, point (2), whether and how it applies, with a clear justification in the technical documentation for any requirement that does not apply?"
-          tr: "Risk değerlendirmesi, Annex I Part I (2)'deki her gereksinim için uygulanıp uygulanmadığını ve nasıl uygulandığını belirtiyor mu; uygulanmayan gereksinimler için teknik dosyada açık bir gerekçe var mı?"
+          tr: "Risk değerlendirmesi, Ek I, Bölüm I, bent (2)'deki her gereksinim için uygulanıp uygulanmadığını ve nasıl uygulandığını belirtiyor mu; uygulanmayan gereksinimler için teknik dosyada açık bir gerekçe var mı?"
       - id: B3
         type: evidence
         approved: false
@@ -310,15 +309,109 @@ sections:
               en: "The manufacturer's name and postal and digital contact details are on the product, its packaging or an accompanying document."
               tr: "Üreticinin adı ile posta ve dijital iletişim bilgileri ürünün, ambalajının ya da ürünle gelen bir belgenin üzerinde yer alıyor."
 
+      - id: B10
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 13(7)"
+            element: "013.007"
+            quote: "The manufacturers shall systematically document, in a manner that is proportionate to the nature and the cybersecurity risks, relevant cybersecurity aspects concerning the products"
+        text:
+          en: "Are relevant cybersecurity aspects of the product systematically documented, including vulnerabilities the manufacturer becomes aware of and relevant information from third parties, with the risk assessment updated where applicable?"
+          tr: "Ürünün ilgili siber güvenlik yönleri, üreticinin haberdar olduğu açıklar ve üçüncü taraflardan gelen ilgili bilgiler dahil, sistematik olarak belgeleniyor mu; uygun olduğunda risk değerlendirmesi güncelleniyor mu?"
+      - id: B11
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 13(10)"
+            element: "013.010"
+            quote: "provided that the users of the versions that were previously placed on the market have access to the version last placed on the market free of charge"
+        not_applicable:
+          basis:
+            - source: cra
+              ref: "Art. 13(10)"
+              element: "013.010"
+              quote: "Where a manufacturer has placed subsequent substantially modified versions of a software product on the market"
+        text:
+          en: "If vulnerability remediation (Annex I, Part II, point (2)) is ensured only for the last substantially modified version of a software product placed on the market: do users of earlier versions get that version free of charge, without additional costs to adjust their hardware and software environment?"
+          tr: "Açıkların giderilmesi (Ek I, Bölüm II, bent (2)) bir yazılım ürününün yalnızca piyasaya sunulan son esaslı değiştirilmiş sürümü için sağlanıyorsa: önceki sürümlerin kullanıcıları bu sürüme ücretsiz ve donanım ile yazılım ortamlarını uyarlamak için ek maliyete katlanmadan erişebiliyor mu?"
+      - id: B12
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 13(11)"
+            element: "013.011"
+            quote: "users shall be clearly informed in an easily accessible manner about risks associated with using unsupported software"
+        not_applicable:
+          basis:
+            - source: cra
+              ref: "Art. 13(11)"
+              element: "013.011"
+              quote: "Manufacturers may maintain public software archives enhancing user access to historical versions. In those cases"
+        text:
+          en: "If public software archives of historical versions are maintained: are users clearly informed, in an easily accessible manner, about the risks of using unsupported software?"
+          tr: "Eski sürümlerin herkese açık yazılım arşivleri tutuluyorsa: kullanıcılar desteklenmeyen yazılım kullanmanın riskleri konusunda kolay erişilebilir biçimde açıkça bilgilendiriliyor mu?"
+      - id: B13
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 13(14)"
+            element: "013.014"
+            quote: "Manufacturers shall ensure that procedures are in place for products with digital elements that are part of a series of production to remain in conformity with this Regulation"
+        text:
+          en: "Are procedures in place so that products made in series remain in conformity, taking into account changes in the development and production process, in the design or characteristics of the product, and in the standards, certification schemes or common specifications applied?"
+          tr: "Seri üretilen ürünlerin uygunluğunu korumasını sağlayan prosedürler var mı; geliştirme ve üretim sürecindeki, ürünün tasarımı ya da özelliklerindeki ve uygulanan standart, sertifikasyon şeması veya ortak spesifikasyonlardaki değişiklikler dikkate alınıyor mu?"
+      - id: B14
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 13(21)"
+            element: "013.021"
+            quote: "shall immediately take the corrective measures necessary to bring that product with digital elements or the manufacturer's processes into conformity, or to withdraw or recall the product"
+        text:
+          en: "Is there a process, for the support period, to take corrective measures immediately, or to withdraw or recall the product, when the manufacturer knows or has reason to believe that the product or its processes do not meet the essential cybersecurity requirements?"
+          tr: "Destek süresi boyunca, ürünün ya da süreçlerin temel siber güvenlik gereksinimlerini karşılamadığı bilindiğinde ya da buna inanmak için neden olduğunda, hemen düzeltici önlem almak ya da ürünü piyasadan çekmek veya geri çağırmak için bir süreç var mı?"
+      - id: B15
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 13(22)"
+            element: "013.022"
+            quote: "upon a reasoned request from a market surveillance authority, provide that authority, in a language which can be easily understood by that authority, with all the information and documentation"
+        text:
+          en: "Can the manufacturer provide a market surveillance authority, on reasoned request and in a language it easily understands, with all information and documentation needed to demonstrate conformity, and cooperate with it on measures to eliminate cybersecurity risks?"
+          tr: "Üretici, bir piyasa gözetim otoritesine gerekçeli talebi üzerine ve otoritenin kolayca anlayacağı bir dilde, uygunluğu göstermek için gereken tüm bilgi ve belgeleri sağlayabiliyor ve siber güvenlik risklerini gidermeye yönelik önlemlerde onunla işbirliği yapabiliyor mu?"
+      - id: B16
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 13(23)"
+            element: "013.023"
+            quote: "shall inform, before the cessation of operations takes effect, the relevant market surveillance authorities"
+        text:
+          en: "Is it arranged that, if the manufacturer ceases operations and as a result cannot comply, the market surveillance authorities and, to the extent possible, the users are informed before the cessation takes effect?"
+          tr: "Üretici faaliyetlerini sona erdirir ve bu yüzden yükümlülüklerini yerine getiremezse, piyasa gözetim otoritelerinin ve mümkün olduğunca kullanıcıların sona erme yürürlüğe girmeden önce bilgilendirilmesi sağlanmış mı?"
+
   - id: C
     title:
       en: "Essential cybersecurity requirements (Annex I, Part I)"
-      tr: "Temel siber güvenlik gereksinimleri (Annex I, Part I)"
+      tr: "Temel siber güvenlik gereksinimleri (Ek I, Bölüm I)"
     questions:
       - id: C1
         type: evidence
         approved: false
         cite:
+          - source: cra
+            ref: "Art. 13(1)"
+            element: "013.001"
+            quote: "manufacturers shall ensure that it has been designed, developed and produced in accordance with the essential cybersecurity requirements set out in Part I of Annex I"
           - source: cra
             ref: "Annex I, Part I(1)"
             element: anx_I
@@ -418,7 +511,7 @@ sections:
   - id: D
     title:
       en: "Vulnerability handling requirements (Annex I, Part II)"
-      tr: "Açık yönetimi gereksinimleri (Annex I, Part II)"
+      tr: "Açık yönetimi gereksinimleri (Ek I, Bölüm II)"
     questions:
       - id: D1
         type: evidence
@@ -539,9 +632,13 @@ sections:
             ref: "Art. 14(2)(c)"
             element: "014.002"
             quote: "a final report, no later than 14 days after a corrective or mitigating measure is available"
+          - source: cra
+            ref: "Art. 14(7)"
+            element: "014.007"
+            quote: "shall be submitted using the electronic notification end-point of the CSIRT designated as coordinator of the Member State where the manufacturers have their main establishment"
         text:
-          en: "Is there a process to notify actively exploited vulnerabilities via the single reporting platform (early warning within 24 hours, notification within 72 hours, final report within 14 days of a corrective measure)?"
-          tr: "Aktif olarak istismar edilen açıkları tek bildirim platformu üzerinden bildirmek için bir süreç var mı (24 saat içinde erken uyarı, 72 saat içinde bildirim, düzeltici önlemden sonra 14 gün içinde nihai rapor)?"
+          en: "Is there a process to notify actively exploited vulnerabilities via the single reporting platform, through the end-point of the coordinating CSIRT of the Member State of main establishment (early warning within 24 hours, notification within 72 hours, final report within 14 days of a corrective measure)?"
+          tr: "Aktif olarak istismar edilen açıkları tek bildirim platformu üzerinden, ana yerleşim yerinin bulunduğu üye devletin koordinatör CSIRT'ünün bildirim noktası aracılığıyla bildirmek için bir süreç var mı (24 saat içinde erken uyarı, 72 saat içinde bildirim, düzeltici önlemden sonra 14 gün içinde nihai rapor)?"
       - id: E2
         type: evidence
         approved: false
@@ -550,9 +647,25 @@ sections:
             ref: "Art. 14(3)"
             element: "014.003"
             quote: "A manufacturer shall notify any severe incident having an impact on the security of the product with digital elements that it becomes aware of"
+          - source: cra
+            ref: "Art. 14(4)(a)"
+            element: "014.004"
+            quote: "an early warning notification of a severe incident having an impact on the security of the product with digital elements, without undue delay and in any event within 24 hours"
+          - source: cra
+            ref: "Art. 14(4)(b)"
+            element: "014.004"
+            quote: "an incident notification, without undue delay and in any event within 72 hours of the manufacturer becoming aware of the incident"
+          - source: cra
+            ref: "Art. 14(4)(c)"
+            element: "014.004"
+            quote: "a final report, within one month after the submission of the incident notification"
+          - source: cra
+            ref: "Art. 14(5)"
+            element: "014.005"
+            quote: "an incident having an impact on the security of the product with digital elements shall be considered to be severe where"
         text:
-          en: "Is there a process to notify severe incidents having an impact on the security of the product via the single reporting platform?"
-          tr: "Ürünün güvenliğini etkileyen ciddi olayları tek bildirim platformu üzerinden bildirmek için bir süreç var mı?"
+          en: "Is there a process to recognise severe incidents having an impact on the security of the product (as Art. 14(5) defines them) and to notify them via the single reporting platform (early warning within 24 hours, incident notification within 72 hours, final report within one month of the notification)?"
+          tr: "Ürünün güvenliğini etkileyen ciddi olayları (Madde 14(5)'teki tanıma göre) tanımak ve tek bildirim platformu üzerinden bildirmek için bir süreç var mı (24 saat içinde erken uyarı, 72 saat içinde olay bildirimi, bildirimden sonra bir ay içinde nihai rapor)?"
       - id: E3
         type: evidence
         approved: false
@@ -565,10 +678,22 @@ sections:
           en: "Is there a process to inform impacted users (and where appropriate all users) about an actively exploited vulnerability or severe incident and the mitigations they can apply?"
           tr: "Aktif olarak istismar edilen bir açık ya da ciddi bir olay hakkında etkilenen kullanıcıları (uygun olduğunda tüm kullanıcıları) ve alabilecekleri önlemleri bilgilendirmek için bir süreç var mı?"
 
+      - id: E4
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 14(6)"
+            element: "014.006"
+            quote: "may request manufacturers to provide an intermediate report on relevant status updates"
+        text:
+          en: "Can the manufacturer provide an intermediate report on relevant status updates about an actively exploited vulnerability or severe incident when the coordinating CSIRT requests it?"
+          tr: "Koordinatör CSIRT talep ettiğinde üretici, aktif olarak istismar edilen bir açık ya da ciddi bir olay hakkında ilgili durum güncellemelerini içeren bir ara rapor sunabiliyor mu?"
+
   - id: F
     title:
       en: "Information and instructions to the user (Annex II)"
-      tr: "Kullanıcıya yönelik bilgi ve talimatlar (Annex II)"
+      tr: "Kullanıcıya yönelik bilgi ve talimatlar (Ek II)"
     questions:
       - id: F1
         type: evidence_checklist
@@ -626,7 +751,7 @@ sections:
           - id: 8f
             not_applicable_allowed: true
             cite: [{source: cra, ref: "Annex II, 8(f)", element: anx_II, quote: "where the product with digital elements is intended for integration into other products with digital elements"}]
-            text: {en: "Where the product is intended for integration into other products: the information the integrator needs for Annex I and Annex VII.", tr: "Ürün başka ürünlere entegre edilmek üzere tasarlandıysa: entegratörün Annex I ve Annex VII için ihtiyaç duyduğu bilgiler."}
+            text: {en: "Where the product is intended for integration into other products: the information the integrator needs for Annex I and Annex VII.", tr: "Ürün başka ürünlere entegre edilmek üzere tasarlandıysa: entegratörün Ek I ve Ek VII için ihtiyaç duyduğu bilgiler."}
           - id: "9"
             not_applicable_allowed: true
             cite: [{source: cra, ref: "Annex II, 9", element: anx_II, quote: "If the manufacturer decides to make available the software bill of materials to the user"}]
@@ -670,7 +795,7 @@ sections:
             text: {en: "General description (hardware): photographs or illustrations of external features, marking and internal layout.", tr: "Genel tanım (donanım): dış özellikleri, işaretlemeyi ve iç yerleşimi gösteren fotoğraf veya çizimler."}
           - id: 1d
             cite: [{source: cra, ref: "Annex VII, 1(d)", element: anx_VII, quote: "user information and instructions as set out in Annex II"}]
-            text: {en: "General description: user information and instructions (Annex II).", tr: "Genel tanım: kullanıcı bilgi ve talimatları (Annex II)."}
+            text: {en: "General description: user information and instructions (Ek II).", tr: "Genel tanım: kullanıcı bilgi ve talimatları (Ek II)."}
           - id: 2a
             cite: [{source: cra, ref: "Annex VII, 2(a)", element: anx_VII, quote: "a description of the system architecture explaining how software components build on or feed into each other"}]
             text: {en: "Design and development information, including a description of the system architecture.", tr: "Tasarım ve geliştirme bilgileri, sistem mimarisinin açıklaması dahil."}
@@ -748,3 +873,25 @@ sections:
         text:
           en: "Are the technical documentation and the EU declaration of conformity kept available to market surveillance authorities for at least 10 years, or for the support period if longer?"
           tr: "Teknik dosya ve AB uygunluk beyanı piyasa gözetim otoritelerinin kullanımı için en az 10 yıl, ya da daha uzunsa destek süresi boyunca saklanıyor mu?"
+      - id: G6
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 13(20)"
+            element: "013.020"
+            quote: "Manufacturers shall either provide a copy of the EU declaration of conformity or a simplified EU declaration of conformity with the product"
+        text:
+          en: "Is a copy of the EU declaration of conformity, or a simplified one giving the exact internet address of the full declaration, provided with the product?"
+          tr: "Ürünle birlikte AB uygunluk beyanının bir kopyası ya da tam beyanın tam internet adresini veren basitleştirilmiş bir AB uygunluk beyanı veriliyor mu?"
+      - id: G7
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 13(25)"
+            element: "013.025"
+            quote: "market surveillance authorities may request manufacturers of such categories of products with digital elements to provide the relevant software bills of materials"
+        text:
+          en: "Can the software bill of materials be provided when a market surveillance authority requests it for a Union-wide dependency assessment?"
+          tr: "Bir piyasa gözetim otoritesi Birlik çapında bir bağımlılık değerlendirmesi için talep ettiğinde yazılım malzeme listesi (SBOM) sunulabiliyor mu?"

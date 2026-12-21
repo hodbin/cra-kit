@@ -92,3 +92,13 @@ def test_numbers_in_question_text_come_from_the_quotes(question):
         assert re.search(rf"\b{number}\s*{unit[:3]}", quotes, re.I), f"{number} {unit}"
     for sub in [question, *question.items, *question.options]:
         assert re.findall(r"\d+", sub.text["en"]) == re.findall(r"\d+", sub.text["tr"]), sub.id
+
+
+def test_turkish_text_uses_ek_and_bolum():
+    """The user's terminology: 'Ek' for Annex and 'Bölüm' for Part in Turkish."""
+    texts = [s.title["tr"] for s in Q.sections] + [s.note["tr"] for s in Q.sections if s.note]
+    for question in Q.questions:
+        texts.append(question.text["tr"])
+        texts += [sub.text["tr"] for sub in question.items + question.options]
+    offending = [t for t in texts if re.search(r"\bAnnex\b|\bPart\b", t)]
+    assert offending == []
