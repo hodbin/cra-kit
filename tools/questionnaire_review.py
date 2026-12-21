@@ -11,6 +11,11 @@ from pathlib import Path
 
 from cra_kit.assess.questionnaire import load_questionnaire
 
+sys.path.insert(0, str(Path(__file__).parent))
+from extract_annex import blocks  # noqa: E402
+
+REFERENCE = Path(__file__).parents[1] / "docs" / "reference"
+
 OUT = Path(__file__).parents[1] / "docs" / "questionnaire-review.md"
 TYPE = {
     "statement": "statement (yes / no / unsure)",
@@ -70,6 +75,18 @@ def render() -> str:
                     src = "; ".join(f"{c.ref}: “{c.quote}”" for c in s.cite)
                     lines.append(f"| {s.id}{na} | {src} | {s.text['en']} | {s.text['tr']} |")
                 lines.append("")
+    lines += [
+        "## Not asked / Sorulmayanlar",
+        "",
+        "Article 13 and 14 paragraphs that no question asks about (`not_asked` in the"
+        " questionnaire). Opening words of the official text:",
+        "",
+    ]
+    xhtml = REFERENCE / q.sources["cra"]["file"]
+    for pid in q.not_asked.get("cra", []):
+        article, paragraph = (int(x) for x in pid.split("."))
+        words = " ".join(" ".join(blocks(xhtml, pid)).split()[:22])
+        lines.append(f"- **Art. {article}({paragraph})**: {words} …")
     return "\n".join(lines).rstrip() + "\n"
 
 

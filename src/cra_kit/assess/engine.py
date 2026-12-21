@@ -13,7 +13,7 @@ from pathlib import Path
 
 import yaml
 
-from cra_kit.assess.questionnaire import Questionnaire
+from cra_kit.assess.questionnaire import Question, Questionnaire
 from cra_kit.errors import CraKitError
 from cra_kit.i18n import t
 
@@ -38,6 +38,15 @@ def empty_answers(q: Questionnaire) -> dict:
     }
 
 
+def cites_art13_4(question: Question) -> bool:
+    """Art. 13(4) requires a justification only where it is the cited basis (Annex I)."""
+    return any(c.ref.startswith("Art. 13(4)") for c in question.not_applicable_basis)
+
+
+def questionnaire_changed(q: Questionnaire, data: dict) -> bool:
+    return data.get("questionnaire_sha256") not in (None, q.sha256)
+
+
 def load_answers(path: Path) -> dict:
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     if not isinstance(data, dict) or data.get("format") != ANSWERS_FORMAT:
@@ -51,7 +60,9 @@ def save_answers(path: Path, data: dict) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def _check_evidence(record: dict, where: str, na_allowed: bool, errors: list[str]) -> None:
+def _check_evidence(
+    record: dict, where: str, na_allowed: bool, errors: list[str], art13_4: bool = False
+) -> None:
     answer = record.get("answer")
     if answer not in EVIDENCE:
         errors.append(t("error_answer_value", where=where, allowed=", ".join(EVIDENCE)))
@@ -60,7 +71,8 @@ def _check_evidence(record: dict, where: str, na_allowed: bool, errors: list[str
         if not na_allowed:
             errors.append(t("error_na_not_allowed", where=where))
         elif not str(record.get("justification") or "").strip():
-            errors.append(t("error_na_justification", where=where))
+            key = "error_na_justification_art13" if art13_4 else "error_na_justification"
+            errors.append(t(key, where=where))
     if answer in NEEDS_REFERENCE and not record.get("evidence"):
         errors.append(t("error_evidence_missing", where=where))
 
@@ -89,7 +101,9 @@ def validate(q: Questionnaire, data: dict) -> list[str]:
             elif not question.multiple and len(value) != 1:
                 errors.append(t("error_single_choice", where=qid))
         elif question.type == "evidence":
-            _check_evidence(record, qid, question.not_applicable_allowed, errors)
+            _check_evidence(
+                record, qid, question.not_applicable_allowed, errors, cites_art13_4(question)
+            )
         elif question.type == "evidence_checklist":
             items = record.get("items") or {}
             known = {i.id: i for i in question.items}
@@ -99,7 +113,9 @@ def validate(q: Questionnaire, data: dict) -> list[str]:
                     errors.append(t("error_unknown_question", where=f"{qid}/{iid}"))
                 else:
                     na = question.item_allows_not_applicable(item)
-                    _check_evidence(item_record or {}, f"{qid}/{iid}", na, errors)
+                    _check_evidence(
+                        item_record or {}, f"{qid}/{iid}", na, errors, cites_art13_4(question)
+                    )
     return errors
 
 
@@ -174,6 +190,11 @@ def assess(q: Questionnaire, data: dict) -> dict:
             "wording_approved": not q.unapproved,
             "unapproved_questions": len(q.unapproved),
             "sources": q.sources,
+        },
+        "answers_given_for": {
+            "questionnaire_version": data.get("questionnaire_version"),
+            "questionnaire_sha256": data.get("questionnaire_sha256"),
+            "questionnaire_changed_since": questionnaire_changed(q, data),
         },
         "product": data.get("product"),
         "summary": {"evidence": counts, "statements": statements, "gaps": len(gaps)},

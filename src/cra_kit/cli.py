@@ -136,6 +136,10 @@ def assess(
     except CraKitError as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=1) from exc
+    if engine.questionnaire_changed(questionnaire, data):
+        typer.echo(
+            t("warn_questionnaire_changed", version=data.get("questionnaire_version")), err=True
+        )
     errors = engine.validate(questionnaire, data)
     if errors:
         for error in errors:

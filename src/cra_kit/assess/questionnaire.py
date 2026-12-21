@@ -82,6 +82,7 @@ class Questionnaire:
     sha256: str
     sections: list[Section]
     sources: dict[str, dict] = field(default_factory=dict)
+    not_asked: dict[str, list[str]] = field(default_factory=dict)
 
     @property
     def questions(self) -> list[Question]:
@@ -193,6 +194,7 @@ def parse(text: str) -> Questionnaire:
         sha256=hashlib.sha256(text.encode("utf-8")).hexdigest(),
         sections=sections,
         sources=sources,
+        not_asked={k: [str(i) for i in v] for k, v in (data.get("not_asked") or {}).items()},
     )
 
 

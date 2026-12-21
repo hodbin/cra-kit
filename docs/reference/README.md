@@ -21,7 +21,7 @@ Retrieved 2026-12-14 (all files). EUR-Lex (`eur-lex.europa.eu`) answers automate
 with a bot challenge, so the files were taken from the Publications Office
 Cellar, which serves the same OJ manifestations EUR-Lex links to.
 
-The annex extracts were produced by copying text from the XHTML and checked
+The annex extracts were produced with `tools/extract_annex.py` from the XHTML and checked
 paragraph by paragraph against the PDF text; the only differences are the PDF's
 page headers and footers. If an extract and the PDF ever disagree, the PDF wins.
 

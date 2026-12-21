@@ -5,7 +5,7 @@ questionnaire_version: "0.1-draft"
 product: {name: sample-sensor, version: "1.0.0"}
 answers:
   A1: {answer: "yes"}
-  A2: {answer: "no"}
+  A2: {answer: none}
   A3: {answer: "no"}
   A4: {answer: "no"}
   A5: {answer: "no"}

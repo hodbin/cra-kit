@@ -7,7 +7,7 @@ from collections.abc import Callable
 
 import typer
 
-from cra_kit.assess.engine import EVIDENCE, NEEDS_REFERENCE, STATEMENT
+from cra_kit.assess.engine import EVIDENCE, NEEDS_REFERENCE, STATEMENT, cites_art13_4
 from cra_kit.assess.questionnaire import Citation, Question, Questionnaire
 from cra_kit.i18n import t
 
@@ -36,7 +36,7 @@ def _menu(choices: list[tuple[str, str]], prompt: str) -> str:
         typer.echo(t("invalid_choice"))
 
 
-def _ask_evidence(na_allowed: bool) -> dict:
+def _ask_evidence(na_allowed: bool, art13_4: bool = False) -> dict:
     states = [s for s in EVIDENCE if na_allowed or s != "not_applicable"]
     answer = _menu([(s, t(f"evidence_{s}")) for s in states], t("prompt_answer"))
     record: dict = {"answer": answer}
@@ -47,7 +47,9 @@ def _ask_evidence(na_allowed: bool) -> dict:
                 record["evidence"] = refs
                 break
     if answer == "not_applicable":
-        record["justification"] = typer.prompt(t("prompt_justification")).strip()
+        key = "prompt_justification_art13" if art13_4 else "prompt_justification"
+        while not record.get("justification"):
+            record["justification"] = typer.prompt(t(key)).strip()
     note = typer.prompt(t("prompt_note"), default="", show_default=False).strip()
     if note:
         record["note"] = note
@@ -94,7 +96,9 @@ def run(q: Questionnaire, data: dict, save: Callable[[dict], None], lang: str) -
             elif question.type == "choice":
                 answers[question.id] = {"answer": _ask_choice(question, lang)}
             elif question.type == "evidence":
-                answers[question.id] = _ask_evidence(question.not_applicable_allowed)
+                answers[question.id] = _ask_evidence(
+                    question.not_applicable_allowed, cites_art13_4(question)
+                )
             else:
                 record = answers.setdefault(question.id, {"items": {}})
                 items = record.setdefault("items", {})
@@ -103,6 +107,8 @@ def run(q: Questionnaire, data: dict, save: Callable[[dict], None], lang: str) -
                         continue
                     typer.echo(f"\n{question.id}/{item.id}  {item.text[lang]}")
                     _show_citations(item.cite)
-                    items[item.id] = _ask_evidence(question.item_allows_not_applicable(item))
+                    items[item.id] = _ask_evidence(
+                        question.item_allows_not_applicable(item), cites_art13_4(question)
+                    )
                     save(data)
             save(data)

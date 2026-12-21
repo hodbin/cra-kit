@@ -25,6 +25,13 @@ sources:
     file: commission-guidance-C-2026-6013-en.txt
     sha256: 868f812f9ae79232f2d72b5a7d5651a8307c4030d42f872a90abba00cd04fd10
 
+# Article 13 and 14 paragraphs that no question asks about, so that they are
+# visibly left out rather than silently missing (see docs/questionnaire-review.md).
+not_asked:
+  cra: ["013.001", "013.007", "013.010", "013.011", "013.014", "013.020", "013.021", "013.022",
+        "013.023", "013.024", "013.025", "014.004", "014.005", "014.006", "014.007", "014.009",
+        "014.010"]
+
 sections:
   - id: A
     title:
@@ -50,7 +57,8 @@ sections:
           en: "Does the intended purpose or reasonably foreseeable use of the product include a direct or indirect logical or physical data connection to a device or network?"
           tr: "Ürünün amaçlanan kullanımı ya da makul olarak öngörülebilir kullanımı, bir cihaza veya ağa doğrudan ya da dolaylı, mantıksal ya da fiziksel bir veri bağlantısı içeriyor mu?"
       - id: A2
-        type: statement
+        type: choice
+        multiple: true
         approved: false
         cite:
           - source: cra
@@ -58,8 +66,12 @@ sections:
             element: "002.002"
             quote: "This Regulation does not apply to products with digital elements to which the following Union legal acts apply"
         text:
-          en: "Does Regulation (EU) 2017/745, (EU) 2017/746 or (EU) 2019/2144 apply to the product?"
-          tr: "Ürüne (AB) 2017/745, (AB) 2017/746 veya (AB) 2019/2144 sayılı tüzüklerden biri uygulanıyor mu?"
+          en: "Which of the following Union legal acts, if any, apply to the product?"
+          tr: "Aşağıdaki Birlik mevzuatından hangileri, varsa, ürüne uygulanıyor?"
+        options:
+          - {id: reg-2017-745, cite: [{source: cra, ref: "Art. 2(2)(a)", element: "002.002", quote: "(a) Regulation (EU) 2017/745"}], text: {en: "Regulation (EU) 2017/745", tr: "(AB) 2017/745 sayılı Tüzük"}}
+          - {id: reg-2017-746, cite: [{source: cra, ref: "Art. 2(2)(b)", element: "002.002", quote: "(b) Regulation (EU) 2017/746"}], text: {en: "Regulation (EU) 2017/746", tr: "(AB) 2017/746 sayılı Tüzük"}}
+          - {id: reg-2019-2144, cite: [{source: cra, ref: "Art. 2(2)(c)", element: "002.002", quote: "(c) Regulation (EU) 2019/2144"}], text: {en: "Regulation (EU) 2019/2144", tr: "(AB) 2019/2144 sayılı Tüzük"}}
       - id: A3
         type: statement
         approved: false
@@ -210,9 +222,9 @@ sections:
             quote: "manufacturers shall exercise due diligence when integrating components sourced from third parties so that those components do not compromise the cybersecurity of the product"
         see_also:
           - source: guidance
-            ref: "C/2026/6013, section 7.3"
-            element: "section 7.3"
-            quote: "Risk assessment and due diligence in relation to external dependencies and integrated"
+            ref: "C/2026/6013, point 167"
+            element: "point 167"
+            quote: "Second, Article 13(5) imposes the obligation to exercise due diligence with respect to integrated components"
         text:
           en: "Is there documented due diligence for third-party components integrated into the product, including free and open-source components?"
           tr: "Ürüne entegre edilen üçüncü taraf bileşenler (özgür ve açık kaynak bileşenler dahil) için belgelenmiş bir özen yükümlülüğü (due diligence) çalışması var mı?"
@@ -338,7 +350,7 @@ sections:
         items:
           - id: 2a
             cite: [{source: cra, ref: "Annex I, Part I(2)(a)", element: anx_I, quote: "be made available on the market without known exploitable vulnerabilities"}]
-            see_also: [{source: guidance, ref: "C/2026/6013, points 230-237", element: "point 233", quote: "A vulnerability should be regarded as known when it is listed in relevant publicly accessible vulnerability databases"}]
+            see_also: [{source: guidance, ref: "C/2026/6013, point 233", element: "point 233", quote: "A vulnerability should be regarded as known when it is listed in relevant publicly accessible vulnerability databases"}]
             text:
               en: "Made available on the market without known exploitable vulnerabilities. (A cra-kit vulns file may be attached; records it lists still need to be assessed for exploitability.)"
               tr: "Bilinen ve istismar edilebilir açık olmadan piyasaya sunulması. (cra-kit vulns çıktısı eklenebilir; listelediği kayıtların istismar edilebilirliği ayrıca değerlendirilmelidir.)"
@@ -519,6 +531,14 @@ sections:
             ref: "Art. 14(2)"
             element: "014.002"
             quote: "within 24 hours of the manufacturer becoming aware of it"
+          - source: cra
+            ref: "Art. 14(2)(b)"
+            element: "014.002"
+            quote: "in any event within 72 hours of the manufacturer becoming aware of the actively exploited vulnerability"
+          - source: cra
+            ref: "Art. 14(2)(c)"
+            element: "014.002"
+            quote: "a final report, no later than 14 days after a corrective or mitigating measure is available"
         text:
           en: "Is there a process to notify actively exploited vulnerabilities via the single reporting platform (early warning within 24 hours, notification within 72 hours, final report within 14 days of a corrective measure)?"
           tr: "Aktif olarak istismar edilen açıkları tek bildirim platformu üzerinden bildirmek için bir süreç var mı (24 saat içinde erken uyarı, 72 saat içinde bildirim, düzeltici önlemden sonra 14 gün içinde nihai rapor)?"
@@ -640,7 +660,7 @@ sections:
           tr: "Teknik dosya aşağıdakilerin her birini içeriyor mu?"
         items:
           - id: 1a
-            cite: [{source: cra, ref: "Annex VII, 1(a)", element: anx_VII, quote: "a general description of the product with digital elements, including"}]
+            cite: [{source: cra, ref: "Annex VII, 1(a)", element: anx_VII, quote: "(a) its intended purpose"}]
             text: {en: "General description: intended purpose.", tr: "Genel tanım: amaçlanan kullanım."}
           - id: 1b
             cite: [{source: cra, ref: "Annex VII, 1(b)", element: anx_VII, quote: "versions of software affecting compliance with essential cybersecurity requirements"}]

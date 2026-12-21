@@ -162,3 +162,27 @@ def test_interactive_resumes_and_saves(tmp_path, monkeypatch):
         "note": "serial on label only",
     }
     assert "A1" in saved  # earlier answers kept
+
+
+def test_not_applicable_messages_name_art_13_4_only_where_it_is_the_basis():
+    q = load_questionnaire()
+    data = sample()
+    data["answers"]["C2"]["items"]["2g"] = {"answer": "not_applicable"}
+    data["answers"]["F1"]["items"]["9"] = {"answer": "not_applicable"}
+    errors = engine.validate(q, data)
+    c2 = next(e for e in errors if e.startswith("C2/2g"))
+    f1 = next(e for e in errors if e.startswith("F1/9"))
+    assert "Art. 13(4)" in c2
+    assert "Art. 13(4)" not in f1
+
+
+def test_changed_questionnaire_is_reported(tmp_path):
+    data = sample()
+    data["questionnaire_sha256"] = "0" * 64
+    path = tmp_path / "answers.yaml"
+    engine.save_answers(path, data)
+    result = CliRunner().invoke(app, ["assess", "--answers", str(path), "-o", str(tmp_path / "a")])
+    assert result.exit_code == 0
+    assert "questionnaire has changed" in result.output
+    report = json.loads((tmp_path / "a").read_text())
+    assert report["answers_given_for"]["questionnaire_changed_since"] is True
