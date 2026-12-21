@@ -1,0 +1,49 @@
+# Hand-written sample answers for tests and CI. Evidence references are
+# made-up file names; nothing here describes a real product.
+format: cra-kit-answers
+questionnaire_version: "0.1-draft"
+product: {name: sample-sensor, version: "1.0.0"}
+answers:
+  A1: {answer: "yes"}
+  A2: {answer: "no"}
+  A3: {answer: "no"}
+  A4: {answer: "no"}
+  A5: {answer: "no"}
+  A6: {answer: "no"}
+  A7: {answer: [III-I-14], note: "MCU with secure boot; to be checked against IR 2025/2392 Annex I"}
+  A8: {answer: none}
+  B1: {answer: documented, evidence: [docs/risk-assessment-v3.pdf]}
+  B2: {answer: partial, evidence: [docs/risk-assessment-v3.pdf], note: "Part I(2)(k) and (l) not yet covered"}
+  B3: {answer: none}
+  B4: {answer: unknown}
+  B5: {answer: documented, evidence: [docs/support-period.md]}
+  B6: {answer: none}
+  B8: {answer: documented, evidence: ["https://example.invalid/security"]}
+  B9:
+    items:
+      "15": {answer: documented, evidence: [label-drawing-rev2.pdf]}
+      "16": {answer: partial, evidence: [label-drawing-rev2.pdf]}
+  C1: {answer: partial, evidence: [docs/architecture.md]}
+  C2:
+    items:
+      2a: {answer: partial, evidence: [sample-sensor.vulns.json], note: "68 records listed; triage pending"}
+      2b: {answer: documented, evidence: [docs/defaults.md]}
+      2c: {answer: documented, evidence: [docs/update-design.md]}
+      2d: {answer: none}
+      2e: {answer: documented, evidence: [docs/crypto.md]}
+      2f: {answer: unknown}
+      2g: {answer: not_applicable, justification: "The device processes no personal data and only sensor readings it must send."}
+  D1: {answer: documented, evidence: [sample-sensor.spdx.json]}
+  D2: {answer: partial, evidence: [docs/patch-process.md]}
+  D3: {answer: none}
+  D5: {answer: documented, evidence: ["https://example.invalid/cvd-policy"]}
+  E1: {answer: none}
+  F1:
+    items:
+      "1": {answer: documented, evidence: [manual-v1.pdf]}
+      "2": {answer: documented, evidence: [manual-v1.pdf]}
+      "6": {answer: not_applicable, justification: "The EU declaration of conformity is supplied on paper, not at an internet address."}
+      "9": {answer: not_applicable, justification: "The SBOM is not made available to users."}
+  G2: {answer: [module-a]}
+  G3: {answer: none}
+  G4: {answer: unknown}

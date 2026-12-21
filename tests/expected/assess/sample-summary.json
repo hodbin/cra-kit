@@ -1,0 +1,6 @@
+{
+  "_comment": "Counted by hand from tests/data/assess/sample-answers.yaml. 23 evidence questions + 42 checklist items = 65 units: documented B1 B5 B8 B9/15 C2/2b C2/2c C2/2e D1 D5 F1/1 F1/2 = 11; partial B2 B9/16 C1 C2/2a D2 = 5; none B3 B6 C2/2d D3 E1 G3 = 6; not_applicable C2/2g F1/6 F1/9 = 3; unknown B4 C2/2f G4 = 3; unanswered 37. Gaps = partial + none + unknown + unanswered = 51. Statements and choices A1-A8, G2: 9 answered.",
+  "evidence": {"documented": 11, "partial": 5, "none": 6, "not_applicable": 3, "unknown": 3, "unanswered": 37},
+  "statements": {"answered": 9, "unanswered": 0},
+  "gaps": 51
+}

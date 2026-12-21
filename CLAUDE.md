@@ -80,8 +80,15 @@ src/cra_kit/
     osv.py          GIT ecosystem: public repo URL (as written + lower case) + tag
     euvd.py         EUVD id mapping and KEV dumps (enrichment only)
     model.py, run.py  per-source results, component status, output JSON
+  assess/           `cra-kit assess`
+    questionnaire.yaml  questions with citations (source, ref, element, verbatim
+                    quote) and en/tr text; package data; `approved: false` = draft
+    questionnaire.py  loading and structural checks
+    engine.py       answers file -> assessment (evidence states, gaps)
+    interactive.py  resumable prompts; saves after every answer
   i18n/{en,tr}.yaml user-facing messages
-schemas/            JSON Schemas (M2: cra-components.yaml; M4: questionnaire).
+schemas/            JSON Schema of cra-components.yaml (the questionnaire is checked
+                    in code and tests).
                     Schema 0 of cra-components.yaml is validated in code.
 docs/reference/     official texts; the only source of requirements
 tests/
@@ -182,6 +189,23 @@ originally planned order "OSV, then NVD":
   `tools/regen-vuln-recordings.sh <dir>` (EUVD dumps trimmed, documented).
 - Output carries the NVD notice and OSV licence note (M5 needs attribution).
 
+### Questionnaire (M4)
+- Every question, checklist item and choice option cites the regulation (or
+  IR 2025/2392) with a verbatim English quote; `tests/test_questionnaire_citations.py`
+  checks each quote against the cited element in `docs/reference/` and that
+  every Annex I, II and VII point and every Annex III/IV category is covered.
+  Guidance is only `see_also`. Element ids: `NNN.PPP` for article paragraphs,
+  `art_N`, `anx_N`; guidance `point N` or `section X.Y`.
+- Answers are evidence states (documented / partial / none / not_applicable /
+  unknown) with evidence references; "not applicable" only where the cited
+  text is conditional, always with a justification (Art. 13(4)).
+- Scope answers record the manufacturer's statements; cra-kit concludes
+  nothing from them and never skips questions.
+- English quotes are the official text; Turkish wording is a translation.
+- Wording approval: set `approved: true` per question after the user approves
+  it, then regenerate `docs/questionnaire-review.md`
+  (`python3 tools/questionnaire_review.py`; a test checks it is current).
+
 ### Determinism
 `SOURCE_DATE_EPOCH` sets the SPDX `created` time. `documentNamespace` is
 derived from product name, version and a hash of the inputs, not a random UUID.
@@ -196,6 +220,9 @@ ruff check . && ruff format --check .
 cra-kit sbom tests/fixtures/zephyr-sample -o /tmp/sbom.spdx.json
 tools/validate-spdx.sh /tmp/sbom.spdx.json   # official validator (tools-java 2.0.7, pinned)
 ```
+
+Questionnaire: `cra-kit assess -i` (interactive, resumable) or
+`cra-kit assess --answers tests/data/assess/sample-answers.yaml`
 
 Vulnerability lookup with the recorded answers (no network):
 `cra-kit vulns out.spdx.json --offline --cache-dir tests/data/vuln-cache`
@@ -213,3 +240,6 @@ euvdservices.enisa.europa.eu; optional `CRA_KIT_NVD_API_KEY`).
 - M4: `assess`: questionnaire schema and ~30 draft questions, each tied to a
   source Article/Annex point; the user approves question wording.
 - M5: `report`: tr and en templates, Markdown and PDF (PDF tool to be agreed).
+
+Deferred by the user: triage/VEX file for listed vulnerability records;
+FetchContent support. CPE table (FreeRTOS, lwIP, cJSON) approved.

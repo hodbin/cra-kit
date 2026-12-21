@@ -98,3 +98,58 @@ def vulns(
     typer.echo(t("vulns_written", path=out, **report["summary"]))
     if "nvd" in sources:
         typer.echo(nvd.NOTICE)
+
+
+@app.command(help=t("assess_help"))
+def assess(
+    answers: Annotated[Path, typer.Option("--answers", "-a")] = Path("cra-kit-answers.yaml"),
+    interactive: Annotated[bool, typer.Option("--interactive", "-i")] = False,
+    output: Annotated[Path | None, typer.Option("--output", "-o")] = None,
+) -> None:
+    import json
+
+    from cra_kit.assess import engine
+    from cra_kit.assess import interactive as dialog
+    from cra_kit.assess.questionnaire import load_questionnaire
+    from cra_kit.i18n import current_language
+
+    questionnaire = load_questionnaire()
+    if questionnaire.unapproved:
+        typer.echo(t("assess_draft_banner", count=len(questionnaire.unapproved)), err=True)
+    try:
+        if interactive:
+            data = (
+                engine.load_answers(answers)
+                if answers.is_file()
+                else engine.empty_answers(questionnaire)
+            )
+            dialog.run(
+                questionnaire,
+                data,
+                lambda d: engine.save_answers(answers, d),
+                current_language(),
+            )
+            engine.save_answers(answers, data)
+        elif not answers.is_file():
+            raise engine.AnswersError(t("error_answers_missing", path=answers))
+        data = engine.load_answers(answers)
+    except CraKitError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    errors = engine.validate(questionnaire, data)
+    if errors:
+        for error in errors:
+            typer.echo(error, err=True)
+        raise typer.Exit(code=1)
+    report = engine.assess(questionnaire, data)
+    out = output or answers.with_name(answers.stem + ".assessment.json")
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    typer.echo(
+        t(
+            "assess_written",
+            path=out,
+            gaps=report["summary"]["gaps"],
+            **report["summary"]["evidence"],
+        )
+    )
+    typer.echo(report["notice"][current_language()])

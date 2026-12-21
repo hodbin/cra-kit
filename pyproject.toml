@@ -24,7 +24,7 @@ cra-kit = "cra_kit.cli:app"
 where = ["src"]
 
 [tool.setuptools.package-data]
-cra_kit = ["i18n/*.yaml"]
+cra_kit = ["i18n/*.yaml", "assess/questionnaire.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

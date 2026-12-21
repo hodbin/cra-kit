@@ -67,6 +67,10 @@ jobs:
             cra-kit vulns "out/$p.spdx.json" --offline --cache-dir tests/data/vuln-cache \
               -o "out/$p.vulns.json"
           done
+      - name: Assessment from the sample answers
+        env:
+          SOURCE_DATE_EPOCH: "1767225600"
+        run: cra-kit assess --answers tests/data/assess/sample-answers.yaml -o out/sample.assessment.json
       - uses: actions/upload-artifact@v4
         with:
           name: sboms
