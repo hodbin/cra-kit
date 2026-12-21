@@ -2,8 +2,6 @@
 
 import shutil
 
-import pytest
-
 from cra_kit.detect import detect_project
 
 from helpers import FIXTURES, load_expected
@@ -27,13 +25,11 @@ def test_zephyr_littlefs_fetched_but_not_built_is_not_listed():
     assert "littlefs" not in names
 
 
-@pytest.mark.xfail(reason="M2: CMake/FreeRTOS support", strict=True)
 def test_freertos_cmake():
     project = detect_project(FIXTURES / "freertos-cmake-sample")
     assert project.to_dict() == load_expected("freertos-cmake-sample")
 
 
-@pytest.mark.xfail(reason="M2: bare-metal Makefile support", strict=True)
 def test_baremetal_make():
     project = detect_project(FIXTURES / "baremetal-make-sample")
     assert project.to_dict() == load_expected("baremetal-make-sample")

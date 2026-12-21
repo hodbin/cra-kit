@@ -1,0 +1,42 @@
+{
+  "_comment": "Hand-written, M2. Same project without the CMake File API reply: nothing is known about what is compiled, so detected components are declared but unverified and the vendor driver is only user-declared.",
+  "product": {"name": "sample-gateway", "version": "2.4.1", "manufacturer": "Example Devices Ltd."},
+  "components": [
+    {
+      "name": "acme-sensor-driver",
+      "version": "3.2.0",
+      "supplier": "Organization: ACME Sensors",
+      "download_location": null,
+      "license_declared": "LicenseRef-ACME-Proprietary",
+      "purl": null,
+      "cpe": null,
+      "origin": "cra-components",
+      "usage": "user-declared",
+      "identity_source": "none"
+    },
+    {
+      "name": "FreeRTOS-Kernel",
+      "version": "V11.1.0",
+      "supplier": null,
+      "download_location": "git+https://github.com/FreeRTOS/FreeRTOS-Kernel.git@V11.1.0",
+      "license_declared": null,
+      "purl": "pkg:github/freertos/freertos-kernel@V11.1.0",
+      "cpe": null,
+      "origin": "git-submodule",
+      "usage": "declared-unverified",
+      "identity_source": "derived"
+    },
+    {
+      "name": "lwip",
+      "version": "2.2.0",
+      "supplier": null,
+      "download_location": null,
+      "license_declared": null,
+      "purl": "pkg:generic/lwip@2.2.0",
+      "cpe": null,
+      "origin": "copied-source",
+      "usage": "declared-unverified",
+      "identity_source": "derived"
+    }
+  ]
+}

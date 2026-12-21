@@ -1,0 +1,2 @@
+cmake_version: 3.28.3
+paths_replaced_with: /work/src, /work/build
