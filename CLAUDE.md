@@ -55,10 +55,16 @@ src/cra_kit/
   detect/           project directory -> list[Component]
     __init__.py     project type detection and dispatch
     zephyr.py       resolved west manifest + `west spdx` output
+    cmake.py        CMake File API reply (build evidence) + sources.py
+    make.py         Makefile projects: sources.py only, no build evidence
+    sources.py      git submodules (gitmodules.py) + copies of known libraries
     manifest.py     cra-components.yaml (first-class input for all types)
+    merge.py        how cra-components.yaml entries combine with detection
     spdx_tagvalue.py  minimal reader for `west spdx` tag-value files (spdx-tools'
                     full parser takes seconds per hundred files)
   identity/purl.py  PURL derivation (CPE comes in M3, from a curated table only)
+  identity/known.py reviewed table of libraries whose version file cra-kit reads
+                    (FreeRTOS-Kernel, lwIP, CMSIS-Core, STM32F4 HAL)
   sbom/spdx.py      internal model -> spdx-tools Document -> JSON
   i18n/{en,tr}.yaml user-facing messages
 schemas/            JSON Schemas (M2: cra-components.yaml; M4: questionnaire).
@@ -95,6 +101,30 @@ the network. Running `west` is optional and never used in tests.
 - `cra-components.yaml` (optional): components west cannot see (vendored code)
   and identity overrides.
 
+### Inputs read for a CMake project (e.g. FreeRTOS)
+- `cra-kit.yaml`, `cra-components.yaml` as above.
+- CMake File API reply in `<build>/.cmake/api/v1/reply/` (default build dir
+  `build/`, or `--build-dir`). The customer creates
+  `<build>/.cmake/api/v1/query/codemodel-v2` before running cmake. A file is
+  built when it belongs to an executable target or to a target it depends on.
+  Without a reply nothing is marked built (warning).
+- `.gitmodules`: submodule version is the tag at the submodule checkout, else
+  the gitlink commit in the superproject index, else the version file of a
+  known library (exported trees). Only local git commands are run.
+- Copies of known libraries (`identity/known.py`) found anywhere in the tree;
+  their PURL is `pkg:generic/<name>@<version>` (no upstream URL is known).
+
+### Inputs read for a Makefile project
+Same as CMake without build evidence: Makefiles have no machine-readable
+build model, so cra-components.yaml carries most of the information.
+
+### cra-components.yaml and detection
+An entry matches a detected component with the same name, or whose directory
+lies inside the entry's `path`. The entry's values win and detected values
+fill gaps. A detected PURL/CPE is dropped if the entry declares a different
+version without giving its own identity. Schema:
+`schemas/cra-components.schema.json` (validated in code, no jsonschema).
+
 ### Component identity (PURL/CPE strategy)
 Priority: explicit identifier (cra-components.yaml or Zephyr `module.yml`
 `security.external-references`) > derived PURL > none.
@@ -118,8 +148,9 @@ cra-kit sbom tests/fixtures/zephyr-sample -o /tmp/sbom.spdx.json
 tools/validate-spdx.sh /tmp/sbom.spdx.json   # official validator (tools-java 2.0.7, pinned)
 ```
 
-Regenerating the recorded Zephyr outputs (needs network, west, host gcc):
-`tools/regen-zephyr-fixture.sh` (see the script header).
+Regenerating recorded tool outputs (see each script's header):
+`tools/regen-zephyr-fixture.sh <dir>` (needs network, host gcc, dtc) and
+`tools/regen-cmake-fixture.sh freertos-cmake-sample <dir>` (needs cmake, ninja).
 
 ## Milestones
 - M1: skeleton, three fixtures, `sbom` for Zephyr, SPDX validation, CI.

@@ -1,7 +1,8 @@
 """cra-components.yaml: components that cannot be detected automatically.
 
-Schema version 0 (M1). Every entry is shown in the SBOM; missing fields are
-reported as unknown, never filled in.
+Schema version 0; documented in schemas/cra-components.schema.json.
+Every entry is shown in the SBOM; missing fields are reported as unknown,
+never filled in.
 """
 
 from __future__ import annotations
@@ -17,7 +18,17 @@ from cra_kit.model import Component, IdentitySource, Origin, Usage
 
 MANIFEST_FILE = "cra-components.yaml"
 SCHEMA_VERSION = 0
-_FIELDS = {"name", "version", "supplier", "path", "license", "download_location", "purl", "cpe"}
+FIELDS = {
+    "name",
+    "version",
+    "supplier",
+    "path",
+    "license",
+    "download_location",
+    "purl",
+    "cpe",
+    "comment",
+}
 
 
 class ManifestError(CraKitError):
@@ -47,7 +58,7 @@ def load_components(project_dir: Path) -> list[Component]:
         where = f"components[{index}]"
         if not isinstance(entry, dict):
             raise fail(f"{where} must be a mapping")
-        unknown = sorted(set(entry) - _FIELDS)
+        unknown = sorted(set(entry) - FIELDS)
         if unknown:
             raise fail(f"{where}: unknown field(s) {', '.join(unknown)}")
         for key, value in entry.items():
@@ -73,7 +84,8 @@ def load_components(project_dir: Path) -> list[Component]:
                 license_declared=entry.get("license"),
                 purl=entry.get("purl"),
                 cpe=entry.get("cpe"),
-                path=entry.get("path"),
+                path=entry.get("path", "").strip("/") or None,
+                comment=entry.get("comment"),
                 origin=Origin.CRA_COMPONENTS,
                 usage=Usage.USER_DECLARED,
                 identity_source=(

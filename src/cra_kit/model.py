@@ -55,7 +55,8 @@ class Component:
     license_declared: str | None = None  # SPDX license expression
     purl: str | None = None
     cpe: str | None = None
-    path: str | None = None  # path inside the project, for cra-components entries
+    path: str | None = None  # project-relative directory of the component, if known
+    comment: str | None = None  # free text from cra-components.yaml
 
     def to_dict(self) -> dict:
         return {

@@ -49,10 +49,14 @@ jobs:
           SOURCE_DATE_EPOCH: "1767225600"
         run: |
           mkdir -p out
-          cra-kit sbom tests/fixtures/zephyr-sample -o out/zephyr-sample.spdx.json
-          # Same project without build output (manifest-only mode).
+          for p in zephyr-sample freertos-cmake-sample baremetal-make-sample; do
+            cra-kit sbom "tests/fixtures/$p" -o "out/$p.spdx.json"
+          done
+          # Same projects without build output.
           cra-kit sbom tests/fixtures/zephyr-sample --build-dir /nonexistent \
             -o out/zephyr-sample-manifest-only.spdx.json
+          cra-kit sbom tests/fixtures/freertos-cmake-sample --build-dir /nonexistent \
+            -o out/freertos-cmake-sample-no-build.spdx.json
       - name: Validate generated SBOMs
         run: tools/validate-spdx.sh out/*.spdx.json
       - uses: actions/upload-artifact@v4

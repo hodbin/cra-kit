@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hodbin/cra-kit/schemas/cra-components.schema.json",
+  "title": "cra-components.yaml",
+  "description": "Components cra-kit cannot detect automatically, and corrections to detected ones. An entry matches a detected component with the same name (case-insensitive) or whose directory lies inside the entry's path; the entry's values then win. Every entry appears in the SBOM; missing values are reported as unknown, never filled in. cra-kit validates this in code (src/cra_kit/detect/manifest.py); tests keep the two in step.",
+  "type": "object",
+  "required": ["schema_version"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 0},
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Release or commit id. Quote numbers: an unquoted 1.10 is read by YAML as 1.1."
+          },
+          "supplier": {
+            "type": "string",
+            "pattern": "^(Organization|Person): .+",
+            "description": "SPDX actor, e.g. 'Organization: Arm Limited'."
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Directory of the component inside the project. Used to match detected components and build evidence."
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "description": "SPDX license expression; use LicenseRef-<name> for licenses not on the SPDX list."
+          },
+          "download_location": {"type": "string", "minLength": 1},
+          "purl": {"type": "string", "pattern": "^pkg:[A-Za-z.+-][A-Za-z0-9.+-]*/\\S+$"},
+          "cpe": {"type": "string", "pattern": "^cpe:2\\.3:"},
+          "comment": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Free text carried into the SBOM, e.g. why the version is unknown."
+          }
+        }
+      }
+    }
+  }
+}

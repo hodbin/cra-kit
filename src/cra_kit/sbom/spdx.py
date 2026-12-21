@@ -70,7 +70,8 @@ def _comment(component: Component) -> str:
     ]
     if component.version is None:
         fields.append("cra-kit:version=unknown")
-    return " ".join(fields)
+    text = " ".join(fields)
+    return f"{text}\n{component.comment}" if component.comment else text
 
 
 def _package(component: Component, spdx_id: str) -> Package:

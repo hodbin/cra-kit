@@ -16,8 +16,8 @@ components:
     license: BSD-3-Clause
     download_location: https://github.com/STMicroelectronics/stm32f4xx-hal-driver
     purl: pkg:github/stmicroelectronics/stm32f4xx-hal-driver@v1.8.3
-  # Copied years ago; the exact upstream revision is not known.
   - name: tinyprintf
     path: Middlewares/tinyprintf
     license: BSD-3-Clause
     download_location: https://github.com/cjlano/tinyprintf
+    comment: Copied years ago; the exact upstream revision is not known.
