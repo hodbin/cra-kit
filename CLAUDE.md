@@ -9,7 +9,7 @@ Commands (MVP):
 | Command | Milestone | What it does |
 |---|---|---|
 | `cra-kit sbom <project>` | M1 (Zephyr), M2 (CMake/FreeRTOS, Makefile) | Builds an SBOM (SPDX 2.3 JSON; CycloneDX later) from a firmware project |
-| `cra-kit vulns <sbom>` | M3 | Matches components with known vulnerabilities (OSV, then NVD, EUVD) |
+| `cra-kit vulns <sbom>` | M3 | Lists known vulnerability records for SBOM components (NVD by CPE, OSV by repo + tag, EUVD enrichment) |
 | `cra-kit assess` | M4 | Scope and gap questionnaire defined in YAML (interactive or from file) |
 | `cra-kit report` | M5 | Turns the three outputs into one report, tr and en, Markdown and PDF |
 
@@ -68,6 +68,14 @@ src/cra_kit/
   identity/known.py reviewed table of libraries whose version file cra-kit reads
                     (FreeRTOS-Kernel, lwIP, CMSIS-Core, STM32F4 HAL)
   sbom/spdx.py      internal model -> spdx-tools Document -> JSON
+  vulns/            `cra-kit vulns`
+    fetch.py        the only network code: urllib + one-JSON-file-per-request cache,
+                    --offline, NVD rate limit; records what would leave the machine
+    sbom_input.py   SPDX JSON -> targets (name, version, PURL, CPE, usage)
+    nvd.py          CPE dictionary check, then cpeName; NVD notice text
+    osv.py          GIT ecosystem: public repo URL (as written + lower case) + tag
+    euvd.py         EUVD id mapping and KEV dumps (enrichment only)
+    model.py, run.py  per-source results, component status, output JSON
   i18n/{en,tr}.yaml user-facing messages
 schemas/            JSON Schemas (M2: cra-components.yaml; M4: questionnaire).
                     Schema 0 of cra-components.yaml is validated in code.
@@ -145,6 +153,27 @@ gitlab, bitbucket), otherwise `pkg:generic/<name>@<version>?vcs_url=...`.
 Version is the release tag when the pinned revision is a tag, otherwise the
 commit id. CPE only from a reviewed mapping table, never guessed.
 
+### Vulnerability lookup (M3)
+Evidence from the real APIs (December 2026) set the design; it changed the
+originally planned order "OSV, then NVD":
+- NVD by `cpeName` is the main matcher for embedded C (Zephyr 3.7.2: 61 CVEs).
+  NVD answers an unknown CPE with "200, 0 results", so the CPE API is asked
+  first; a missing CPE gives status `cpe-not-in-dictionary`.
+- OSV only via the GIT ecosystem (repo URL + release tag). OSV purl queries
+  return nothing for pkg:github/generic; URL matching is case-sensitive, so
+  both the written and the lower-case URL are sent. Commit queries are not
+  sent (rule 3). OSV answered 0 for Zephyr 3.7.2 and mbed TLS 3.6.5.
+- EUVD has no CPE/PURL lookup (product fields are often "n/a"): only the
+  CVE-to-EUVD mapping and the KEV dump are downloaded (no component data sent).
+- Component status: `listed` (records exist; applicability is the
+  manufacturer's call, guidance point 235), `no-records` (every applicable
+  query ran and found nothing; never shown as "no vulnerabilities"),
+  `unmatched` (no query possible), `incomplete`. Reason codes say why.
+- Never sent: names, keyword searches, private hosts, commit ids, paths.
+- Tests and CI use `tests/data/vuln-cache/` with `--offline`; refresh with
+  `tools/regen-vuln-recordings.sh <dir>` (EUVD dumps trimmed, documented).
+- Output carries the NVD notice and OSV licence note (M5 needs attribution).
+
 ### Determinism
 `SOURCE_DATE_EPOCH` sets the SPDX `created` time. `documentNamespace` is
 derived from product name, version and a hash of the inputs, not a random UUID.
@@ -160,14 +189,19 @@ cra-kit sbom tests/fixtures/zephyr-sample -o /tmp/sbom.spdx.json
 tools/validate-spdx.sh /tmp/sbom.spdx.json   # official validator (tools-java 2.0.7, pinned)
 ```
 
+Vulnerability lookup with the recorded answers (no network):
+`cra-kit vulns out.spdx.json --offline --cache-dir tests/data/vuln-cache`
+
 Regenerating recorded tool outputs (see each script's header):
 `tools/regen-zephyr-fixture.sh <dir>` (needs network, host gcc, dtc) and
-`tools/regen-cmake-fixture.sh freertos-cmake-sample <dir>` (needs cmake, ninja).
+`tools/regen-cmake-fixture.sh freertos-cmake-sample <dir>` (needs cmake, ninja),
+`tools/regen-vuln-recordings.sh <dir>` (needs api.osv.dev, services.nvd.nist.gov,
+euvdservices.enisa.europa.eu; optional `CRA_KIT_NVD_API_KEY`).
 
 ## Milestones
 - M1: skeleton, three fixtures, `sbom` for Zephyr, SPDX validation, CI.
 - M2: CMake/FreeRTOS and bare-metal support, full `cra-components.yaml` schema.
-- M3: `vulns` (OSV, then NVD, EUVD), cache, `--offline`.
+- M3: `vulns` (NVD by CPE, OSV by repo + tag, EUVD enrichment), cache, `--offline`.
 - M4: `assess`: questionnaire schema and ~30 draft questions, each tied to a
   source Article/Annex point; the user approves question wording.
 - M5: `report`: tr and en templates, Markdown and PDF (PDF tool to be agreed).
