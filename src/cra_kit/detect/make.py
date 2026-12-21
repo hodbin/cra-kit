@@ -25,5 +25,5 @@ def is_make_project(project_dir: Path) -> bool:
 def detect(project_dir: Path) -> Project:
     product = load_product(project_dir)
     declared = load_components(project_dir)
-    components = merge(source_components(project_dir, None), declared, None)
-    return Project("make", product, components)
+    components, warnings = merge(source_components(project_dir, None), declared, None)
+    return Project("make", product, components, warnings)

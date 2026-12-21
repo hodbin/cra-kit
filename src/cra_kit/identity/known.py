@@ -46,25 +46,26 @@ def _numbers(*macros: str, base: int = 10, hex_prefix: bool = False) -> Callable
 @dataclass(frozen=True)
 class KnownLibrary:
     name: str
-    version_file: str  # relative to the library root
+    version_files: tuple[str, ...]  # relative to the library root
     parse: Callable[[str], str | None]
 
 
 KNOWN_LIBRARIES = (
-    KnownLibrary("FreeRTOS-Kernel", "include/task.h", _quoted("tskKERNEL_VERSION_NUMBER")),
+    KnownLibrary("FreeRTOS-Kernel", ("include/task.h",), _quoted("tskKERNEL_VERSION_NUMBER")),
     KnownLibrary(
         "lwip",
-        "src/include/lwip/init.h",
+        ("src/include/lwip/init.h",),
         _numbers("LWIP_VERSION_MAJOR", "LWIP_VERSION_MINOR", "LWIP_VERSION_REVISION"),
     ),
     KnownLibrary(
         "CMSIS-Core",
-        "Core/Include/cmsis_version.h",
+        # CMSIS_5/6 layout; STM32CubeMX projects copy only Include/.
+        ("Core/Include/cmsis_version.h", "Include/cmsis_version.h"),
         _numbers("__CM_CMSIS_VERSION_MAIN", "__CM_CMSIS_VERSION_SUB"),
     ),
     KnownLibrary(
         "stm32f4xx-hal-driver",
-        "Src/stm32f4xx_hal.c",
+        ("Src/stm32f4xx_hal.c",),
         _numbers(
             "__STM32F4xx_HAL_VERSION_MAIN",
             "__STM32F4xx_HAL_VERSION_SUB1",
@@ -83,16 +84,35 @@ class FoundLibrary:
 
 
 def scan(project_dir: Path) -> list[FoundLibrary]:
-    found = []
+    """Copies of known libraries. A library is reported only when its version
+    macro is present: a file name alone (any project may have include/task.h)
+    identifies nothing. Matches of one library nested inside another match of
+    the same library (CMSIS ships Include/ inside Core/'s parent) collapse to
+    the outermost root."""
+    hits: dict[tuple[str, str], FoundLibrary] = {}
     for dirpath, dirnames, filenames in os.walk(project_dir):
         dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
         rel_dir = Path(dirpath).relative_to(project_dir).as_posix()
         for filename in filenames:
             rel = filename if rel_dir == "." else f"{rel_dir}/{filename}"
             for lib in KNOWN_LIBRARIES:
-                suffix = "/" + lib.version_file
-                if not rel.endswith(suffix):
-                    continue
-                text = (Path(dirpath) / filename).read_text(encoding="utf-8", errors="replace")
-                found.append(FoundLibrary(lib, rel.removesuffix(suffix), lib.parse(text)))
+                for version_file in lib.version_files:
+                    suffix = "/" + version_file
+                    if not rel.endswith(suffix):
+                        continue
+                    text = (Path(dirpath) / filename).read_text(encoding="utf-8", errors="replace")
+                    version = lib.parse(text)
+                    if version is None:
+                        continue
+                    root = rel.removesuffix(suffix)
+                    hits.setdefault((lib.name, root), FoundLibrary(lib, root, version))
+
+    found = []
+    for (name, root), hit in sorted(hits.items(), key=lambda kv: (kv[0][0], len(kv[0][1]))):
+        nested = any(
+            other.library.name == name and (root + "/").startswith(other.root + "/")
+            for other in found
+        )
+        if not nested:
+            found.append(hit)
     return sorted(found, key=lambda f: f.root)

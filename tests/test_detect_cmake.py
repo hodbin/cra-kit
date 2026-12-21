@@ -74,3 +74,26 @@ def test_only_sources_linked_into_an_executable_count_as_built(tmp_path):
     firmware.write_text(text.replace('"lwip::@', '"not-linked::@'))
     lwip = component(detect_project(root), "lwip")
     assert str(lwip.usage) == "declared-unverified"
+
+
+def test_built_files_nobody_claims_are_reported(tmp_path):
+    """Sources outside the project or under the build directory (e.g. FetchContent)
+    cannot be attributed to a component; the user is told instead of silence."""
+    root = copy_fixture(tmp_path)
+    reply = root / "build" / ".cmake" / "api" / "v1" / "reply"
+    lwip = next(reply.glob("target-lwip-*.json"))
+    lwip.write_text(
+        lwip.read_text().replace(
+            '"third_party/lwip/src/core/init.c"', '"/opt/sdk/vendor-x/src/x.c"'
+        )
+    )
+    kernel = next(reply.glob("target-freertos_kernel-*.json"))
+    kernel.write_text(
+        kernel.read_text().replace(
+            '"lib/FreeRTOS-Kernel/tasks.c"', '"/work/build/_deps/kernel-src/tasks.c"'
+        )
+    )
+    project = detect_project(root)
+    text = "\n".join(project.warnings)
+    assert "/opt/sdk/vendor-x/src" in text
+    assert "_deps/kernel-src" in text

@@ -1,0 +1,3 @@
+#define LWIP_VERSION_MAJOR      2
+#define LWIP_VERSION_MINOR      2
+#define LWIP_VERSION_REVISION   0

@@ -111,8 +111,13 @@ the network. Running `west` is optional and never used in tests.
 - `.gitmodules`: submodule version is the tag at the submodule checkout, else
   the gitlink commit in the superproject index, else the version file of a
   known library (exported trees). Only local git commands are run.
-- Copies of known libraries (`identity/known.py`) found anywhere in the tree;
-  their PURL is `pkg:generic/<name>@<version>` (no upstream URL is known).
+- Copies of known libraries (`identity/known.py`) found anywhere in the tree
+  (except `build/`), reported only when the version macro is present; their
+  PURL is `pkg:generic/<name>@<version>` (no upstream URL is known). Parsers
+  are tested against real upstream lines in `tests/data/upstream-version-lines/`.
+- Built files outside the source tree or under the build directory
+  (generated code, FetchContent) cannot be attributed: a warning lists their
+  directories so the user can declare them.
 
 ### Inputs read for a Makefile project
 Same as CMake without build evidence: Makefiles have no machine-readable
@@ -120,9 +125,12 @@ build model, so cra-components.yaml carries most of the information.
 
 ### cra-components.yaml and detection
 An entry matches a detected component with the same name, or whose directory
-lies inside the entry's `path`. The entry's values win and detected values
-fill gaps. A detected PURL/CPE is dropped if the entry declares a different
-version without giving its own identity. Schema:
+lies inside the entry's `path`; each detected component goes to its most
+specific matching entry. Entries never match each other, so their order does
+not matter and none is lost. The entry's values win and detected values fill
+gaps. A detected PURL/CPE is dropped if the entry declares a different
+version without giving its own identity. An entry covering several detected
+components keeps them all and warns. Schema:
 `schemas/cra-components.schema.json` (validated in code, no jsonschema).
 
 ### Component identity (PURL/CPE strategy)

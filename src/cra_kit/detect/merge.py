@@ -5,7 +5,8 @@ case) or the detected component's directory lies inside the entry's `path`.
 The entry is authoritative: its values win, detected values only fill gaps.
 A detected PURL/CPE is kept only if the entry gives no identity of its own
 and does not declare a different version (an identity derived for one
-version must not be shown next to another). Build evidence is never lost.
+version must not be shown next to another). Build evidence is never lost,
+and neither is any component: see `merge`.
 """
 
 from __future__ import annotations
@@ -13,13 +14,17 @@ from __future__ import annotations
 from pathlib import PurePosixPath
 
 from cra_kit.detect.paths import any_under, is_under
+from cra_kit.i18n import t
 from cra_kit.model import Component, IdentitySource, Origin, Usage
 
 
-def _matches(entry: Component, found: Component) -> bool:
+def _match_key(entry: Component, found: Component) -> tuple[int, int] | None:
+    """How specifically `entry` matches `found`; higher is more specific."""
     if entry.name.casefold() == found.name.casefold():
-        return True
-    return bool(entry.path and found.path and is_under(PurePosixPath(found.path), entry.path))
+        return (2, 0)
+    if entry.path and found.path and is_under(PurePosixPath(found.path), entry.path):
+        return (1, len(PurePosixPath(entry.path.strip("/")).parts))
+    return None
 
 
 def _combine(
@@ -59,13 +64,36 @@ def merge(
     detected: list[Component],
     declared: list[Component],
     built_files: list[PurePosixPath] | None,
-) -> list[Component]:
-    """`built_files` is None when there is no build output at all."""
-    result = list(detected)
-    for entry in declared:
-        matched = [c for c in result if _matches(entry, c)]
-        for c in matched:
-            result.remove(c)
-        base = matched[0] if len(matched) == 1 else None
-        result.append(_combine(entry, base, built_files))
-    return result
+) -> tuple[list[Component], list[str]]:
+    """Return the combined components and warnings for the user.
+
+    `built_files` is None when there is no build output at all. Entries are
+    matched against detected components only, never against each other, so
+    the order of entries does not matter and no declared entry is lost. A
+    detected component goes to its most specific matching entry. An entry
+    matching several detected components keeps them all and warns.
+    """
+    owner: dict[int, int] = {}
+    for di, found in enumerate(detected):
+        keys = [(k, ei) for ei, e in enumerate(declared) if (k := _match_key(e, found))]
+        if keys:
+            owner[di] = max(keys)[1]
+
+    result = [c for di, c in enumerate(detected) if di not in owner]
+    warnings = []
+    for ei, entry in enumerate(declared):
+        matched = [detected[di] for di, e in owner.items() if e == ei]
+        if len(matched) == 1:
+            result.append(_combine(entry, matched[0], built_files))
+            continue
+        if matched:
+            result.extend(matched)
+            warnings.append(
+                t(
+                    "warn_entry_matches_several",
+                    name=entry.name,
+                    matched=", ".join(sorted(c.name for c in matched)),
+                )
+            )
+        result.append(_combine(entry, None, built_files))
+    return result, warnings

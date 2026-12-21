@@ -54,11 +54,12 @@ def detect(
         modules = _modules_from_manifest(manifest)
         warnings.append(t("warn_no_build", path=spdx_dir))
 
+    components, merge_warnings = merge(modules, declared, built_files)
     return Project(
         project_type="zephyr",
         product=product,
-        components=merge(modules, declared, built_files),
-        warnings=warnings,
+        components=components,
+        warnings=warnings + merge_warnings,
     )
 
 
