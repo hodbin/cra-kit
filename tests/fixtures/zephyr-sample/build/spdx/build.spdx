@@ -4,10 +4,10 @@ SPDXID: SPDXRef-DOCUMENT
 DocumentName: build
 DocumentNamespace: https://example.invalid/cra-kit/zephyr-sample/build
 Creator: Tool: Zephyr SPDX builder
-Created: 2026-12-21T22:26:15Z
+Created: 2026-12-21T23:09:07Z
 
-ExternalDocumentRef: DocumentRef-app https://example.invalid/cra-kit/zephyr-sample/app SHA1: 53ddb4813fb61e8b0adaeabd2631334f6cd27995
-ExternalDocumentRef: DocumentRef-zephyr https://example.invalid/cra-kit/zephyr-sample/zephyr SHA1: 38aacb2da4a40c778ad9e55f3c2be0b4459fbb4c
+ExternalDocumentRef: DocumentRef-app https://example.invalid/cra-kit/zephyr-sample/app SHA1: 9dd7f92f764188620522287f8a908cf986c824ac
+ExternalDocumentRef: DocumentRef-zephyr https://example.invalid/cra-kit/zephyr-sample/zephyr SHA1: 1bdd3049d0f530ce569c0f52622930a2533179f1
 
 ##### Package: app
 
@@ -20,7 +20,7 @@ PrimaryPackagePurpose: LIBRARY
 PackageDownloadLocation: NOASSERTION
 PackageLicenseInfoFromFiles: Apache-2.0
 FilesAnalyzed: true
-PackageVerificationCode: 11f6552a32a9b4292f1791fe71423724cc828b52
+PackageVerificationCode: fd263b272b7176e702cd372d0856f3f685682f2c
 
 Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-syscall-list-h-target
 Relationship: SPDXRef-app HAS_PREREQUISITE SPDXRef-driver-validation-h-target
@@ -37,6 +37,212 @@ FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-app:SPDXRef-File-main.c
 Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-app:SPDXRef-File-cJSON.c
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-build-info.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-check-config.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-legacy-crypto.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-ssl.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-x509.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-private-access.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha256.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM SPDXRef-File-devicetree-generated.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM SPDXRef-File-kobj-types-enum.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM SPDXRef-File-syscall-list.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM SPDXRef-File-device.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-app:SPDXRef-File-cJSON.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h-2
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-domain.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-interface.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ffs.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-bitops.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cpu.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h-2
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline-gcc.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h-2
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc-if.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-trace.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-structs.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-devicetree.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-can.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-clocks.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dma.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fixed-partitions.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gpio.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-io-channels.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mbox.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ordinals.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pinctrl.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pwms.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-reset.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spi.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal-types.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-multilevel.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-offload.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-smp.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h-2
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-obj-core.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-stats.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h-2
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-stack.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-includes.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-structs.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-version.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-section-tags.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sections.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-state.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spinlock.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sw-isr-table.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File---assert.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-builtin.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-types.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device-mmio.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dlist.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject-internal.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-iterable-sections.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-list-gen.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-manage.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-stats.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-printk.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rb.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sflist.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-slist.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-heap.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h-2
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-time-units.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-is-eq.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-dec.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-inc.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-x2.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-listify.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-loops.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-macro.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h-2
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-toolchain.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcc.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-macros.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-syscall.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracking.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-tls-generic.h
+Relationship: SPDXRef-File-libapp.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc-irq.h
+
+FileName: ./zephyr/include/generated/zephyr/devicetree_generated.h
+SPDXID: SPDXRef-File-devicetree-generated.h
+FileChecksum: SHA1: 557e63d5646a27db5f952e58bb6f12427d332a82
+FileChecksum: SHA256: 41e7addcb7e8e3458294b0f7aabb52bf75996501680b10a257bf047f02c99cf4
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/kobj-types-enum.h
+SPDXID: SPDXRef-File-kobj-types-enum.h
+FileChecksum: SHA1: a401205dcf0f3f0dc7c84884f87b970725744980
+FileChecksum: SHA256: 0bf4db2043a18e9570c3bd712ab860deed03dec2d7799978f1c0a4645f51dc31
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/offsets.h
+SPDXID: SPDXRef-File-offsets.h
+FileChecksum: SHA1: 50ec05e02608d774c57c756275ade8d291277ac3
+FileChecksum: SHA256: 48e371861c5a54b5208accdd184c24eead28a28ef7af6ab87993d1ab13363a05
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/syscall_list.h
+SPDXID: SPDXRef-File-syscall-list.h
+FileChecksum: SHA1: 8837b48dae8254e5cbc660f91c87cb5f456e8a2f
+FileChecksum: SHA256: 3743f4f8281bfc55f3afb6e70c3e6376ebf4330fd051c0a36495f888f629a63a
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/syscalls/device.h
+SPDXID: SPDXRef-File-device.h
+FileChecksum: SHA1: 99b312184ddc22496b4016b8367294a2ef7c43d9
+FileChecksum: SHA256: adac1768e7ca18923eb7485a111a8a5c8166bdfa2891d7ba536f5b927c244a1b
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/syscalls/entropy.h
+SPDXID: SPDXRef-File-entropy.h
+FileChecksum: SHA1: 1f9fac47c986b8d4f0ef5b84c2916af5c663638d
+FileChecksum: SHA256: 0df4b2c08742946f1810a658993a2926eea1761582d24beee83f10e0290f728e
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/syscalls/kernel.h
+SPDXID: SPDXRef-File-kernel.h
+FileChecksum: SHA1: 5cdd2d42b21bc2afa65daa44c270cb86d0992c39
+FileChecksum: SHA256: caee18175d1a9d8ae189e2c4f227878bd6be0e3e5f121bbbb71b356e8913c02a
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/syscalls/kobject.h
+SPDXID: SPDXRef-File-kobject.h
+FileChecksum: SHA1: 0b3855116c1a9a4a4fcf2af4f9a35f407bf78a2c
+FileChecksum: SHA256: e77ac77f11d48facdc66ee9aa5aeae0f92311aa4a28cc0bea2132a556f49e121
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/syscalls/log_ctrl.h
+SPDXID: SPDXRef-File-log-ctrl.h
+FileChecksum: SHA1: 76c3e5049b422043f3ade30ab8b48385a418813c
+FileChecksum: SHA256: 70603c6bc9b7442ca9cfe82a0fe3b96d0c32694d67f1b47dfa701a67c9b49739
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/syscalls/log_msg.h
+SPDXID: SPDXRef-File-log-msg.h
+FileChecksum: SHA1: 5ad3e9dfb6e2bdde9c6264545af98800d5a5eb2e
+FileChecksum: SHA256: c984a4da2d0e985d1bc585b9bdadf880f20b6c4f8745617eea6fd50dcd06509c
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/syscalls/random.h
+SPDXID: SPDXRef-File-random.h
+FileChecksum: SHA1: 0fc1732d884d79ab375065563cd5839defa44857
+FileChecksum: SHA256: ba5365c0d793d4e914f48e034dd459063031da327b3fc18bed6001b888a79bd5
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/generated/zephyr/version.h
+SPDXID: SPDXRef-File-version.h
+FileChecksum: SHA1: 58494069297e8825efbccb0f7405a85c781dc5bc
+FileChecksum: SHA256: e0b6586d852626039d211c9bcebefd175d35c0605b89a25755868fdcbdc86136
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
 
 FileName: ./zephyr/misc/generated/configs.c
 SPDXID: SPDXRef-File-configs.c
@@ -94,6 +300,136 @@ Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zep
 Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-swap.c
 Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.c
 Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-core-nsi.c
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM SPDXRef-File-devicetree-generated.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM SPDXRef-File-kobj-types-enum.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM SPDXRef-File-syscall-list.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM SPDXRef-File-device.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM SPDXRef-File-log-ctrl.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM SPDXRef-File-log-msg.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-data.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-func.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-core.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h-2
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-domain.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-interface.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ffs.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-bitops.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cpu.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h-2
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline-gcc.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h-2
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc-if.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-trace.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-structs.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-devicetree.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-can.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-clocks.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dma.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fixed-partitions.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gpio.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-io-channels.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mbox.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ordinals.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pinctrl.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pwms.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-reset.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spi.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal-types.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-multilevel.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-offload.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-smp.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h-2
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-obj-core.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-stats.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h-2
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-stack.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-includes.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-structs.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-version.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-section-tags.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sections.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-backend.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-core.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-ctrl.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-instance.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-internal.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-msg.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-output.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pm.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-state.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spinlock.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sw-isr-table.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File---assert.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-builtin.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-types.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-barrier.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-barrier-builtin.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-cxx.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-enums.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-internal.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device-mmio.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dlist.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject-internal.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-iterable-sections.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-list-gen.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-manage.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-stats.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mpsc-packet.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mpsc-pbuf.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-printk.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rb.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sflist.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-slist.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-heap.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h-2
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-time-units.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-is-eq.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-dec.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-inc.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-x2.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-listify.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-loops.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-macro.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h-2
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-toolchain.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcc.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-macros.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-syscall.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracking.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-interface.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-internal.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ksched.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kswap.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kthread.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timeout-q.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nct-if.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-board-if.h
+Relationship: SPDXRef-File-libarch--posix--core.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc-irq.h
 
 ##### Package: asm
 
@@ -171,6 +507,136 @@ Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM Docume
 Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-handler.c
 Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-misc.c
 Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-arch-if.c
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM SPDXRef-File-devicetree-generated.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM SPDXRef-File-kobj-types-enum.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM SPDXRef-File-syscall-list.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM SPDXRef-File-device.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-data.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-func.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-core.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h-2
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-soc.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-handler.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-domain.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-interface.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ffs.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-bitops.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cpu.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h-2
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline-gcc.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h-2
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc-if.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-trace.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-structs.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-devicetree.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-can.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-clocks.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dma.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fixed-partitions.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gpio.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-io-channels.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mbox.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ordinals.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pinctrl.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pwms.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-reset.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spi.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal-types.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-multilevel.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-offload.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-smp.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h-2
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-obj-core.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-stats.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h-2
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-stack.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-includes.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-structs.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-version.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-section-tags.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sections.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-state.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spinlock.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sw-isr-table.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File---assert.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-builtin.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-types.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-barrier.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-barrier-builtin.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device-mmio.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dlist.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject-internal.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-iterable-sections.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-list-gen.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-manage.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-stats.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-printk.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rb.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sflist.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-slist.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-heap.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h-2
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-time-units.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-is-eq.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-dec.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-inc.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-x2.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-listify.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-loops.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-macro.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h-2
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-toolchain.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcc.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-macros.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-syscall.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracking.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-interface.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-internal.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ksched.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kswap.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kthread.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timeout-q.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-cmdline-main-if.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-cpu-es-if.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-cpu-if.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-cpu-if-internal.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-hw-scheduler.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-main.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-tracing.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-utils.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-ctrl.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-cmdline.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-cpu0-interrupts.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-timer-model.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-board-if.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-native-task.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc.h
+Relationship: SPDXRef-File-libboards--native--native-sim.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc-irq.h
 
 ##### Package: code-data-relocation-target
 
@@ -278,6 +744,23 @@ LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-arch-console.c
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-trace.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File---assert.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-time-units.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-is-eq.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-dec.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-inc.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-x2.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-listify.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-loops.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-macro.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-toolchain.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcc.h
+Relationship: SPDXRef-File-libdrivers--console.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h
 
 ##### Package: drivers--interrupt-controller
 
@@ -323,6 +806,117 @@ FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock-init.c
 Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-native-posix-timer.c
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM SPDXRef-File-devicetree-generated.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM SPDXRef-File-kobj-types-enum.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM SPDXRef-File-syscall-list.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM SPDXRef-File-device.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h-2
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-soc.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-native-posix-compat.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timer-model.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-domain.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-interface.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ffs.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-bitops.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cpu.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h-2
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline-gcc.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h-2
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc-if.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-trace.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-structs.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-devicetree.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-can.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-clocks.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dma.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fixed-partitions.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gpio.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-io-channels.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mbox.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ordinals.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pinctrl.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pwms.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-reset.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spi.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-system-timer.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal-types.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-multilevel.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-offload.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-smp.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h-2
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-obj-core.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-stats.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h-2
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-stack.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-includes.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-structs.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-version.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-section-tags.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sections.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-state.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spinlock.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sw-isr-table.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File---assert.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-builtin.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-types.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device-mmio.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dlist.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject-internal.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-iterable-sections.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-list-gen.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-manage.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-stats.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-printk.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rb.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sflist.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-slist.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-heap.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h-2
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-time-units.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-is-eq.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-dec.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-inc.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-x2.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-listify.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-loops.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-macro.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h-2
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-toolchain.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcc.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-macros.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-syscall.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracking.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-hw-scheduler.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-cpu0-interrupts.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-timer-model.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-native-task.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc.h
+Relationship: SPDXRef-File-libdrivers--timer.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc-irq.h
 
 ##### Package: flash
 
@@ -440,6 +1034,158 @@ Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timer.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mempool.c
 Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dynamic-disabled.c
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-devicetree-generated.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-kobj-types-enum.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-offsets.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-syscall-list.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-device.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-entropy.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-log-ctrl.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-log-msg.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-random.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM SPDXRef-File-version.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-data.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-func.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-offsets-short-arch.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h-2
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-domain.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-interface.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ffs.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-bitops.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cpu.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h-2
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline-gcc.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h-2
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc-if.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-trace.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-structs.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-coredump.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcov.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-stack.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-devicetree.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-can.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-clocks.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dma.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fixed-partitions.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gpio.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-io-channels.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mbox.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ordinals.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pinctrl.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pwms.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-reset.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spi.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-entropy.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-system-timer.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal-types.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall-handler.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-multilevel.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-offload.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-smp.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h-2
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-obj-core.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-stats.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h-2
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-stack.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-includes.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-structs.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-version.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-linker-defs.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-section-tags.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sections.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-symbol.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-backend.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-core.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-ctrl.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-instance.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-internal.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-msg.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-output.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device-runtime.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pm.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-state.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-random.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spinlock.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sw-isr-table.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File---assert.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-builtin.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-types.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-barrier.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-barrier-builtin.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-cxx.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-enums.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-internal.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-check.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device-mmio.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dlist.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject-internal.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-iterable-sections.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-list-gen.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-math-extras.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-math-extras-impl.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-manage.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-stats.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mpsc-packet.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mpsc-pbuf.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-printk.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rb.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sflist.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-slist.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-heap.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h-2
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-time-units.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-is-eq.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-dec.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-inc.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-x2.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-listify.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-loops.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-macro.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h-2
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timing.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h-2
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-toolchain.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcc.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-macros.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-syscall.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracking.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ipi.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-interface.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-internal.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ksched.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kswap.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kthread.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-offsets-short.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-priority-q.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timeout-q.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-wait-q.h
+Relationship: SPDXRef-File-libkernel.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc-irq.h
 
 ##### Package: kobj-types-h-target
 
@@ -578,6 +1324,175 @@ Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SP
 Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-version-features.c
 Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-version.c-2
 Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-zephyr-init.c
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asn1.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asn1write.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-block-cipher.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-build-info.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-chacha20.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-chachapoly.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-check-config.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cipher.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cmac.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-legacy-crypto.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-ssl.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-x509.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-constant-time.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-debug.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecdsa.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecjpake.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecp.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-entropy.h-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-error.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-md.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-md5.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-memory-buffer-alloc.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-platform.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-platform-time.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-platform-util.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-poly1305.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-private-access.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-util.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ripemd160.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha1.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha256.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha3.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha512.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-ciphersuites.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-threading.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-build-info.h-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-builtin-composites.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-builtin-key-derivation.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-builtin-primitives.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-compat.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-driver-common.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-driver-contexts-composites.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-driver-contexts-key-derivation.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-driver-contexts-primitives.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-extra.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-platform.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-sizes.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-struct.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-types.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-values.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-alignment.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-block-cipher-internal.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-constant-time-impl.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-constant-time-internal.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-psa-util-internal.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM SPDXRef-File-devicetree-generated.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM SPDXRef-File-kobj-types-enum.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM SPDXRef-File-offsets.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM SPDXRef-File-syscall-list.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM SPDXRef-File-device.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM SPDXRef-File-entropy.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM SPDXRef-File-random.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-app-memdomain.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-domain.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-interface.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ffs.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-bitops.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cpu.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline-gcc.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc-if.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-trace.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-structs.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-devicetree.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-can.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-clocks.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dma.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fixed-partitions.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gpio.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-io-channels.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mbox.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ordinals.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pinctrl.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pwms.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-reset.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spi.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-entropy.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal-types.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-multilevel.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-offload.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-smp.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-obj-core.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-stats.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-stack.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-includes.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-structs.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-version.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-linker-defs.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-section-tags.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sections.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-state.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-random.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spinlock.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sw-isr-table.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File---assert.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-builtin.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-types.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device-mmio.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dlist.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject-internal.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-iterable-sections.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-list-gen.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-manage.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-stats.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-printk.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rb.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sflist.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-slist.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-heap.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-time-units.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-is-eq.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-dec.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-inc.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-x2.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-listify.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-loops.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-macro.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h-2
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-toolchain.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcc.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-macros.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-syscall.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracking.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-tls-generic.h
+Relationship: SPDXRef-File-libmbedTLSBase.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc-irq.h
 
 ##### Package: mbedTLSCrypto
 
@@ -613,6 +1528,22 @@ Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:
 Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk.c
 Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk-ecc.c
 Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk-wrap.c
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-build-info.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-check-config.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-legacy-crypto.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-ssl.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-x509.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecp.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-error.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-md.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-platform-util.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-private-access.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-alignment.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h-2
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk-internal.h
+Relationship: SPDXRef-File-libmbedTLSCrypto.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-tls-generic.h
 
 ##### Package: mbedTLSX509
 
@@ -647,6 +1578,14 @@ Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SP
 Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-csr.c
 Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509write-crt.c
 Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509write-csr.c
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-build-info.h
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-check-config.h
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-legacy-crypto.h
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-ssl.h
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-x509.h
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-alignment.h
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h-2
+Relationship: SPDXRef-File-libmbedTLSX509.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-tls-generic.h
 
 ##### Package: menuconfig
 
@@ -703,6 +1642,60 @@ Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zeph
 Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls13-keys.c
 Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls13-server.c
 Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-tls.c
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asn1.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bignum.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-build-info.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-chacha20.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-chachapoly.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-check-config.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cipher.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cmac.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-legacy-crypto.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-ssl.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-adjust-x509.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-debug.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecdsa.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecjpake.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ecp.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-error.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-md.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-md5.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-platform-util.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-poly1305.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-private-access.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ripemd160.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha1.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha256.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha3.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sha512.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-ciphersuites.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-build-info.h-2
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-builtin-composites.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-builtin-key-derivation.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-builtin-primitives.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-compat.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-driver-common.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-driver-contexts-composites.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-driver-contexts-key-derivation.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-driver-contexts-primitives.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-extra.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-platform.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-sizes.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-struct.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-types.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-crypto-values.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-alignment.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h-2
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-debug-internal.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pk-internal.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-ciphersuites-internal.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ssl-misc.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-x509-internal.h
+Relationship: SPDXRef-File-libmodules--mbedtls.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-config-tls-generic.h
 Relationship: SPDXRef-File-libmodules--mbedtls.a STATIC_LINK SPDXRef-File-libmbedTLSBase.a
 Relationship: SPDXRef-File-libmodules--mbedtls.a STATIC_LINK SPDXRef-File-libmbedTLSCrypto.a
 Relationship: SPDXRef-File-libmodules--mbedtls.a STATIC_LINK SPDXRef-File-libmbedTLSX509.a
@@ -746,6 +1739,114 @@ LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-offsets.c
+Relationship: SPDXRef-File- GENERATED_FROM SPDXRef-File-devicetree-generated.h
+Relationship: SPDXRef-File- GENERATED_FROM SPDXRef-File-kobj-types-enum.h
+Relationship: SPDXRef-File- GENERATED_FROM SPDXRef-File-syscall-list.h
+Relationship: SPDXRef-File- GENERATED_FROM SPDXRef-File-device.h
+Relationship: SPDXRef-File- GENERATED_FROM SPDXRef-File-kernel.h
+Relationship: SPDXRef-File- GENERATED_FROM SPDXRef-File-kobject.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-data.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-func.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h-2
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-domain.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-interface.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ffs.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-bitops.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cpu.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h-2
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline-gcc.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h-2
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc-if.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-trace.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-structs.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-devicetree.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-can.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-clocks.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dma.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fixed-partitions.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gpio.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-io-channels.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mbox.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ordinals.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pinctrl.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pwms.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-reset.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spi.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal-types.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-multilevel.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-offload.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-smp.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h-2
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-obj-core.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-stats.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h-2
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-stack.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-includes.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-structs.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-version.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-section-tags.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sections.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.h-2
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-state.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spinlock.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sw-isr-table.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File---assert.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-builtin.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-types.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device-mmio.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dlist.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject-internal.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-iterable-sections.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-list-gen.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-manage.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-stats.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-printk.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rb.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sflist.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-slist.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-heap.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h-2
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-time-units.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-is-eq.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-dec.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-inc.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-x2.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-listify.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-loops.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-macro.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h-2
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-toolchain.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcc.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-macros.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-syscall.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracking.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gen-offset.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-interface.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-internal.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-offsets.h
+Relationship: SPDXRef-File- GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc-irq.h
 
 ##### Package: offsets-h
 
@@ -907,6 +2008,120 @@ FileCopyrightText: NOASSERTION
 
 Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc.c
 Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-native-tasks.c
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM SPDXRef-File-devicetree-generated.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM SPDXRef-File-kobj-types-enum.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM SPDXRef-File-syscall-list.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM SPDXRef-File-device.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-data.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-func.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-arch-internal.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-core.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h-2
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-soc.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-domain.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-interface.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ffs.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-bitops.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cpu.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h-2
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline-gcc.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h-2
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc-if.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-trace.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-structs.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-devicetree.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-can.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-clocks.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dma.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fixed-partitions.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gpio.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-io-channels.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mbox.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ordinals.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pinctrl.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pwms.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-reset.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spi.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal-types.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-multilevel.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-offload.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-smp.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h-2
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-obj-core.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-stats.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h-2
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-stack.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-includes.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-structs.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-version.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-section-tags.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sections.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-state.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spinlock.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sw-isr-table.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File---assert.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-builtin.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-types.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device-mmio.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dlist.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject-internal.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-iterable-sections.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-list-gen.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-manage.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-stats.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-printk.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rb.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sflist.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-slist.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-heap.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h-2
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-time-units.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-is-eq.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-dec.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-inc.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-x2.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-listify.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-loops.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-macro.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h-2
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-toolchain.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcc.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-macros.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-syscall.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracking.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-arch-interface.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-internal.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nce-if.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-nsi-cpu0-interrupts.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-board-if.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-native-task.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc.h
+Relationship: SPDXRef-File-libsoc--native--inf-clock.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc-irq.h
 
 ##### Package: syscall-list-h-target
 
@@ -984,6 +2199,126 @@ Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bitarray.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM SPDXRef-File-configs.c
 Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-none.c
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM SPDXRef-File-devicetree-generated.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM SPDXRef-File-kobj-types-enum.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM SPDXRef-File-syscall-list.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM SPDXRef-File-device.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM SPDXRef-File-log-msg.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-board-irq.h-2
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-domain.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-interface.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ffs.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-bitops.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cpu.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-arch-inlines.h-2
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-asm-inline-gcc.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-exception.h-2
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-soc-if.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-posix-trace.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-structs.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-devicetree.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-can.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-clocks.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dma.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fixed-partitions.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gpio.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-io-channels.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mbox.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-ordinals.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pinctrl.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-pwms.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-reset.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spi.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-fatal-types.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-init.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall-handler.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-multilevel.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-irq-offload.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-smp.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mm.h-2
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-obj-core.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-stats.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread.h-2
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-thread-stack.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-includes.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-structs.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kernel-version.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-section-tags.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sections.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-utils.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-symbol.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-core.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-instance.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-log-msg.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-state.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-spinlock.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sw-isr-table.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File---assert.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-builtin.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-atomic-types.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-bitarray.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-cxx.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-enums.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-cbprintf-internal.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-check.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-device-mmio.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-dlist.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-heap-listener.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject-internal.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-iterable-sections.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-kobject.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-list-gen.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-manage.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mem-stats.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-mpsc-packet.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-printk.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-rb.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sem.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sflist.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-slist.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-heap.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-io.h-2
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-time-units.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-timeutil.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-is-eq.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-dec.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-inc.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-internal-util-x2.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-listify.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-loops.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-util-macro.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-sys-clock.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-syscall.h-2
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-toolchain.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-common.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-gcc.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-macros.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracing-syscall.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-tracking.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-types.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-heap.h
+Relationship: SPDXRef-File-libzephyr.a GENERATED_FROM DocumentRef-zephyr:SPDXRef-File-soc-irq.h
 
 ##### Package: zephyr-generated-headers
 

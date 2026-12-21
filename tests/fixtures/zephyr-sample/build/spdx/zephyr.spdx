@@ -4,7 +4,7 @@ SPDXID: SPDXRef-DOCUMENT
 DocumentName: zephyr-sources
 DocumentNamespace: https://example.invalid/cra-kit/zephyr-sample/zephyr
 Creator: Tool: Zephyr SPDX builder
-Created: 2026-12-21T22:26:15Z
+Created: 2026-12-21T23:09:07Z
 
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-zephyr-sources
 Relationship: SPDXRef-DOCUMENT DESCRIBES SPDXRef-littlefs-sources
@@ -23,7 +23,7 @@ ExternalRef: PACKAGE_MANAGER purl pkg:github.com/zephyrproject-rtos/zephyr@v3.7.
 ExternalRef: SECURITY cpe23Type cpe:2.3:o:zephyrproject:zephyr:3.7.2:-:*:*:*:*:*:*
 PackageLicenseInfoFromFiles: Apache-2.0
 FilesAnalyzed: true
-PackageVerificationCode: c1f7a3b95c62d582784b3be3fde794ec43e0ed66
+PackageVerificationCode: 564bbcf733d874b6e04982e4aeb81336274ef559
 
 FileName: ./zephyr/arch/posix/core/cpuhalt.c
 SPDXID: SPDXRef-File-cpuhalt.c
@@ -81,6 +81,70 @@ LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NOASSERTION
 
+FileName: ./zephyr/arch/posix/include/kernel_arch_data.h
+SPDXID: SPDXRef-File-kernel-arch-data.h
+FileChecksum: SHA1: 1477e8bd649f6c54d04f23ec547da3c5fcff4601
+FileChecksum: SHA256: 4fd7f1cbb1a56a63686ac73c91715b5db91b42cfa0b8100ec931f75476c0eed4
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/arch/posix/include/kernel_arch_func.h
+SPDXID: SPDXRef-File-kernel-arch-func.h
+FileChecksum: SHA1: 00c84d34dc9fbc04ff131c2d066c3f7f9076b2da
+FileChecksum: SHA256: 85d9aa75204b2b8640740d724087fe71629e6f7a83e952937365de0037e92639
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/arch/posix/include/offsets_short_arch.h
+SPDXID: SPDXRef-File-offsets-short-arch.h
+FileChecksum: SHA1: 72c3d4b69ebf0502470a1d5a61ad7bcff5fca39d
+FileChecksum: SHA256: 14e6f1c6b039f9d3ec9ee6bbb957264d95f23ac835a946c151249adc2dda54a8
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/arch/posix/include/posix_arch_internal.h
+SPDXID: SPDXRef-File-posix-arch-internal.h
+FileChecksum: SHA1: c980e21a2140e8fd4a411343d6372c42df359289
+FileChecksum: SHA256: e3a6f88acced39d9f528ff51016da62b75316302c90686636a24acf64c1e71a2
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/arch/posix/include/posix_core.h
+SPDXID: SPDXRef-File-posix-core.h
+FileChecksum: SHA1: 9ba4b0c7e712dbaf33c8edb0be96098251c9390f
+FileChecksum: SHA256: b7ac8a25cb40da68da33761e895937a04067a17f4ed69f72c12c85badc602570
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/boards/native/common/irq/board_irq.h
+SPDXID: SPDXRef-File-board-irq.h
+FileChecksum: SHA1: a60989c8513ec6d7267d4d6f0dee67959d4e3a9a
+FileChecksum: SHA256: c657938370f2b2f9b17642f037314acdc615f15a61e4fef0c2e14cb21ce37cff
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/boards/native/native_sim/board_irq.h
+SPDXID: SPDXRef-File-board-irq.h-2
+FileChecksum: SHA1: 95d2cd4d2a58e3f5ec13b948b250ca33ab22671c
+FileChecksum: SHA256: 9e626a0c422c763f0f6c86f07d4711ce8070611dba367abd6c5bb0fdad2cd6a5
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/boards/native/native_sim/board_soc.h
+SPDXID: SPDXRef-File-board-soc.h
+FileChecksum: SHA1: a64a5354ceddfae3194406afd65b49573df6f269
+FileChecksum: SHA256: 73f58e6416c49c64f3e2f8bd468e973d7e4a1512d24bdee8f54f87d5cfd03c3b
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
 FileName: ./zephyr/boards/native/native_sim/cmdline.c
 SPDXID: SPDXRef-File-cmdline.c
 FileChecksum: SHA1: 2a44cefded0d06f67c2e4a634dcb446b5e1d5faa
@@ -105,10 +169,26 @@ LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NOASSERTION
 
+FileName: ./zephyr/boards/native/native_sim/irq_handler.h
+SPDXID: SPDXRef-File-irq-handler.h
+FileChecksum: SHA1: e54f843c922350cc2abe34b2760c409e21e7c76b
+FileChecksum: SHA256: 4604b86ca785c56f71d43d2f9287abfec2f1b2512eeae37125772f0ab889256d
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
 FileName: ./zephyr/boards/native/native_sim/misc.c
 SPDXID: SPDXRef-File-misc.c
 FileChecksum: SHA1: 1658e0e474827e0737cb1161c1a1b47b08d363df
 FileChecksum: SHA256: 921383758105684f9b503201b356c5135092f69a78fd94bd9c7b179d2c02a7fb
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/boards/native/native_sim/native_posix_compat.h
+SPDXID: SPDXRef-File-native-posix-compat.h
+FileChecksum: SHA1: 58a27dbebdb21a1c5b2039ec37c17e33c32d76db
+FileChecksum: SHA256: 85168658535b91eeb64485fb781bd20362cb51789b96dc87ebd61d2712b7b77d
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NOASSERTION
@@ -125,6 +205,14 @@ FileName: ./zephyr/boards/native/native_sim/posix_arch_if.c
 SPDXID: SPDXRef-File-posix-arch-if.c
 FileChecksum: SHA1: 6c75fe5277c3aa7de28815c2e527cd5bfb7647b6
 FileChecksum: SHA256: cd73ec67260a5c8837052cfe615ee8280e3fe2186413a984a6af0ade7166b0ac
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/boards/native/native_sim/timer_model.h
+SPDXID: SPDXRef-File-timer-model.h
+FileChecksum: SHA1: df989cb63e434f9cd2dfb60d116ca59f7759729e
+FileChecksum: SHA256: 4846f61e1234a3a21189881f45fca35878ef84823cc9892aa692928aaa13a608
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NOASSERTION
@@ -149,6 +237,1054 @@ FileName: ./zephyr/drivers/timer/sys_clock_init.c
 SPDXID: SPDXRef-File-sys-clock-init.c
 FileChecksum: SHA1: 8555c132c4b3041445b86be053184cbb5cade22a
 FileChecksum: SHA256: 426a9d15a2a26d8f250dbd44057f5a56a73efddf9184d2664faec796d578354c
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/app_memory/app_memdomain.h
+SPDXID: SPDXRef-File-app-memdomain.h
+FileChecksum: SHA1: 00a4c33f907ba7259763a20fbe0c305f4008f330
+FileChecksum: SHA256: 1e9145ca8e97312d2352ffed9659e2d8b5e4b94022c577de33b1e9053f3c3994
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/app_memory/mem_domain.h
+SPDXID: SPDXRef-File-mem-domain.h
+FileChecksum: SHA1: cb0064228d1f3556e46afc02e09cadac7df5aa88
+FileChecksum: SHA256: b0b0d5a8de05085129b585173d55013c45b1ba8414946e69ce6cbf8e1215353b
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/arch_inlines.h
+SPDXID: SPDXRef-File-arch-inlines.h
+FileChecksum: SHA1: 4ec831495646ef3730e9d32e7c025cddbf94beb5
+FileChecksum: SHA256: f7da67d993488a1770c2933ef21cdeac768482aa0b728f4d64a8e7b565ac7231
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/arch_interface.h
+SPDXID: SPDXRef-File-arch-interface.h
+FileChecksum: SHA1: 605cbd26be10a5400a06dddef2c3156c2208dd5a
+FileChecksum: SHA256: d5449df52b260f7780ec6844aaa6231f9eec1be39346320ccf621006b97dc701
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/common/ffs.h
+SPDXID: SPDXRef-File-ffs.h
+FileChecksum: SHA1: 5e1adb204c78566fac5f2eea474be3db48e28dbf
+FileChecksum: SHA256: a77af6d7f7731f5c90a245912673c4adc7cafd9dcc5843a9f0a849812cdfbf58
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/common/sys_bitops.h
+SPDXID: SPDXRef-File-sys-bitops.h
+FileChecksum: SHA1: 483190929734007ac32aca4d37a0f16ca622af15
+FileChecksum: SHA256: d74f494ee70959e458b0e7310107120438a42b6cd039a34943a0be8694965a98
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/common/sys_io.h
+SPDXID: SPDXRef-File-sys-io.h
+FileChecksum: SHA1: f960d932f9fe96b10239b35c75c3dd31237f9416
+FileChecksum: SHA256: 04d8573e60ab12e85b5164fb525a3190ab00e467ec5fe8f36407e7af10aa1b48
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/cpu.h
+SPDXID: SPDXRef-File-cpu.h
+FileChecksum: SHA1: e8c0ef9a94e9f74b15a2d89bf304a9949faaae2e
+FileChecksum: SHA256: 7afe99385fd0c200b163c2e4f44ce82fbbba227b662d3107eaeab74427498a3b
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/exception.h
+SPDXID: SPDXRef-File-exception.h
+FileChecksum: SHA1: d1af3178369c1358492a25421bb592fa69c46f4d
+FileChecksum: SHA256: a8bde805f94b90fddbc80a28c8c742ea595edd75c30f97e27c329e450e6719c1
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/posix/arch.h
+SPDXID: SPDXRef-File-arch.h
+FileChecksum: SHA1: 8435b87af3d839db71e59e99bccf467dabb8173a
+FileChecksum: SHA256: f9172435e2555e6013cf4fc692242c3e9b626483b7e71966015ae765ff5f6ecd
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/posix/arch_inlines.h
+SPDXID: SPDXRef-File-arch-inlines.h-2
+FileChecksum: SHA1: 045272164d70e61349b355c33e9ba70ab1580971
+FileChecksum: SHA256: 5f174a58f887ef83b49ae0b41b1d42c781c253422fef5ac3605b2a4f1f0888e7
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/posix/asm_inline.h
+SPDXID: SPDXRef-File-asm-inline.h
+FileChecksum: SHA1: efe39d852083e2623d2ffd834639a6d74e5d327a
+FileChecksum: SHA256: 3b2596846d4db333ca3d8a1775199aa43c43f6b77c028e4fbf68495c509c726e
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/posix/asm_inline_gcc.h
+SPDXID: SPDXRef-File-asm-inline-gcc.h
+FileChecksum: SHA1: 517555009aceefd2b820d398b4e7d64c97115ef6
+FileChecksum: SHA256: bb84a6f8ec403b7f887b160598f505abb5b38d159ebac59c414c963897ab2631
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/posix/exception.h
+SPDXID: SPDXRef-File-exception.h-2
+FileChecksum: SHA1: 5abf6b43d2afc0429882bd3732cedc58f84c20ca
+FileChecksum: SHA256: ee1d157e41a6ba4db93ddc4242ffef296237aed9c53bc4abefd0548f7371dc0c
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/posix/posix_soc_if.h
+SPDXID: SPDXRef-File-posix-soc-if.h
+FileChecksum: SHA1: 6cf2b8b420d5a4cd8173b9619476fcafd7cd3776
+FileChecksum: SHA256: bc549c1f96df6fcbcc0c699bffebf28f5966fef9eca268cb35ce252b51a18f2d
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/posix/posix_trace.h
+SPDXID: SPDXRef-File-posix-trace.h
+FileChecksum: SHA1: d30058ac1a511695678125b6857ee79561a8e8bb
+FileChecksum: SHA256: 446e802274b13252ab7ebe6f51a59135dba448adf73ab15b30b689f87ddb9464
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/posix/thread.h
+SPDXID: SPDXRef-File-thread.h
+FileChecksum: SHA1: be146db82b1ed8329649529e01faa17e36055490
+FileChecksum: SHA256: 22d93ab48e6b43e4ac48a3d9f6127c2f7255b7c80d01b75f3f4dc08dd9f8f619
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/structs.h
+SPDXID: SPDXRef-File-structs.h
+FileChecksum: SHA1: f9833a85f04e181fdce0a120a4113da99fe26135
+FileChecksum: SHA256: 18db6cdae2e7f24ee8f0f801cec755484c222dfac4aaf49126ebf9a94eb34fa4
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/arch/syscall.h
+SPDXID: SPDXRef-File-syscall.h
+FileChecksum: SHA1: a26b4ca274b125979c21e00f8ccda7e2bba1cc39
+FileChecksum: SHA256: ae61aea2556354ad78f5fa8839e59086dbe6a0fbf7e5f3d3a2dc085ff593f282
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/debug/coredump.h
+SPDXID: SPDXRef-File-coredump.h
+FileChecksum: SHA1: af237de77ccb8de940c488814c05086f9cc236ce
+FileChecksum: SHA256: 2f99f8235d7b42770085a538a9c13f6ec2712ec2b49a0431754ba394a0a0dcd9
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/debug/gcov.h
+SPDXID: SPDXRef-File-gcov.h
+FileChecksum: SHA1: 8734593862eda13af12a43731e2b661abbec4640
+FileChecksum: SHA256: b0219a188493ef4a66cae5a64a62f13db343d83f56b58f881a4bdb004d5547d8
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/debug/stack.h
+SPDXID: SPDXRef-File-stack.h
+FileChecksum: SHA1: e0a17c0e1eb161367a40f8f3abe880438d54060b
+FileChecksum: SHA256: 2664471fe19fb89eb6398f13dc0bfb51dd2b27c8df86e33f076bd15411d45771
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/device.h
+SPDXID: SPDXRef-File-device.h
+FileChecksum: SHA1: af0fc1a6371bf53f59da917d5473156016e8bd08
+FileChecksum: SHA256: 13c60e78464195c4b5002dae7c9a681d61466fdcc5f5d82a96ad25903d6f9a33
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree.h
+SPDXID: SPDXRef-File-devicetree.h
+FileChecksum: SHA1: 46bd5e975f551b92ef447399325dba2df8bc11a5
+FileChecksum: SHA256: 423aa1e8a51811129c363b7b3618dabc2b020865faa84c291ae78071ff4a15c1
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/can.h
+SPDXID: SPDXRef-File-can.h
+FileChecksum: SHA1: 748bf0a150f180bc4f80181f065d239c45e22636
+FileChecksum: SHA256: a83bc2e527f92cf5fe2974d0607cd9f6fea3a16a1444031a3a5c19e8590d2fe9
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/clocks.h
+SPDXID: SPDXRef-File-clocks.h
+FileChecksum: SHA1: bde1ac8c5ae648e4aec286286678b2abd1662fe9
+FileChecksum: SHA256: 6644177b4f1c8d2a3173efe7a9cf7a28d88c7ba4eec62739e181e17ae10c8abd
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/dma.h
+SPDXID: SPDXRef-File-dma.h
+FileChecksum: SHA1: 62affef7b868c2e882a95c879a4e6d14b988f6b7
+FileChecksum: SHA256: 5bd374b450922ad2cb607166ebd8f4ca5559960879abe1547f599c5f2813e9ad
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/fixed-partitions.h
+SPDXID: SPDXRef-File-fixed-partitions.h
+FileChecksum: SHA1: c87fc0a0bed1098d4b8a64ddcf4c856a3d9ce954
+FileChecksum: SHA256: d13a49e9ff05ec53218462b59e93af59cb8f5137920617d2a24251e332584127
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/gpio.h
+SPDXID: SPDXRef-File-gpio.h
+FileChecksum: SHA1: 63864b18009efbd2682ccc30818059ee68398a06
+FileChecksum: SHA256: 28a3125446f882020afb9f7cd49ba69fd47c5367eef120e2a2aa739c9e548c14
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/io-channels.h
+SPDXID: SPDXRef-File-io-channels.h
+FileChecksum: SHA1: 4958c5d8faf0299ed1de4a67131250e0965b0bd5
+FileChecksum: SHA256: a6a6cb19961fb83315e48b9ce6b01a022bcbe9900b2feb2d551fa5afd369c847
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/mbox.h
+SPDXID: SPDXRef-File-mbox.h
+FileChecksum: SHA1: 8a2e6d6b15369eed5d418eafb3fbc20ec3b41e5f
+FileChecksum: SHA256: 50d57eb16448429598c11fef4bf23a2c8cfe1f72945782b51a0970d5440010e2
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/ordinals.h
+SPDXID: SPDXRef-File-ordinals.h
+FileChecksum: SHA1: 7a8825bbd65b0e2370b77acca6bb303f203524b3
+FileChecksum: SHA256: 6a151219e1158576faf87704564990ab9e837dd9b2afa42a7c8822153d59a192
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/pinctrl.h
+SPDXID: SPDXRef-File-pinctrl.h
+FileChecksum: SHA1: ae3e5f175b7a1c103d50b4660525143621ab0660
+FileChecksum: SHA256: 8e8f70079276d8d0a5e2fefee76cee614ad7038449d4bc4256ce34078594255c
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/pwms.h
+SPDXID: SPDXRef-File-pwms.h
+FileChecksum: SHA1: 85b61940f1ce3ff9f8e7e80dd5c1d3964f7a4ca2
+FileChecksum: SHA256: 89cf4ced5d019e336ff134687822ca264f2ec591a2bd2c11cbd5a9aa508d6d24
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/reset.h
+SPDXID: SPDXRef-File-reset.h
+FileChecksum: SHA1: 9990b3bb5d8a2db0a0d841c077e5be9188aa433e
+FileChecksum: SHA256: 591a6bcf1983b27046d1e0d49416c8b6ff34452f5e23b92b78c7d086e30ac83a
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/devicetree/spi.h
+SPDXID: SPDXRef-File-spi.h
+FileChecksum: SHA1: 81294f40b0e9b4148ac7ddf2312b9d1cb0f79610
+FileChecksum: SHA256: d4c193472edc646dd74221a7fa4b7f9a505661a6d7e578d9485205e185e729e9
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/drivers/entropy.h
+SPDXID: SPDXRef-File-entropy.h
+FileChecksum: SHA1: 588af10c95a47a727f63e0a1f1a83b5f148b24e9
+FileChecksum: SHA256: a29bfeebd32f1d131f7640717a7eeae671227314cd76dc5a9465acc1a501bd93
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/drivers/timer/system_timer.h
+SPDXID: SPDXRef-File-system-timer.h
+FileChecksum: SHA1: cb1f400d2a59128262cdeb5d070e88dcebdd7b2a
+FileChecksum: SHA256: 05ec6fd5981949d71f4dd3e7f28ab245c6d4e62732cdff8b629d4e1c1bf6e138
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/fatal.h
+SPDXID: SPDXRef-File-fatal.h
+FileChecksum: SHA1: d97743bfadf603bd4df8a5fa353b49b3d6d54f93
+FileChecksum: SHA256: 16b56b4f771a1539e5604c0b22121dd1a78a17b226997d23de91f2e1fb2f1a7b
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/fatal_types.h
+SPDXID: SPDXRef-File-fatal-types.h
+FileChecksum: SHA1: 77bdc429629c72482d5f36ab007afb929ae5ed11
+FileChecksum: SHA256: 9e98be06fe27582082335a826a155f24919430027e5dafbb78999bc30e6ec5d3
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/init.h
+SPDXID: SPDXRef-File-init.h
+FileChecksum: SHA1: 169dfcf6efcda20e9b90fe40d6bdd17cd6184c58
+FileChecksum: SHA256: 944ac10aa211ded3a8dd35707715a4ff1822ff959713ad6b16724005b8c41043
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/internal/syscall_handler.h
+SPDXID: SPDXRef-File-syscall-handler.h
+FileChecksum: SHA1: 9128f68a5ce17afe3416c827f27e0433d9762d48
+FileChecksum: SHA256: 82b4c5f4cb6f0b6c2163cba87f0f0f1943f1af3bb1f6fff90d1599ce5c50b9fb
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/irq.h
+SPDXID: SPDXRef-File-irq.h
+FileChecksum: SHA1: 41043114b8765f04840da6e9d51474629a0a056b
+FileChecksum: SHA256: 7beb900cfdac61739e8d378ef70fee98e0b2dd306e380b789e7758c47c87a2c5
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/irq_multilevel.h
+SPDXID: SPDXRef-File-irq-multilevel.h
+FileChecksum: SHA1: 3cdf21c9306ac20e8cc042dab22e7fa00a40593a
+FileChecksum: SHA256: e634dca5749f91f010679156372005bb5397caf61d7495da88c0068e319408a3
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/irq_offload.h
+SPDXID: SPDXRef-File-irq-offload.h
+FileChecksum: SHA1: 9a98d1054b6f98ccb8fc18c54b20c10ffa9153a1
+FileChecksum: SHA256: 77a6446679814abd2d700bec7506d805b940e7b46d6239dfb6df0c0e14e30c16
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel.h
+SPDXID: SPDXRef-File-kernel.h
+FileChecksum: SHA1: ff373d0182d65b5fc4d2acc62e8d9a5059206990
+FileChecksum: SHA256: 0626e5b2136f64996c72e233cf5231d87ba60198cd1b149b1db840559d38db5d
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel/internal/mm.h
+SPDXID: SPDXRef-File-mm.h
+FileChecksum: SHA1: 0e8e09d9b41819082bd8dec03c25cd54baacb3e0
+FileChecksum: SHA256: 83a1661cc028e9e410a882ef0c7211f93110877118be8ebd98e46937cd9c7c75
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel/internal/smp.h
+SPDXID: SPDXRef-File-smp.h
+FileChecksum: SHA1: b43ecb944a9b2a6aee28bb63d7e700ff13e37ae8
+FileChecksum: SHA256: 5e9fa50df0ae926214448858d1b861d6ff38833c9293fb8a949f9538af05da75
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel/mm.h
+SPDXID: SPDXRef-File-mm.h-2
+FileChecksum: SHA1: b5820f56faec8cd88abde1be2dedefc16d3c7859
+FileChecksum: SHA256: 78842b93e8b0531f78c15b89aa6600c20ab69910f1c1d9ffd2341cbb0443c4b5
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel/obj_core.h
+SPDXID: SPDXRef-File-obj-core.h
+FileChecksum: SHA1: c7c30cf618ab017db2bcb36ef3f5a6da76b31abb
+FileChecksum: SHA256: 2d482ab043a96e567a3b696afb40ebe69c7e1889bdea57c01757f8905cf0c329
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel/stats.h
+SPDXID: SPDXRef-File-stats.h
+FileChecksum: SHA1: c6a2e4fb7bb242a67d8b365d0c4f4198e1ab524d
+FileChecksum: SHA256: bc524c6e3662751f654203f2edf139b5a51b6bc428e7ce20e002278db7651f89
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel/thread.h
+SPDXID: SPDXRef-File-thread.h-2
+FileChecksum: SHA1: 17eadf3889b6978145739760108aefe0cba817d2
+FileChecksum: SHA256: 4395284df312d55edd5ee8f1f5f42261a7a8d732fbe2aa78a4f2e36c394e2072
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel/thread_stack.h
+SPDXID: SPDXRef-File-thread-stack.h
+FileChecksum: SHA1: 4d599d110ff8f8566f2e719937ca8d03f30b07a9
+FileChecksum: SHA256: f73b934aefb3d6bb5ab4d05c118c4390afb0a387aa14d03bc6b8347b22761d22
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel_includes.h
+SPDXID: SPDXRef-File-kernel-includes.h
+FileChecksum: SHA1: b00b0093db4ad5ed823e7c0dbe408e0448973609
+FileChecksum: SHA256: 3b829cc575d775b2a56b7bf911646985f68e65457249e29c139bd55546ccdd8c
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel_structs.h
+SPDXID: SPDXRef-File-kernel-structs.h
+FileChecksum: SHA1: 386707b55e3f7a309a8ee9ac51db6f346830b90a
+FileChecksum: SHA256: 5a528082c5f955f9020b124ea9caadfc114d7e28ed6f087ee0c65ab9100d0757
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/kernel_version.h
+SPDXID: SPDXRef-File-kernel-version.h
+FileChecksum: SHA1: cb4f1bf223aa16ca03d6115436c4e0a6b7c49add
+FileChecksum: SHA256: 3b3eebd85b39b664b4add99527cd745b094bda5184013689544fb68570154f2d
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/linker/linker-defs.h
+SPDXID: SPDXRef-File-linker-defs.h
+FileChecksum: SHA1: c3ff085abafb44aafd0ab9cd7ab9bd462721789b
+FileChecksum: SHA256: 2a02bf1262bff7dbc0584e6fc7695fb59d4932dd9c8cbe61a7bec6aefd3b6345
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/linker/section_tags.h
+SPDXID: SPDXRef-File-section-tags.h
+FileChecksum: SHA1: 2ed5332492a156356a66f372d4c71acab7010a0c
+FileChecksum: SHA256: f1a24a1fe6e1494ade5dfc268d2c026246371aa1f735b42fabbb3a05cd2a7ac5
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/linker/sections.h
+SPDXID: SPDXRef-File-sections.h
+FileChecksum: SHA1: b8efd69b9163f974b1efd7f7c44967f001278031
+FileChecksum: SHA256: 3e60f441128d27027ec512c6191c2b0eb070d524be12e38ecfbd64b1f76d196c
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/linker/utils.h
+SPDXID: SPDXRef-File-utils.h
+FileChecksum: SHA1: abce796a9c9b74a6012458a0bcd3034ff35c02d0
+FileChecksum: SHA256: 5bf2e0472c43ea95a6561aabb88de16662eec5c5af9be33aae07cd2e0abea9a4
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/llext/symbol.h
+SPDXID: SPDXRef-File-symbol.h
+FileChecksum: SHA1: fc5a424d0455c773489e24f64075247136405762
+FileChecksum: SHA256: 1b26cc839a0165aebd195d85470a854af5b09b76b13959a385a6619a799b44af
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/logging/log.h
+SPDXID: SPDXRef-File-log.h
+FileChecksum: SHA1: 1a06beac2de92459a7ec31e0c0b2694f7ccd562c
+FileChecksum: SHA256: c7ea85698d0980eeb24561cf3a2b5b4271cd1bb6aa5a26864cf9e703386c1b49
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/logging/log_backend.h
+SPDXID: SPDXRef-File-log-backend.h
+FileChecksum: SHA1: e654ab3985a6a40fc30a635b4ad7fd1c9fc2a58f
+FileChecksum: SHA256: 54c2f0d8143ec3aefd76898eeb85fb62ce4c2ed0d7658e0efd49b8a4c7df07c3
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/logging/log_core.h
+SPDXID: SPDXRef-File-log-core.h
+FileChecksum: SHA1: 904883031c7fff62b498e7083eb684c87a8d9377
+FileChecksum: SHA256: e2d35c6e4340d9d13699006c347de76b03bf7cf1a0d9033cf2093dbbc48e723a
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/logging/log_ctrl.h
+SPDXID: SPDXRef-File-log-ctrl.h
+FileChecksum: SHA1: f831f3eb57cddb6c23afc44ccaa45f890de92d1d
+FileChecksum: SHA256: 809b4b2ab664964dda567a65e441475a2f10f6451053c2f23b069cbce547f0c1
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/logging/log_instance.h
+SPDXID: SPDXRef-File-log-instance.h
+FileChecksum: SHA1: 9813e932602742275da4eb263cd9eb57f4403a88
+FileChecksum: SHA256: ca8628752e2e77f67250ac83985f4e28e2f5ae1eb8b8f514c53a472c66c14e7c
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/logging/log_internal.h
+SPDXID: SPDXRef-File-log-internal.h
+FileChecksum: SHA1: 1064e3440cb9788f3f8cf82c4767d40e9bd2d2fd
+FileChecksum: SHA256: fc4c6f8ec47e44d8712199e4c4a679f054c864ba88ac29f45d95e6afa9d03f83
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/logging/log_msg.h
+SPDXID: SPDXRef-File-log-msg.h
+FileChecksum: SHA1: 31d2db8d655fddb53726fbf4edf8ef4cc34ff06c
+FileChecksum: SHA256: e1d63ec1527f3625a80c2acdbdcfd3d7c1ab0c76d1da62ba81edf59010c6ece4
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/logging/log_output.h
+SPDXID: SPDXRef-File-log-output.h
+FileChecksum: SHA1: 5b99ee4c59c38b1d0985c8760d49fe922e742234
+FileChecksum: SHA256: 08ab212294334ce173bf277f224304677f89c7dbc1ffdb425410957ae2e1ad90
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/pm/device.h
+SPDXID: SPDXRef-File-device.h-2
+FileChecksum: SHA1: 031c24048e92c20a560ca9258d70b1c64fd7efc9
+FileChecksum: SHA256: 6b4650b062d77aa10b19afd112b89d649f6954260d2b59dc558c126aa35b94a8
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/pm/device_runtime.h
+SPDXID: SPDXRef-File-device-runtime.h
+FileChecksum: SHA1: d007f7d6a7673cbf591ab5e48cd5f7e22d65e3f8
+FileChecksum: SHA256: 7d286011025321e517e2778eed3b26d1d5bc7e2bf9b27629ac907fbf39ce3892
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/pm/pm.h
+SPDXID: SPDXRef-File-pm.h
+FileChecksum: SHA1: 43b89d4b9ee54e4485e89c83d4dff3db9d13eb17
+FileChecksum: SHA256: 417d7210e7496b30e47a15a4bf3b7ea69f88c4608b44fa48ebb5259322e15bc3
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/pm/state.h
+SPDXID: SPDXRef-File-state.h
+FileChecksum: SHA1: 5a21c0708a295f0a9cf617f4bc5a68eddb917ee5
+FileChecksum: SHA256: 771dd9d050e59ee8feaf073c78b5d3bf0152740f9fbd86bb52c090c803b7b366
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/random/random.h
+SPDXID: SPDXRef-File-random.h
+FileChecksum: SHA1: 3c97575691ae529f9cdb3d7b30fc90e830ee3d21
+FileChecksum: SHA256: d6e160c807155986719735e44b23c9fce4cc9cba3a6393cedcc6187704ab27c7
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/spinlock.h
+SPDXID: SPDXRef-File-spinlock.h
+FileChecksum: SHA1: fc5563f7da997976af6d3d883b6f02f34baaf6f2
+FileChecksum: SHA256: d0e8d7f85bfe0cdca26f23a8490a5d7a68fcdbaf188ecc85af62618da5565ee9
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sw_isr_table.h
+SPDXID: SPDXRef-File-sw-isr-table.h
+FileChecksum: SHA1: 2422f553c38139f515578b08f3343d52fffd4693
+FileChecksum: SHA256: 1542d078d99ef0cd11fb5184730e34bf9bbf9d56e854b51a9abe1fd6d5c89804
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/__assert.h
+SPDXID: SPDXRef-File---assert.h
+FileChecksum: SHA1: 171980e33e6dc813d15a0637276807f5b637aac2
+FileChecksum: SHA256: 17ea760a91ae09716a9f0506d2b822cf2ee049e20adbf39e92834443dc4a60fa
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/atomic.h
+SPDXID: SPDXRef-File-atomic.h
+FileChecksum: SHA1: 85d1cb2859be2e4b51601b86c8561e247a71e571
+FileChecksum: SHA256: 731875f22bb4f4e0355dcceffa13f561d046404cd193866ec1998d32302adc22
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/atomic_builtin.h
+SPDXID: SPDXRef-File-atomic-builtin.h
+FileChecksum: SHA1: 63e9e4504961c0d35c1bcd31f27c612c5b2c84d3
+FileChecksum: SHA256: f8c42f00cce9f87ad757623bf2533c74582553c6ce13d96154e9028cf7e28597
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/atomic_types.h
+SPDXID: SPDXRef-File-atomic-types.h
+FileChecksum: SHA1: c38879e4b988c9434899708e0e7f478e7eaab8d8
+FileChecksum: SHA256: b518207959f774d97a4afef6f7d7b5629488478b57489aea5e3f5e4aeef90e51
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/barrier.h
+SPDXID: SPDXRef-File-barrier.h
+FileChecksum: SHA1: 82ea98b14cfb8d6801de97c040c5465e0420a22e
+FileChecksum: SHA256: 399c311e3b438ca87085b0abb8b53bcbc8d9fac204af289b70da71920ccc53ea
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/barrier_builtin.h
+SPDXID: SPDXRef-File-barrier-builtin.h
+FileChecksum: SHA1: 644252e57c5cb65888e3a01043989dbf36092c60
+FileChecksum: SHA256: 10e0a15224a8ce5580959b8d23ea441cd1db36e6a693b3ebcf8988e9031b21cd
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/bitarray.h
+SPDXID: SPDXRef-File-bitarray.h
+FileChecksum: SHA1: 06f6239870102e32b2e28418e3ef911db21d6d22
+FileChecksum: SHA256: eb835251996b076fb47c6911e1b988922f5fb417af640e94d7c2446ee4beb596
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/cbprintf.h
+SPDXID: SPDXRef-File-cbprintf.h
+FileChecksum: SHA1: a522fd7b14953cd295bcd4173705f4fac28ba62e
+FileChecksum: SHA256: 61a4d113baed0571430e0bad3595ee9d7a6421ccb49c45a5f17e391356e0708f
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/cbprintf_cxx.h
+SPDXID: SPDXRef-File-cbprintf-cxx.h
+FileChecksum: SHA1: 0d6ddaf352eea5f1a87e6e569648ea743ae0b50e
+FileChecksum: SHA256: 47e125db202a5b1ac677fbcbe321c37fd01757e33f5affe7cf51420600485dc3
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/cbprintf_enums.h
+SPDXID: SPDXRef-File-cbprintf-enums.h
+FileChecksum: SHA1: 54d3bca93858608925c7e4e222d90889f1aa327e
+FileChecksum: SHA256: 4d512eb5d924c52623eabf1ab5fe1b01e8fbde8fa77c1b3c0a10b59c1bbcb278
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/cbprintf_internal.h
+SPDXID: SPDXRef-File-cbprintf-internal.h
+FileChecksum: SHA1: 3b05acb21b9a69792442d9346f571ba0892e70ac
+FileChecksum: SHA256: 2890a0b908ec5fa0fd00b487b49b476352bf2b157e0a74f0ffa482284f6a4301
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/check.h
+SPDXID: SPDXRef-File-check.h
+FileChecksum: SHA1: 156a08a89932ff52dc69251d30b0c45928101f40
+FileChecksum: SHA256: 228d1ead806786aa15e4fd2e8f8922eed544cbb195ca835c845390016d5802f4
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/device_mmio.h
+SPDXID: SPDXRef-File-device-mmio.h
+FileChecksum: SHA1: 43cc2bb79c4b588f534dc856d1bc1addb6abfeb7
+FileChecksum: SHA256: 3f0f2579c1b5da08154f966231836c62fa06d23817baed2b602e42e53c1222bb
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/dlist.h
+SPDXID: SPDXRef-File-dlist.h
+FileChecksum: SHA1: f5e6f0dfb42f0095617c1776429fed2b17a2a1e5
+FileChecksum: SHA256: afe3b28e47325befb132c3f9d6d9f04ff4c995d707e57eb4b8b3906f72b76ef9
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/heap_listener.h
+SPDXID: SPDXRef-File-heap-listener.h
+FileChecksum: SHA1: 8523a4c76711b6dff0deed082dc76f7aab12fa0d
+FileChecksum: SHA256: 7011115dd3a0176d15208b8257ea42d39e305c3ec128c7bb6afe1ec2399ef145
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/internal/kobject_internal.h
+SPDXID: SPDXRef-File-kobject-internal.h
+FileChecksum: SHA1: 6a9b1ad7fe1aa78897af2b254493e6bb1be2bf46
+FileChecksum: SHA256: 38d7a8ce4662c96cf466739285be108bb9b942fe6739f6a2f65e94b3ab07ea6f
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/iterable_sections.h
+SPDXID: SPDXRef-File-iterable-sections.h
+FileChecksum: SHA1: df10698d745909964b73e33e61fe8748c29a15b4
+FileChecksum: SHA256: 06225fcad5a11ba7ca5c61b00525d2cf42537d7d636eb4af167d7ee34db2235e
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/kobject.h
+SPDXID: SPDXRef-File-kobject.h
+FileChecksum: SHA1: 52b54947a7f41d46ce0e8220e9c16beed01ba76c
+FileChecksum: SHA256: f4a7da238529477215ca2118a0020c0802386c65d7714abdec07d3aa61c13e50
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/list_gen.h
+SPDXID: SPDXRef-File-list-gen.h
+FileChecksum: SHA1: 23c87377037c3c2ecb1c08d6506af7bc9c820b23
+FileChecksum: SHA256: 5d7198b8922db1b334fc4fff6d5b4887d6c492e714c9487e13332489dfd1b459
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/math_extras.h
+SPDXID: SPDXRef-File-math-extras.h
+FileChecksum: SHA1: 991c29323624715096f233db6a0daad4c33f6728
+FileChecksum: SHA256: ee70b9389d320510aa9509f7c1e8e0c4ad11b2f52a3563745748370bef8fd4a2
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/math_extras_impl.h
+SPDXID: SPDXRef-File-math-extras-impl.h
+FileChecksum: SHA1: 041af13be993c86ad283a90aec3dcd08578d2a5d
+FileChecksum: SHA256: 7ea4a9a15b9ca5be3ee9a03d558d6d0f3368bb4a598023978c31c61c64f7acd1
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/mem_manage.h
+SPDXID: SPDXRef-File-mem-manage.h
+FileChecksum: SHA1: 4c0a91cb3d094d56828e295415c01b23758db7ad
+FileChecksum: SHA256: 51eba443848d912bc75962d492351fef14b8c7e3a893da3cc7bbb766db68a8fd
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/mem_stats.h
+SPDXID: SPDXRef-File-mem-stats.h
+FileChecksum: SHA1: 85645c2de1c339357323b6cb0f0e74085c3d6398
+FileChecksum: SHA256: bbcbb163d429d5b49be9b6e59a0a01c0eb3562f596fbcfac9fb7d01ad636f8da
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/mpsc_packet.h
+SPDXID: SPDXRef-File-mpsc-packet.h
+FileChecksum: SHA1: bbebc1a9c1d4be86c821520e604b877e4204aaf7
+FileChecksum: SHA256: f358d2ff7a47847fd456ceb20eff93c959c0445bbc758a396205c167e3125ac8
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/mpsc_pbuf.h
+SPDXID: SPDXRef-File-mpsc-pbuf.h
+FileChecksum: SHA1: e4d48e8f6f24d05564636229c637977504978159
+FileChecksum: SHA256: 41f7d518dcc0b380cfa1c457fb6fbf528a754cc0615bcf0e089167493c28353e
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/printk.h
+SPDXID: SPDXRef-File-printk.h
+FileChecksum: SHA1: 0b704bfa66daed3cb6334093254116586503ca1b
+FileChecksum: SHA256: 1f8b825c2a825ad9c62e3428b5a0843ad86ea29f84cd1fb41c2b258191427dc8
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/rb.h
+SPDXID: SPDXRef-File-rb.h
+FileChecksum: SHA1: 7ae2f41c7442084810e05bd48e73d44c2df265c8
+FileChecksum: SHA256: 425861a36c5a7cdb38797002b29735754cf79325a6f8b8f4d6fd226b510d4fa8
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/sem.h
+SPDXID: SPDXRef-File-sem.h
+FileChecksum: SHA1: b84f77dddc1002a6598f2df2da5593342f38aa5a
+FileChecksum: SHA256: f9be1f5462b00c092f554878fe4bbb0440dd640091a9b5d6b3c457a2f37d8e82
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/sflist.h
+SPDXID: SPDXRef-File-sflist.h
+FileChecksum: SHA1: 63685e7991f992d0c9579ebe7f562b8c13a9cb6d
+FileChecksum: SHA256: d983f0de072ef3efa77ac793533bf50e7cadefd5adace67eac21d6287bc763f6
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/slist.h
+SPDXID: SPDXRef-File-slist.h
+FileChecksum: SHA1: fa0cef7b4d8e1dc4a4a577ca347c7564af640b52
+FileChecksum: SHA256: c8b79aab79d2755129aabb9b108426327becca4266d35292203de91698d2a1d6
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/sys_heap.h
+SPDXID: SPDXRef-File-sys-heap.h
+FileChecksum: SHA1: 9bd08d670bf5273609f5c4f32ffcf2a7e57f5c8b
+FileChecksum: SHA256: f3e36f18e9911a02aebea7d7a911a49287cdacb67744e21fc32000688db4c52b
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/sys_io.h
+SPDXID: SPDXRef-File-sys-io.h-2
+FileChecksum: SHA1: 65b534070c39c7599ec9604bc5791c8b5bee7312
+FileChecksum: SHA256: 3efcaec193a045f9beb54042a930c69f471388955365c44ff34ec71ef0aa00d3
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/time_units.h
+SPDXID: SPDXRef-File-time-units.h
+FileChecksum: SHA1: ab159dd9ff3a5d81bd44c5917c58231516d759a2
+FileChecksum: SHA256: 4dbc5432d1b70d81cedb5cd650c630f6edef00534e6922069fd4368a9f0d5013
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/timeutil.h
+SPDXID: SPDXRef-File-timeutil.h
+FileChecksum: SHA1: 0b952a2e880e4655b4213877f44dc74d15c29e45
+FileChecksum: SHA256: bbb29f67243a9bba528973768136ef24604858200f2b1c353c8f0b3df4785136
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/util.h
+SPDXID: SPDXRef-File-util.h
+FileChecksum: SHA1: 95f6ca31cfad4354473fcfb9d292cd19873c77ce
+FileChecksum: SHA256: 1e0fe54f9e020ffc96b6e9b66393fc9c7dbdb043548a5e44a452e1164f476ad4
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/util_internal.h
+SPDXID: SPDXRef-File-util-internal.h
+FileChecksum: SHA1: ea53b91cf2b50246d117791e8d11390080376912
+FileChecksum: SHA256: 831465029e9956c41555a1542f3c84043d2ddb408c468e30291a1bd6aa21a99c
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/util_internal_is_eq.h
+SPDXID: SPDXRef-File-util-internal-is-eq.h
+FileChecksum: SHA1: 8969880eaf7e513300cbb8f5887c95e45906518d
+FileChecksum: SHA256: a3b16dcc53c5a9de8b167c96d8c171c5021d0f3af1f820565e17970f2771f396
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/util_internal_util_dec.h
+SPDXID: SPDXRef-File-util-internal-util-dec.h
+FileChecksum: SHA1: eb543f62479496464998682b63578e93b076b187
+FileChecksum: SHA256: 088a96ac49587c2cc569be1c69a5b8c273ed02bbf8d11b4b1d5c1ccf5f45b412
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/util_internal_util_inc.h
+SPDXID: SPDXRef-File-util-internal-util-inc.h
+FileChecksum: SHA1: 68a554f9db31dab685ee98d39766c68ed826be29
+FileChecksum: SHA256: 63b79157a40115209325a69e8c22297ef69573fb9aea2600112017cb49743048
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/util_internal_util_x2.h
+SPDXID: SPDXRef-File-util-internal-util-x2.h
+FileChecksum: SHA1: ef40596a7e716994e69224462cb636c7f22b57cd
+FileChecksum: SHA256: bec1a1f556693ed236291a53967f1037498e0a890b834f564576ad256327d332
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/util_listify.h
+SPDXID: SPDXRef-File-util-listify.h
+FileChecksum: SHA1: 595605189165b5513ba8fb3dd5fda8ac580a1ac5
+FileChecksum: SHA256: 7a2dd9ffe655182c6c815244a71b2ed58705f165340c52a5319de851987c037a
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/util_loops.h
+SPDXID: SPDXRef-File-util-loops.h
+FileChecksum: SHA1: 2ae5b6205313a2bb949b6186f871bd90bc813e5d
+FileChecksum: SHA256: 0b2fe4a45816b12a5618b900aa271ff2cde21d718f4e2971c19157ee119a7f79
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys/util_macro.h
+SPDXID: SPDXRef-File-util-macro.h
+FileChecksum: SHA1: 32d18107580b2466134d0c0564ae7700b8bf77eb
+FileChecksum: SHA256: cb3d665015d20dd7cab95c896e6d20f54bffbbb8f1a3e1ecfe8ca78a15464b00
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/sys_clock.h
+SPDXID: SPDXRef-File-sys-clock.h
+FileChecksum: SHA1: d3207eaf21daf188313f431382b8c8573f3d85a7
+FileChecksum: SHA256: 82420ed2a10ec9ca4feea12c60d4232a69578fe355e4bcd5e89441700d22b233
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/syscall.h
+SPDXID: SPDXRef-File-syscall.h-2
+FileChecksum: SHA1: a3a60f8cbe9143fd330998c731b9131f1ca5768f
+FileChecksum: SHA256: 23d79710ff32e3310f4c96d0f17c418d56a407bc371b865e170160a30a7ecf76
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/timing/timing.h
+SPDXID: SPDXRef-File-timing.h
+FileChecksum: SHA1: 2c0d6170aa24486c735ee7ae39d49452b8e7fb43
+FileChecksum: SHA256: 14d0733d9a61209d4c13a521945a2f41daefba0f6f37fbeb37cb30173ef169b6
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/timing/types.h
+SPDXID: SPDXRef-File-types.h-2
+FileChecksum: SHA1: f1e0398cc731af3377127b34e906cc72663632ef
+FileChecksum: SHA256: 5b8dd6129ce44a38af8b6a1297ce2cd9ea7c5d7e0a1ab6d5d010c95c20f5e7bf
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/toolchain.h
+SPDXID: SPDXRef-File-toolchain.h
+FileChecksum: SHA1: ab93d91a0d1545d3f911528fdd99731bda4963f6
+FileChecksum: SHA256: d93166fc8f472136f727e69337bf9273b9fdfecae48db4524429dd968fa5873d
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/toolchain/common.h
+SPDXID: SPDXRef-File-common.h
+FileChecksum: SHA1: 7589c305eedfe6a770e846995459c9fd997806f2
+FileChecksum: SHA256: 0cb0adcc1c685298fba7a60bdbdced11d7551c6ad22defffeeda6e458517ce1d
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/toolchain/gcc.h
+SPDXID: SPDXRef-File-gcc.h
+FileChecksum: SHA1: 950b0cce5bc5d80941c443c2aa0d7bc72f7be94e
+FileChecksum: SHA256: a8b39ee0323b2693818343fcaba47c131b4648465996a51dacfc32688a7f2c1d
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/tracing/tracing.h
+SPDXID: SPDXRef-File-tracing.h
+FileChecksum: SHA1: 33d6c7cf5760fab75b51d20e7125f6397e0fa6ce
+FileChecksum: SHA256: 861fce382fa974c9b2c3d2fe6c106020373ec89e0fce3742515fcab5b372719f
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/tracing/tracing_macros.h
+SPDXID: SPDXRef-File-tracing-macros.h
+FileChecksum: SHA1: e59ef152e3451ed9e559c143b2bb32441ec85006
+FileChecksum: SHA256: d3ab8edf3606b31869b93317d632be50f7e35ed2772cb152e8b0dbc9b7622530
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/tracing/tracing_syscall.h
+SPDXID: SPDXRef-File-tracing-syscall.h
+FileChecksum: SHA1: 2ed7bb3ef2a00c86a299a63631a26a7f60819cef
+FileChecksum: SHA256: ce8dbeca13d06a8c6c1b04b289e45e5645645eb0320eac126427287e51747d7e
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/tracing/tracking.h
+SPDXID: SPDXRef-File-tracking.h
+FileChecksum: SHA1: 1e156a585b1d4c1c8cefffe8eef9521269de6997
+FileChecksum: SHA256: 2bd9c2f82695510c69d2c22098a7020a8e5dfac1fa2c0cd6c7b2de351f10a8ec
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/include/zephyr/types.h
+SPDXID: SPDXRef-File-types.h
+FileChecksum: SHA1: 3c49bfdbc0975baaf4e208e4288c72032274f85a
+FileChecksum: SHA256: 3a5a3a854621e033a041e72c9dea2b97f7d4a177a51c122730ac9f7b7375740f
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NOASSERTION
@@ -221,6 +1357,102 @@ FileName: ./zephyr/kernel/idle.c
 SPDXID: SPDXRef-File-idle.c
 FileChecksum: SHA1: 73d93d8763ba53fad6aa05ec09c1d0d5aa7014f2
 FileChecksum: SHA256: fc47f69ecbca4456bf9d38744949e5c357f8bd4da6473ccb9da0883e3cc1d8a3
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/gen_offset.h
+SPDXID: SPDXRef-File-gen-offset.h
+FileChecksum: SHA1: b0c3e92604b0bc49820c59bfd690632b13dee332
+FileChecksum: SHA256: 823eec28c63006f41c5199f6a60b1d8ad89600044374427d1ca3471049db2233
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/ipi.h
+SPDXID: SPDXRef-File-ipi.h
+FileChecksum: SHA1: d7510509e3c97f0c3fdeeca91c7b35b05d0bfa8a
+FileChecksum: SHA256: 7daef7bd29445b7343e09b39ecb5148871fa5da4d078a940cb9f0ec48f82b16d
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/kernel_arch_interface.h
+SPDXID: SPDXRef-File-kernel-arch-interface.h
+FileChecksum: SHA1: fe82377a423daf84631168bdf0f8da11e6eb0a0c
+FileChecksum: SHA256: 1b57ec71752c531816c1408d9758cfddd9738fe0df286f676729b903a062e9b1
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/kernel_internal.h
+SPDXID: SPDXRef-File-kernel-internal.h
+FileChecksum: SHA1: af929ab8cd8a2fe01f7a8eb0967298e43bdf0a6b
+FileChecksum: SHA256: b1c9787b80bc65303d24f0a09eec8be4d97013c2efd9a7419ed820a3578102f3
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/kernel_offsets.h
+SPDXID: SPDXRef-File-kernel-offsets.h
+FileChecksum: SHA1: ff1866b3076d8dc6eba52b86cb4adfb5d541a86c
+FileChecksum: SHA256: 4a718d950403a55665847dca64d5752e5feb1b7b33d586ea0043b9686132733d
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/ksched.h
+SPDXID: SPDXRef-File-ksched.h
+FileChecksum: SHA1: 3c485670a61d35f39abaabfbde343745bd3d0efd
+FileChecksum: SHA256: 47b7558a95a03331393577f2c123b7f7eb53d838c1ab1b6f98f27603390a6277
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/kswap.h
+SPDXID: SPDXRef-File-kswap.h
+FileChecksum: SHA1: 9e71a350a0b0e6e26ef6691dc714935078571114
+FileChecksum: SHA256: e0ae9b1470d9d017cc252ee7f6b9e06b65feaae2754599ddd1d9f898989a692f
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/kthread.h
+SPDXID: SPDXRef-File-kthread.h
+FileChecksum: SHA1: 05edd86f6cd091c1fbad5e6a336be14416298b77
+FileChecksum: SHA256: 535e18a211025d74e1e3fbfb6a1eeca66e6796edb29185447ea12a8d6a7eee8a
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/offsets_short.h
+SPDXID: SPDXRef-File-offsets-short.h
+FileChecksum: SHA1: b8aa82248eefb1a4706723d0f1525df42cf21f52
+FileChecksum: SHA256: 73f0241255eb443577d74439b66fd28e4138870d655725f9a262de2a9a4894c0
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/priority_q.h
+SPDXID: SPDXRef-File-priority-q.h
+FileChecksum: SHA1: 7b75205fc31e2e63074b5264bd4a95609992abcd
+FileChecksum: SHA256: 3ef6e69fcaa51365c4ca93c308accc29e78e4f7346e13eea4a2d3a0570ae0d1e
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/timeout_q.h
+SPDXID: SPDXRef-File-timeout-q.h
+FileChecksum: SHA1: 902c1a98c55bf50b18017ffba151a823fc17b56f
+FileChecksum: SHA256: a5f417e57f8b5e8209caead49dd3cccd6a9826ee1874644e215d934db445c864
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/kernel/include/wait_q.h
+SPDXID: SPDXRef-File-wait-q.h
+FileChecksum: SHA1: 51f0a0cc42b53807a375179c6235a0b502756c0c
+FileChecksum: SHA256: 47a5c5c9738d8a370312a5f8a50159e8bf92da303a049b79748a7e6d9d0ac480
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NOASSERTION
@@ -401,6 +1633,14 @@ LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NOASSERTION
 
+FileName: ./zephyr/lib/heap/heap.h
+SPDXID: SPDXRef-File-heap.h
+FileChecksum: SHA1: edf40c95fddabb8f9bd4e20ea9abbc6ae36b4fb8
+FileChecksum: SHA256: 88f6e70ec4c2f17cd607fd4d8f193f79af3b3e2757d8cce1fdac36884d2828d3
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
 FileName: ./zephyr/lib/os/assert.c
 SPDXID: SPDXRef-File-assert.c
 FileChecksum: SHA1: 87ff4b5a2a8e86711ceb2ed91398ad3ab17aea39
@@ -505,10 +1745,130 @@ LicenseConcluded: NOASSERTION
 LicenseInfoInFile: NONE
 FileCopyrightText: NOASSERTION
 
+FileName: ./zephyr/modules/mbedtls/configs/config-tls-generic.h
+SPDXID: SPDXRef-File-config-tls-generic.h
+FileChecksum: SHA1: e2b245c7708ed026f15a6e02363cca1953877f9d
+FileChecksum: SHA256: 47f6f953f70f1241b9ff960574db81a9cb0b0e0799a451fdb3deee842d62b8b8
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
 FileName: ./zephyr/modules/mbedtls/zephyr_init.c
 SPDXID: SPDXRef-File-zephyr-init.c
 FileChecksum: SHA1: 7025528b93d8fcc283a806e5c0fff581c3cff272
 FileChecksum: SHA256: 5e45806942d7b8b93d384d81806f39176ae3c5a8b980b468584f5238cc819c3a
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/common/src/include/nce_if.h
+SPDXID: SPDXRef-File-nce-if.h
+FileChecksum: SHA1: 4d4bae4416271376012c2d25975c8a5b32f14ebd
+FileChecksum: SHA256: 5515e56d85f85dffbfae43a0266a5523d215ebd6c3135caf83057a7d5a677f3d
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/common/src/include/nct_if.h
+SPDXID: SPDXRef-File-nct-if.h
+FileChecksum: SHA1: df33c62d9c6a49285a26b255329b39633791b9c6
+FileChecksum: SHA256: 501932d50b619e9a74410556bfa1935802abab871d7e3e58b12c7a9e1fca2eef
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/common/src/include/nsi_cmdline_main_if.h
+SPDXID: SPDXRef-File-nsi-cmdline-main-if.h
+FileChecksum: SHA1: e98be834540b6721e9f8d8b8498fc7f833e28b80
+FileChecksum: SHA256: 7bbee0fdf5ab2c6d432a218742fc3b5071ac58230b4d8f100e22cbee5bb8ef69
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/common/src/include/nsi_cpu_es_if.h
+SPDXID: SPDXRef-File-nsi-cpu-es-if.h
+FileChecksum: SHA1: 7c4e293761c95b418ae8b8537e08689a60206fa3
+FileChecksum: SHA256: 4c07ee5e028d4867c3b19fdf8d4633716b46e3afbc3affad0b7deeab11a85f5c
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/common/src/include/nsi_cpu_if.h
+SPDXID: SPDXRef-File-nsi-cpu-if.h
+FileChecksum: SHA1: c96bda308645c2bfbf5920d517b21d7d3bf772d7
+FileChecksum: SHA256: 6dc4c463b5cea5d571bc772713ef0aefe717eee60f9475a9ed3ecff30297845a
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/common/src/include/nsi_cpu_if_internal.h
+SPDXID: SPDXRef-File-nsi-cpu-if-internal.h
+FileChecksum: SHA1: ed451f2530aa3f89da6f508b684c9dab59d50504
+FileChecksum: SHA256: 93f0d46c4231448483c9ec4aaa6e89625db7b57ee1ed6d1c401b5f290bf19cc9
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/common/src/include/nsi_hw_scheduler.h
+SPDXID: SPDXRef-File-nsi-hw-scheduler.h
+FileChecksum: SHA1: 20b61e70e601f04316347ce182f4461b2b55243b
+FileChecksum: SHA256: 5bb0bfd3b510758db8c99bb26a18d6a4c22c577959bf551d4b1625f8d5370806
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/common/src/include/nsi_main.h
+SPDXID: SPDXRef-File-nsi-main.h
+FileChecksum: SHA1: 2b9cbe42e678bdb8f454f17ffd9f925824afa5a5
+FileChecksum: SHA256: 6a03b2baedbf3ce7085998ae5e92e34318a61ed86380f1c05e9bd07bbfa7228c
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/common/src/include/nsi_tracing.h
+SPDXID: SPDXRef-File-nsi-tracing.h
+FileChecksum: SHA1: a868f0c9444ce49af265e7d1433240d4d70ab174
+FileChecksum: SHA256: 91b647c5923f4b55e84da0a5644da3e622843cfbadc8f08da7ed50a004036aca
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/common/src/include/nsi_utils.h
+SPDXID: SPDXRef-File-nsi-utils.h
+FileChecksum: SHA1: fd2f19c8d84df32ca3981ebb6565d6efaaf6f5b9
+FileChecksum: SHA256: 8d0cf4f602592219fe14fd07e927fdcaab78069eedf7b545c30ebb421281e3e9
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/native/src/include/irq_ctrl.h
+SPDXID: SPDXRef-File-irq-ctrl.h
+FileChecksum: SHA1: 819a9ddcd45347b9bec1057cb180bc429c94a338
+FileChecksum: SHA256: 61bef2e50416e76c5a8e0ddd323b6714cae3e504cb410f8e14ac74d5dfbd57a9
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/native/src/include/nsi_cmdline.h
+SPDXID: SPDXRef-File-nsi-cmdline.h
+FileChecksum: SHA1: 0d2d2d17d59421aa2e23f9d14094cd3909efa2bd
+FileChecksum: SHA256: e7f6a46c7d15e667ca0ab9abc7aa40bb17ed1a142dbe43feb55e4a393866f75c
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/native/src/include/nsi_cpu0_interrupts.h
+SPDXID: SPDXRef-File-nsi-cpu0-interrupts.h
+FileChecksum: SHA1: 30faea5fbe300530d8c970ed28e1e81a95e68e85
+FileChecksum: SHA256: 021df908f4bea0c83b461e438fa160e0c45e7ea427ea28abae0464023d239118
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/scripts/native_simulator/native/src/include/nsi_timer_model.h
+SPDXID: SPDXRef-File-nsi-timer-model.h
+FileChecksum: SHA1: 3256646a76cf99864b2e4203b482efd3f56b2b67
+FileChecksum: SHA256: 4034fd8439902cd6841de7bc981fcf0c0956a2c5320d664aff2406e1422456f5
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NOASSERTION
@@ -521,10 +1881,50 @@ LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NOASSERTION
 
+FileName: ./zephyr/soc/native/inf_clock/posix_board_if.h
+SPDXID: SPDXRef-File-posix-board-if.h
+FileChecksum: SHA1: 1f3ffebfdbc3ee37444e75b756027de995f476de
+FileChecksum: SHA256: 719cdeaf9caf68f104e0e8472198476941b156640796b38cdc3a7b534a095a55
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/soc/native/inf_clock/posix_native_task.h
+SPDXID: SPDXRef-File-posix-native-task.h
+FileChecksum: SHA1: bab0dd971506f5812991c3923e98132ac932eb0e
+FileChecksum: SHA256: 68356a5d228982e7680af3e2bc83cf2f1659fd2716b9f8299052d62a709672cd
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/soc/native/inf_clock/posix_soc.h
+SPDXID: SPDXRef-File-posix-soc.h
+FileChecksum: SHA1: 3f15d798a698294724c3b5aaa54dfc838cc0340e
+FileChecksum: SHA256: 57ead6ff1a37fa30b606cc4f89716ca09e2b2588a076654c776db1737815fdd9
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
 FileName: ./zephyr/soc/native/inf_clock/soc.c
 SPDXID: SPDXRef-File-soc.c
 FileChecksum: SHA1: 8bb13a1bd8f882c5f2d3bc2a9d716d6ebe3e5a84
 FileChecksum: SHA256: ee122851faa411773c367647656adf5a2a3087ff65a184b2a1b6edcde10a17bf
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/soc/native/inf_clock/soc.h
+SPDXID: SPDXRef-File-soc.h
+FileChecksum: SHA1: 45a23001fe8d145ff1678202cda2a28f820b54c9
+FileChecksum: SHA256: dc1a24aa76700d7b7248f2b3eaa2e86f449ed522c88372e51529e1a5de9130db
+LicenseConcluded: Apache-2.0
+LicenseInfoInFile: Apache-2.0
+FileCopyrightText: NOASSERTION
+
+FileName: ./zephyr/soc/native/inf_clock/soc_irq.h
+SPDXID: SPDXRef-File-soc-irq.h
+FileChecksum: SHA1: 7753659209923851f80add9de2cf84007f833956
+FileChecksum: SHA256: c36fab376c097968052328da21ceaec726d072ae0201da218025e081658e55df
 LicenseConcluded: Apache-2.0
 LicenseInfoInFile: Apache-2.0
 FileCopyrightText: NOASSERTION
@@ -554,7 +1954,7 @@ PackageComment: Utility target; no files
 
 PackageName: mbedtls-sources
 SPDXID: SPDXRef-mbedtls-sources
-PackageLicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+PackageLicenseConcluded: (Apache-2.0 OR GPL-2.0-or-later)
 PackageLicenseDeclared: NOASSERTION
 PackageCopyrightText: NOASSERTION
 PrimaryPackagePurpose: SOURCE
@@ -563,7 +1963,495 @@ PackageVersion: be1dd5b11d8f59af0ab0995985e348a429999013
 PackageLicenseInfoFromFiles: Apache-2.0
 PackageLicenseInfoFromFiles: GPL-2.0-or-later
 FilesAnalyzed: true
-PackageVerificationCode: 193ddce0e455589d17261b7f23a35a7e9e2f01e2
+PackageVerificationCode: 97a018f442bec4a69a368bea0a71984b09a25ab3
+
+FileName: ./include/mbedtls/asn1.h
+SPDXID: SPDXRef-File-asn1.h
+FileChecksum: SHA1: 565f21550cf6318685fe3564dc363b2f6c40cb1c
+FileChecksum: SHA256: bff209b57c95feb92edf78194f77bcc139172ff2c78b5aa0ad25a9739ce570bc
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/asn1write.h
+SPDXID: SPDXRef-File-asn1write.h
+FileChecksum: SHA1: d8a0c0ac0c8bb7fc5351af575b806999f671c088
+FileChecksum: SHA256: c49010988fd01e3fa40d28c809546bd6a1d05729d68454eee301515a578055e5
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/bignum.h
+SPDXID: SPDXRef-File-bignum.h
+FileChecksum: SHA1: 12e7bf9506236c191d1f5c94b3509f5c6209dbae
+FileChecksum: SHA256: f4167d7a91c3431f37341d0d32c72280fd912dfaf360d6fccb1cd9c5fa9da92c
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/block_cipher.h
+SPDXID: SPDXRef-File-block-cipher.h
+FileChecksum: SHA1: 00e37debab5fffafda316b21ce85de1eb003b419
+FileChecksum: SHA256: edddbf6b03a54e04b2ae3ee3da00a7e243a7ef3f81db5747c69884b222980898
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/build_info.h
+SPDXID: SPDXRef-File-build-info.h
+FileChecksum: SHA1: d22bcdd36f6935bb5f2c792b45b9b177dcefa484
+FileChecksum: SHA256: a9ff45f478969aae4b4f610634a02ff02355189b15beb25777ec1cf2f87cd749
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/chacha20.h
+SPDXID: SPDXRef-File-chacha20.h
+FileChecksum: SHA1: eb484db4e4d11fe28d8fdd994b794639b936052e
+FileChecksum: SHA256: 519b2d029195ca218e435ffea9d36ca1f0e295312859561c8139459a44b11fab
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/chachapoly.h
+SPDXID: SPDXRef-File-chachapoly.h
+FileChecksum: SHA1: e813552634e5dede89fdab4409921005446e8d4c
+FileChecksum: SHA256: 8a883b6963bc05815e1eff7f3a50ac41080f43420fb4000bc24187298a3d3628
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/check_config.h
+SPDXID: SPDXRef-File-check-config.h
+FileChecksum: SHA1: a189cb72eb9d3276180179a6040fba8032561313
+FileChecksum: SHA256: 66696df9cc3f7cbbe84786046937242b18140963b94c34347404f7827c428efa
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/cipher.h
+SPDXID: SPDXRef-File-cipher.h
+FileChecksum: SHA1: c581bc3ddf6e1c24c901234e775f6e39ba5292ad
+FileChecksum: SHA256: 9dc945cc9ad4a97e656d435ece879c207df249b037d8b7cd1a5d9efeceeeb577
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/cmac.h
+SPDXID: SPDXRef-File-cmac.h
+FileChecksum: SHA1: 702153e83f79503ff2366d6bd48d41e6f6c7aace
+FileChecksum: SHA256: 181015eae9af1a0e3ed94f54d42c806ee7897f623968eeece045d7c46cc347e9
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/config_adjust_legacy_crypto.h
+SPDXID: SPDXRef-File-config-adjust-legacy-crypto.h
+FileChecksum: SHA1: ec3b15c3cc7d200e9f6bf0762605656ec1de203d
+FileChecksum: SHA256: 01e7322cbfac74ac36abb30e4c904b63c8c9492d8675d324281fbc5c04dcbc90
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/config_adjust_ssl.h
+SPDXID: SPDXRef-File-config-adjust-ssl.h
+FileChecksum: SHA1: 785f32dca9fa5d5c05519e32f26967b524eab295
+FileChecksum: SHA256: 2d37a7552566e9fbd8a5a8b3e6cf6d4e21125a5e48a7e24ca30f3c683d141871
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/config_adjust_x509.h
+SPDXID: SPDXRef-File-config-adjust-x509.h
+FileChecksum: SHA1: 705082e153e7539657330ca3a8ce0a61176b568e
+FileChecksum: SHA256: 92909d91c59340f13eb2b447cf44e0075a0ee742a18f22fb7843f6a18c5af5dc
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/constant_time.h
+SPDXID: SPDXRef-File-constant-time.h
+FileChecksum: SHA1: 1334ba7d6d0b82805edfc3b2cfc84a6b97b1c1eb
+FileChecksum: SHA256: 1f4196abb876364c85bcc044990b01661114e32d5ddeade427259adb58bb0c79
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/debug.h
+SPDXID: SPDXRef-File-debug.h
+FileChecksum: SHA1: 6bf57e72818b95404542d648113c66818092f3bd
+FileChecksum: SHA256: 43a6a61d720f585ec2b2020f9cf34851b5bf92fe9a799fc12d810f2227d46ba8
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/ecdsa.h
+SPDXID: SPDXRef-File-ecdsa.h
+FileChecksum: SHA1: eb3784a594291bb4acb30f08d6a5f0a632d20c8b
+FileChecksum: SHA256: c4e419b690d0da2631d7c1f6893e392f7ad02a818b8cb24a323b66caea9eada0
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/ecjpake.h
+SPDXID: SPDXRef-File-ecjpake.h
+FileChecksum: SHA1: d43c2c6ac6b4fd1f6bedf4083d99a83c84daad09
+FileChecksum: SHA256: 13a7908d6c9193ef176baf4250bd235ae6813b2a44d7c5dc2692294587df5d42
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/ecp.h
+SPDXID: SPDXRef-File-ecp.h
+FileChecksum: SHA1: 20c4adb9aaf2a70f51cc63a3656e90f19fe9b8c3
+FileChecksum: SHA256: c6a40b830c4d519643bcd4f160aaf8e176487d666611311879b2640de0fe386a
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/entropy.h
+SPDXID: SPDXRef-File-entropy.h-2
+FileChecksum: SHA1: 0a51f75f244a0b4b8f8bead4006b95a7f5d3b073
+FileChecksum: SHA256: 9c3fc1d14497c0989c0f2ea590f708093f4dac39228353eeb1f5f83392df3dca
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/error.h
+SPDXID: SPDXRef-File-error.h
+FileChecksum: SHA1: a2d90c34d6d6aa18bdb379cc3f7f4b5ffc483e36
+FileChecksum: SHA256: ddcb14c1bf9d6fd2f2f1d2eb62117ce9bf05a0f9430c6931d7555b23f9ed3ddb
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/md.h
+SPDXID: SPDXRef-File-md.h
+FileChecksum: SHA1: 44647c91830bb7d621b5398176db0a23f720ec04
+FileChecksum: SHA256: 89c41b36251ab26facdedc7b379ad5236af8f941cae58941be7f6de690fecd4e
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/md5.h
+SPDXID: SPDXRef-File-md5.h
+FileChecksum: SHA1: a135342a6c7055ce8708a5a20c8c9e41670431a5
+FileChecksum: SHA256: 21893a1ffcb6d65057178a45977774ed249387ace6d733f32434d8546dd827f7
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/memory_buffer_alloc.h
+SPDXID: SPDXRef-File-memory-buffer-alloc.h
+FileChecksum: SHA1: b27dad8b7e69a7cc4b047bf0ae72f47c2e6eff41
+FileChecksum: SHA256: cf561b299149797735dd23e5cd898aa503a6e4e35fe196e3d8a3d74d2d16bb94
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/pk.h
+SPDXID: SPDXRef-File-pk.h
+FileChecksum: SHA1: 43952d4e657070551ed547dff882c0a59da920ff
+FileChecksum: SHA256: f503505cce5d4bf10bfd041e062d6b160700c8296ae3c2c63db620e452e8a070
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/platform.h
+SPDXID: SPDXRef-File-platform.h
+FileChecksum: SHA1: 065fa5e2f69f42aedab322c719c9bc08c374f32d
+FileChecksum: SHA256: 5f9e6ab749a7d9ddb24c10cfdec53fd1436ca36c7507fc2d543f43afedcc1bfb
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/platform_time.h
+SPDXID: SPDXRef-File-platform-time.h
+FileChecksum: SHA1: 50591bf1236a92ba42d984ae6884963dd526370f
+FileChecksum: SHA256: 5baf1588bccb5ef634e765012e4e1d680f1ded4d62e2a6573b5c238546f71327
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/platform_util.h
+SPDXID: SPDXRef-File-platform-util.h
+FileChecksum: SHA1: 450f445ad29221e06a777d509c349793fba6a541
+FileChecksum: SHA256: 1237d849e96bc15b479e8086160e4568c1de86563bb51c60eead45b99ad1b4ac
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/poly1305.h
+SPDXID: SPDXRef-File-poly1305.h
+FileChecksum: SHA1: c876e69080713121a78722f58fea17ff93bcc9da
+FileChecksum: SHA256: 393389d0f437930fae11e0cc1f325bbd82282723dffd57f080a08f82453d1e6e
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/private_access.h
+SPDXID: SPDXRef-File-private-access.h
+FileChecksum: SHA1: 2c6d3c5c6e834d005611b32c0f01d2a5b711f267
+FileChecksum: SHA256: c897213b3e534e8d5db83629177f9c01d90461ed6fea57906836262dba87056d
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/psa_util.h
+SPDXID: SPDXRef-File-psa-util.h
+FileChecksum: SHA1: be61e1c0b2c5cde2d963db407ea29ef03a6d61c2
+FileChecksum: SHA256: 8b0a1b6f247575241c93b9a22b71c468b89dd1d7e9c26930927c11ba633c9598
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/ripemd160.h
+SPDXID: SPDXRef-File-ripemd160.h
+FileChecksum: SHA1: 1fb288be26ebaf7af87e9499a20d51c35f2cfb60
+FileChecksum: SHA256: 138b3cd792a3301fb869e5303fe0dd317743b2009b7a8f8423a51511444e23dc
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/sha1.h
+SPDXID: SPDXRef-File-sha1.h
+FileChecksum: SHA1: a8b1b013b56757ea788c553ad42667942c23561d
+FileChecksum: SHA256: e644d96d46d44da66e160eb69ad637f13caef1d192e3361616833b342c6a859b
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/sha256.h
+SPDXID: SPDXRef-File-sha256.h
+FileChecksum: SHA1: 72045d831d483564c4028e7de7be610245cc2549
+FileChecksum: SHA256: a2ee050ca15b7598a8d227cac0e0ec9fd6c38615b817737a8007e90b3feab0d9
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/sha3.h
+SPDXID: SPDXRef-File-sha3.h
+FileChecksum: SHA1: 1a690aeb564d60ca150466c8f135880d6df11ed9
+FileChecksum: SHA256: 8cc0b3928976871e2a4847d0f6bf02da4663a94cc0779afdec3438a0c76a5499
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/sha512.h
+SPDXID: SPDXRef-File-sha512.h
+FileChecksum: SHA1: 591ba1173da9699e1c042d47c69e8f64ae6c9b99
+FileChecksum: SHA256: 0f77abf1b4dfc18b865725e8a221d5d9279899c274e993005359be182b7574a2
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/ssl.h
+SPDXID: SPDXRef-File-ssl.h
+FileChecksum: SHA1: 4c94c6d1710641394d077446903ee9618f565dcb
+FileChecksum: SHA256: 038e560c60744a13a19d67f77194f7ad6213d988349519a234df55da7b0a3bb8
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/ssl_ciphersuites.h
+SPDXID: SPDXRef-File-ssl-ciphersuites.h
+FileChecksum: SHA1: 4c9d70a4fa0db56c856d30e951bda8497ab4c773
+FileChecksum: SHA256: f7c3136ebd9ab933aa94544880a20c1fb97ff71d320dc47f97ae70023df8270c
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/threading.h
+SPDXID: SPDXRef-File-threading.h
+FileChecksum: SHA1: 14e0b0791e7b2d5b583d317f3fd43fb4319f6d0e
+FileChecksum: SHA256: 5688b2bef81fa61b9d29bca9383931db26b7dcb8a96785dbc957b95e01292b72
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/mbedtls/x509.h
+SPDXID: SPDXRef-File-x509.h
+FileChecksum: SHA1: 9889401a2f61ed9673e6a81c699d30355e36eba2
+FileChecksum: SHA256: aa138f6080869285173296afd08727e0ab0313cca959b830250b72a3c37a3bc4
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/build_info.h
+SPDXID: SPDXRef-File-build-info.h-2
+FileChecksum: SHA1: 5328ef9d470c642dd256097d237531efe7bdd023
+FileChecksum: SHA256: 9eb0dbed47ac851acee62bd0829ce177aac6fe8515a4ce7e904ecf71829cb3d0
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto.h
+SPDXID: SPDXRef-File-crypto.h
+FileChecksum: SHA1: a32b05f78c7047af883513ef9a1c235121ec2b2e
+FileChecksum: SHA256: 59dcde1dbe182c8d7e6dca0dd229b9e87810ac4fc6a117ebd4625003cbdcffb0
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_builtin_composites.h
+SPDXID: SPDXRef-File-crypto-builtin-composites.h
+FileChecksum: SHA1: e3644dfa747312d4eae1c40d9cd7494de4dad903
+FileChecksum: SHA256: 1e2eec329b2b4ec3b5da3f9d5761bc5645833445401a43cbff812fdb76b0ae9e
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_builtin_key_derivation.h
+SPDXID: SPDXRef-File-crypto-builtin-key-derivation.h
+FileChecksum: SHA1: eae4f8a67131411b36fa5d0d4482a3a15b6e9ce5
+FileChecksum: SHA256: 8b3d5d3174dbd33e5e332f51e5f00d2734716f3e744656631bccb4d355e92bdc
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_builtin_primitives.h
+SPDXID: SPDXRef-File-crypto-builtin-primitives.h
+FileChecksum: SHA1: e8655f709c86b942f9d84c9feb266898c643a0cf
+FileChecksum: SHA256: a3078c5637a4ef2a40ef022f89881b8ca5d3321bcab31f6f550c6154c58543c5
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_compat.h
+SPDXID: SPDXRef-File-crypto-compat.h
+FileChecksum: SHA1: 2ae5bfd0ce536a827ca50d381b55425f68f2c781
+FileChecksum: SHA256: 0c0396d7f339f9207af3a003e98e9921516367c71d53724cb42e32f0f66142f7
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_driver_common.h
+SPDXID: SPDXRef-File-crypto-driver-common.h
+FileChecksum: SHA1: 2e2acb06ffa50acfa89ec1c5395dcc44b62f4643
+FileChecksum: SHA256: 25207d12a91fc8c0670370596c3306c256ec054b4d6a6d1dd9b5bbb7d5bbe35b
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_driver_contexts_composites.h
+SPDXID: SPDXRef-File-crypto-driver-contexts-composites.h
+FileChecksum: SHA1: f9d5c880637fa35652f1ab7a0a1a1a82cd482263
+FileChecksum: SHA256: 39fa329617a7957f1a1c44fb6357ed73e7a28a33f6c3b493911ba9f4837dfe14
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_driver_contexts_key_derivation.h
+SPDXID: SPDXRef-File-crypto-driver-contexts-key-derivation.h
+FileChecksum: SHA1: 179b4f20b306d5f51203d117fba24d02bfbcd896
+FileChecksum: SHA256: 77c8ef9b7a8fac177a53472c7a39a9835da61bf864df951979cd15f71143796f
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_driver_contexts_primitives.h
+SPDXID: SPDXRef-File-crypto-driver-contexts-primitives.h
+FileChecksum: SHA1: 32f0fd33ef898b5f104fd00d3d441993e804898d
+FileChecksum: SHA256: 9fc340bfac60e74aa392d3976e6959a14eab87d2f5799086674ce4e0a36b3416
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_extra.h
+SPDXID: SPDXRef-File-crypto-extra.h
+FileChecksum: SHA1: 2957516d7cb42b40e285fbf099a27ed394684e31
+FileChecksum: SHA256: 09d7fe1e5e6812d5e68ebf47ae067d35835613d9783553ead19e15f998efece8
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_platform.h
+SPDXID: SPDXRef-File-crypto-platform.h
+FileChecksum: SHA1: 368162995510e965456734f8c11e6c45f99831db
+FileChecksum: SHA256: 26db28657e60ff6c3198b83e10ba86b25ced721cdda1d67e1c0ec679f1f7d041
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_sizes.h
+SPDXID: SPDXRef-File-crypto-sizes.h
+FileChecksum: SHA1: 6586a4f7d549f8939391a90df0fe1b0d3217d266
+FileChecksum: SHA256: e4fc3ecd431e3c2c273c54fe2fe597af98cf3467444f74ad69bd40ae0629bce1
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_struct.h
+SPDXID: SPDXRef-File-crypto-struct.h
+FileChecksum: SHA1: b30bf59729a77202afd099cb0457c9c9262ee11f
+FileChecksum: SHA256: 0f5b72d1c0f7ff64a4823998d4641c80f29091a372bce8385261bf7419c81655
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_types.h
+SPDXID: SPDXRef-File-crypto-types.h
+FileChecksum: SHA1: 3dbdf692ee1e1fdc070f5de245c5b37bc8177a5f
+FileChecksum: SHA256: 219ac995d8c48ee0a70a35f1bb70c92215151862c2a1c22385c7018c9ccb7aa6
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./include/psa/crypto_values.h
+SPDXID: SPDXRef-File-crypto-values.h
+FileChecksum: SHA1: 73cb748f5a4a704393b2549f4752af60aa6d4619
+FileChecksum: SHA256: e686e6ecc395c4ab06d4dbd9d9aff4b16d26611e41756e3daf046811f5a92355
+LicenseConcluded: NOASSERTION
+LicenseInfoInFile: NONE
+FileCopyrightText: NOASSERTION
 
 FileName: ./library/aes.c
 SPDXID: SPDXRef-File-aes.c
@@ -578,6 +2466,15 @@ FileName: ./library/aesni.c
 SPDXID: SPDXRef-File-aesni.c
 FileChecksum: SHA1: 7d493b2c348081772b08615dc46fe2c893cef021
 FileChecksum: SHA256: a49c2513f08b692dcdfc612cbbb520a009d7b3bd22f9e1a00c5c4f2d54057770
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./library/alignment.h
+SPDXID: SPDXRef-File-alignment.h
+FileChecksum: SHA1: a2738cf8a87ea8935115c543eebfb2fc5a1bb94c
+FileChecksum: SHA256: d18086bed998b4cf2a4b99e423f39b274287324f206d8aeb9da31e15947128bd
 LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
 LicenseInfoInFile: Apache-2.0
 LicenseInfoInFile: GPL-2.0-or-later
@@ -664,6 +2561,15 @@ LicenseInfoInFile: Apache-2.0
 LicenseInfoInFile: GPL-2.0-or-later
 FileCopyrightText: NOASSERTION
 
+FileName: ./library/block_cipher_internal.h
+SPDXID: SPDXRef-File-block-cipher-internal.h
+FileChecksum: SHA1: 764027cc58d4647a1358e4a3eb774e1004bb8ab1
+FileChecksum: SHA256: cfaf450de93abf79ae6efc3b66f2c97e4389730f48b50abd323929a0e4ce30aa
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
 FileName: ./library/camellia.c
 SPDXID: SPDXRef-File-camellia.c
 FileChecksum: SHA1: 5c45e171e11dc57d2600b6c6701ffb8bb827e8c5
@@ -727,10 +2633,37 @@ LicenseInfoInFile: Apache-2.0
 LicenseInfoInFile: GPL-2.0-or-later
 FileCopyrightText: NOASSERTION
 
+FileName: ./library/common.h
+SPDXID: SPDXRef-File-common.h-2
+FileChecksum: SHA1: 4e71c3be0aaf32d4a995c6de57e7e93857ecb013
+FileChecksum: SHA256: 9f3e10f00cb940fb03ea2686ba7a1c4fd01a63dd6295557a14efb5c1c728f9fd
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
 FileName: ./library/constant_time.c
 SPDXID: SPDXRef-File-constant-time.c
 FileChecksum: SHA1: cd7584dbca47c0491b92dba7d8aa9de20df243a5
 FileChecksum: SHA256: 64fcbb48a6486f5c069bdbd29359749719169bd97028cf6fe3d3ab39045746a3
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./library/constant_time_impl.h
+SPDXID: SPDXRef-File-constant-time-impl.h
+FileChecksum: SHA1: ad5c79636e72cb2cf904e57d149589dc9fc6d372
+FileChecksum: SHA256: 5afbdaa93eaa2c750c4f3f2d0338409d8e15845823f870a39744d1cc197b4e60
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./library/constant_time_internal.h
+SPDXID: SPDXRef-File-constant-time-internal.h
+FileChecksum: SHA1: b67498eedb70054d01b6acd2570276b0ca922be0
+FileChecksum: SHA256: cb5acff773c6129b5dcc29052dc927d9aa474a2e6b7f7e27e5fac0e7d7023463
 LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
 LicenseInfoInFile: Apache-2.0
 LicenseInfoInFile: GPL-2.0-or-later
@@ -749,6 +2682,15 @@ FileName: ./library/debug.c
 SPDXID: SPDXRef-File-debug.c
 FileChecksum: SHA1: 18284650f4545257a941c7e1bafceef077aa1a91
 FileChecksum: SHA256: 932d956700aadc742da066798eeed9f820d5f5f5feb83e3cb9e631e4153a6669
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./library/debug_internal.h
+SPDXID: SPDXRef-File-debug-internal.h
+FileChecksum: SHA1: 57778933160acabd2a466717544054d59eb9f0b5
+FileChecksum: SHA256: 2708fee2a406c701a79de01b0e5b91019ec8c65028c7c4bf2dd8dcb03f407a08
 LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
 LicenseInfoInFile: Apache-2.0
 LicenseInfoInFile: GPL-2.0-or-later
@@ -1006,6 +2948,15 @@ LicenseInfoInFile: Apache-2.0
 LicenseInfoInFile: GPL-2.0-or-later
 FileCopyrightText: NOASSERTION
 
+FileName: ./library/pk_internal.h
+SPDXID: SPDXRef-File-pk-internal.h
+FileChecksum: SHA1: 61ad45bec80c8c4abbe58d68496fa6bbe077162a
+FileChecksum: SHA256: 822b38a1c868521808896340e15134e04f980ba8117e7b14a193a44d229c0492
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
 FileName: ./library/pk_wrap.c
 SPDXID: SPDXRef-File-pk-wrap.c
 FileChecksum: SHA1: b6a83f2fbd8d89a9174309aac0a93dcb151cbf58
@@ -1082,6 +3033,15 @@ FileName: ./library/psa_util.c
 SPDXID: SPDXRef-File-psa-util.c
 FileChecksum: SHA1: 7305b6eeeeaa78c78a9cdc1f4813fd462c50f580
 FileChecksum: SHA256: 60b3ac409cb132eb13c3fe6e003477311e124e636bfe5797ea2ef40fab5d5e9c
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./library/psa_util_internal.h
+SPDXID: SPDXRef-File-psa-util-internal.h
+FileChecksum: SHA1: d110503558dfe6334e12083302286c19942c4228
+FileChecksum: SHA256: 342d2699a1ad757d27325be03b06501b4e3acc46d8e72ddcda6238ecdcca447b
 LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
 LicenseInfoInFile: Apache-2.0
 LicenseInfoInFile: GPL-2.0-or-later
@@ -1168,6 +3128,15 @@ LicenseInfoInFile: Apache-2.0
 LicenseInfoInFile: GPL-2.0-or-later
 FileCopyrightText: NOASSERTION
 
+FileName: ./library/ssl_ciphersuites_internal.h
+SPDXID: SPDXRef-File-ssl-ciphersuites-internal.h
+FileChecksum: SHA1: b0d9cbd683b0046eeb47c90cb2e2eb0f8278dab4
+FileChecksum: SHA256: b8263632ab930997989cdf7cc09d35bedf5c416507d758b157b3b3973251cf27
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
 FileName: ./library/ssl_client.c
 SPDXID: SPDXRef-File-ssl-client.c
 FileChecksum: SHA1: 07e51c6e251999b82b7fe2b458320f3023fdfafd
@@ -1190,6 +3159,15 @@ FileName: ./library/ssl_debug_helpers_generated.c
 SPDXID: SPDXRef-File-ssl-debug-helpers-generated.c
 FileChecksum: SHA1: a172ba01a541d52dd678b012c5932505185c4d1b
 FileChecksum: SHA256: b8dfb4bb9945b420f48d7f429db27eda6ab4f8a7d3dd43c91c54ff306fc509d2
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./library/ssl_misc.h
+SPDXID: SPDXRef-File-ssl-misc.h
+FileChecksum: SHA1: cfcd3ac89f6b1ed4340b0b0513b13800a738dc03
+FileChecksum: SHA256: b2446e72f03f703d25c1a471ab8c1491612de00ee9e7fc017fcbc0dd7617b4a8
 LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
 LicenseInfoInFile: Apache-2.0
 LicenseInfoInFile: GPL-2.0-or-later
@@ -1352,6 +3330,15 @@ FileName: ./library/x509_csr.c
 SPDXID: SPDXRef-File-x509-csr.c
 FileChecksum: SHA1: cdb354863a725c8085c921fb1747fe86e20a3a97
 FileChecksum: SHA256: 555e28215b3124026e551291352023791267d8f3ad7898c9cdc66ad5266b4934
+LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
+LicenseInfoInFile: Apache-2.0
+LicenseInfoInFile: GPL-2.0-or-later
+FileCopyrightText: NOASSERTION
+
+FileName: ./library/x509_internal.h
+SPDXID: SPDXRef-File-x509-internal.h
+FileChecksum: SHA1: fc0ae56e03fbe056e5e7644c36b2679294c5585e
+FileChecksum: SHA256: cff993cc6af31de0b42a009ef25320ea2c6657a9e8e32ffef43aadb00a640f41
 LicenseConcluded: Apache-2.0 OR GPL-2.0-or-later
 LicenseInfoInFile: Apache-2.0
 LicenseInfoInFile: GPL-2.0-or-later

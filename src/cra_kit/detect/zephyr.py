@@ -46,6 +46,8 @@ def detect(
     if (spdx_dir / "modules-deps.spdx").is_file() and (spdx_dir / "zephyr.spdx").is_file():
         modules = _modules_from_build(spdx_dir)
         built_files: list[PurePosixPath] | None = _app_files(spdx_dir)
+        if not _includes_analyzed(spdx_dir):
+            warnings.append(t("warn_no_analyze_includes", path=spdx_dir))
     else:
         built_files = None
         manifest = west_manifest or project_dir / RESOLVED_MANIFEST
@@ -125,6 +127,13 @@ def _modules_from_build(spdx_dir: Path) -> list[Component]:
             )
         )
     return components
+
+
+def _includes_analyzed(spdx_dir: Path) -> bool:
+    """`west spdx --analyze-includes` lists headers; without it, modules used
+    only through headers (e.g. CMSIS) have no files and would be missed."""
+    files = spdx_tagvalue.read(spdx_dir / "zephyr.spdx").files.values()
+    return any(name.endswith((".h", ".hpp", ".hh")) for name in files)
 
 
 def _app_files(spdx_dir: Path) -> list[PurePosixPath]:

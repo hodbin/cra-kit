@@ -11,3 +11,4 @@ error_spdx_version: "{path}: expected an SPDX 2.x tag-value document, found {fou
 warn_no_cmake_reply: "No CMake File API reply in {path}; nothing can be marked as built. Create build/.cmake/api/v1/query/codemodel-v2 before running cmake."
 warn_entry_matches_several: "cra-components.yaml entry '{name}' covers several detected components ({matched}); all are kept. Give each its own entry to describe them."
 warn_unattributed_built_files: "Compiled files that no component covers (outside the project or under the build directory, e.g. FetchContent). Declare them in cra-components.yaml: {dirs}"
+warn_no_analyze_includes: "{path}: west spdx was run without --analyze-includes, so modules used only through header files may be missing. Run 'west spdx --analyze-includes'."

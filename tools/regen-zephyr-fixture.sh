@@ -55,7 +55,9 @@ spdx_opts=()
 if west spdx --help | grep -q -- --spdx-version; then
   spdx_opts=(--spdx-version 2.3)
 fi
-west spdx -d "$app/build" "${spdx_opts[@]}" \
+# --analyze-includes adds the headers each compiled file includes, so
+# header-only modules are not missed.
+west spdx -d "$app/build" "${spdx_opts[@]}" --analyze-includes \
   -n "https://example.invalid/cra-kit/zephyr-sample"
 west manifest --resolve > "$app/west-resolved.yml"
 

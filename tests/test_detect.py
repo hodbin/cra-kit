@@ -105,3 +105,48 @@ def test_zephyr_37_purl_type_is_corrected():
     )
     assert normalize_west_purl("pkg:gitlab.com/a/b@1") == "pkg:gitlab/a/b@1"
     assert normalize_west_purl("pkg:github/a/b@1") == "pkg:github/a/b@1"
+
+
+HEADER_ONLY_SOURCES = """SPDXVersion: SPDX-2.3
+SPDXID: SPDXRef-DOCUMENT
+
+PackageName: zephyr-sources
+SPDXID: SPDXRef-zephyr-sources
+PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/zephyr@aaaa
+PackageVersion: 3.7.2
+
+FileName: ./zephyr/kernel/sched.c
+SPDXID: SPDXRef-File-sched.c
+
+PackageName: cmsis-sources
+SPDXID: SPDXRef-cmsis-sources
+PackageDownloadLocation: git+https://github.com/zephyrproject-rtos/cmsis@cccc
+PackageVersion: cccc
+
+FileName: ./CMSIS/Core/Include/core_cm4.h
+SPDXID: SPDXRef-File-core-cm4.h
+"""
+
+
+def zephyr_project(tmp_path, sources):
+    (tmp_path / "west.yml").write_text("manifest: {}\n")
+    (tmp_path / "cra-kit.yaml").write_text("product: {name: p, version: '1', manufacturer: M}\n")
+    spdx = tmp_path / "build" / "spdx"
+    spdx.mkdir(parents=True)
+    (spdx / "modules-deps.spdx").write_text("SPDXVersion: SPDX-2.3\nSPDXID: SPDXRef-DOCUMENT\n")
+    (spdx / "zephyr.spdx").write_text(sources)
+    return detect_project(tmp_path)
+
+
+def test_zephyr_header_only_module_is_listed_as_built(tmp_path):
+    """With 'west spdx --analyze-includes', a module used only through headers counts."""
+    project = zephyr_project(tmp_path, HEADER_ONLY_SOURCES)
+    cmsis = next(c for c in project.components if c.name == "cmsis")
+    assert str(cmsis.usage) == "built"
+    assert project.warnings == []
+
+
+def test_zephyr_without_analyzed_includes_warns(tmp_path):
+    no_headers = HEADER_ONLY_SOURCES.replace("core_cm4.h", "core_cm4.c")
+    project = zephyr_project(tmp_path, no_headers)
+    assert any("--analyze-includes" in w for w in project.warnings)

@@ -93,7 +93,9 @@ the network. Running `west` is optional and never used in tests.
   version, PURL or CPE). On 4.x, SPDX 2.3 is the default; SPDX 3.x output
   (`--spdx-version 3.1`) is rejected with an error.
   Zephyr 3.7 writes its own PURL as `pkg:github.com/...`; cra-kit corrects
-  the type to `github`.
+  the type to `github`. Customers run `west spdx --analyze-includes` so that
+  header-only modules (e.g. CMSIS) have files and are listed; output without
+  any header file triggers a warning.
 - Resolved west manifest, used only when there is no build output:
   `west-resolved.yml` in the project directory, or `--west-manifest <file>`
   (produced with `west manifest --resolve`). Every project is then listed
