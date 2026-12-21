@@ -1,0 +1,54 @@
+{
+ "body": {
+  "format": "NVD_CPE",
+  "products": [
+   {
+    "cpe": {
+     "cpeName": "cpe:2.3:a:arm:mbed_tls:3.6.5:*:*:*:*:*:*:*",
+     "cpeNameId": "5CD11E9F-1B4B-4907-88A6-719A9D0B38BB",
+     "created": "2025-11-26T18:16:12.570",
+     "deprecated": true,
+     "deprecatedBy": [
+      {
+       "cpeName": "cpe:2.3:a:trustedfirmware:mbed_tls:3.6.5:*:*:*:*:*:*:*",
+       "cpeNameId": "DFE6A3EC-0D6D-4054-A20E-B9B64721AF88"
+      }
+     ],
+     "lastModified": "2026-06-05T19:38:32.047",
+     "refs": [
+      {
+       "ref": "https://github.com/ARMmbed/mbedtls",
+       "type": "Version"
+      },
+      {
+       "ref": "https://github.com/Mbed-TLS/mbedtls/releases",
+       "type": "Change Log"
+      },
+      {
+       "ref": "https://www.arm.com/",
+       "type": "Vendor"
+      }
+     ],
+     "titles": [
+      {
+       "lang": "en",
+       "title": "ARM mbed TLS 3.6.5"
+      }
+     ]
+    }
+   }
+  ],
+  "resultsPerPage": 1,
+  "startIndex": 0,
+  "timestamp": "2026-12-21T23:27:31.259",
+  "totalResults": 1,
+  "version": "2.0"
+ },
+ "fetched_at": "2026-12-21T23:27:32+00:00",
+ "request": {
+  "body": null,
+  "method": "GET",
+  "url": "https://services.nvd.nist.gov/rest/json/cpes/2.0?cpeMatchString=cpe%3A2.3%3Aa%3Aarm%3Ambed_tls%3A3.6.5"
+ },
+ "status": 200
+}

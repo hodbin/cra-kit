@@ -1,0 +1,102 @@
+"""Units of `cra-kit vulns` with a fake transport (no network)."""
+
+import json
+
+from cra_kit.vulns import euvd, nvd
+from cra_kit.vulns.fetch import Fetcher
+from cra_kit.vulns.model import (
+    ComponentResult,
+    ComponentStatus,
+    Finding,
+    SourceResult,
+    SourceStatus,
+    Target,
+)
+
+
+def target(**kw):
+    base = dict(
+        spdx_id="x",
+        name="lib",
+        version="1.0",
+        purl=None,
+        cpe=None,
+        download_location=None,
+        usage="built",
+    )
+    base.update(kw)
+    return Target(**base)
+
+
+def fake(responses):
+    calls = []
+
+    def transport(method, url, body, headers):
+        calls.append((method, url, headers))
+        for prefix, payload in responses:
+            if url.startswith(prefix) or prefix in url:
+                return 200, json.dumps(payload).encode()
+        return 404, b"{}"
+
+    return transport, calls
+
+
+def test_nvd_pages_through_results(tmp_path):
+    cpe = "cpe:2.3:a:v:p:1.0:*:*:*:*:*:*:*"
+    page = lambda ids, total: {  # noqa: E731
+        "totalResults": total,
+        "vulnerabilities": [{"cve": {"id": i, "descriptions": [], "metrics": {}}} for i in ids],
+    }
+    transport, calls = fake(
+        [
+            ("cpeMatchString=", {"totalResults": 1}),
+            ("startIndex=2", page(["CVE-3"], 3)),
+            ("cpeName=", page(["CVE-1", "CVE-2"], 3)),
+        ]
+    )
+    fetcher = Fetcher(tmp_path, transport=transport, sleep=lambda s: None)
+    result, findings = nvd.query(fetcher, target(cpe=cpe))
+    assert result.status == SourceStatus.OK and result.count == 3
+    assert [f.id for f in findings] == ["CVE-1", "CVE-2", "CVE-3"]
+
+
+def test_nvd_waits_between_live_requests_and_never_caches_the_key(tmp_path, monkeypatch):
+    monkeypatch.setenv(nvd.KEY_ENV, "secret-value")
+    waits = []
+    transport, calls = fake([("cpeMatchString=", {"totalResults": 0})])
+    fetcher = Fetcher(
+        tmp_path,
+        transport=transport,
+        sleep=waits.append,
+        min_interval={nvd.HOST: nvd.min_interval()},
+    )
+    nvd.query(fetcher, target(cpe="cpe:2.3:a:v:p:1.0:*:*:*:*:*:*:*"))
+    nvd.query(fetcher, target(cpe="cpe:2.3:a:v:q:1.0:*:*:*:*:*:*:*"))
+    assert calls[0][2]["apiKey"] == "secret-value"
+    assert len(waits) == 1 and 0 < waits[0] <= 0.6
+    assert "secret-value" not in "".join(p.read_text() for p in tmp_path.glob("*.json"))
+
+
+def test_kev_and_euvd_enrichment():
+    f = Finding(id="GHSA-x", aliases={"CVE-2024-1"}, sources={"osv"})
+    euvd.enrich(
+        [f],
+        {"CVE-2024-1": "EUVD-2024-9"},
+        {"CVE-2024-1": {"sources": ["eukev_kev"], "date_added": "2025-01-01"}},
+    )
+    assert f.euvd_id == "EUVD-2024-9"
+    assert f.kev == {"sources": ["eukev_kev"], "date_added": "2025-01-01"}
+
+
+def test_some_sources_ran_but_others_could_not_is_incomplete():
+    result = ComponentResult(
+        target(),
+        {
+            "osv": SourceResult("osv", SourceStatus.OK),
+            "nvd": SourceResult(
+                "nvd", SourceStatus.NOT_IN_DICTIONARY, reason="nvd:cpe-not-in-dictionary"
+            ),
+        },
+        [],
+    )
+    assert result.status == ComponentStatus.INCOMPLETE

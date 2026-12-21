@@ -47,3 +47,49 @@ def sbom(
     out = output or Path(f"{detected.product.name}-{detected.product.version}.spdx.json")
     write_spdx_json(detected, out)
     typer.echo(t("sbom_written", path=out, count=len(detected.components)))
+
+
+@app.command(help=t("vulns_help"))
+def vulns(
+    sbom: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    output: Annotated[Path | None, typer.Option("--output", "-o")] = None,
+    offline: Annotated[bool, typer.Option("--offline", help=t("vulns_offline_help"))] = False,
+    cache_dir: Annotated[Path | None, typer.Option("--cache-dir")] = None,
+    max_age: Annotated[float, typer.Option("--max-age", help=t("vulns_max_age_help"))] = 24.0,
+    source: Annotated[list[str] | None, typer.Option("--source", help="nvd, osv, euvd")] = None,
+) -> None:
+    import json
+
+    from cra_kit.vulns import nvd
+    from cra_kit.vulns.fetch import Fetcher, default_cache_dir
+    from cra_kit.vulns.run import SOURCES, run
+
+    sources = tuple(source) if source else SOURCES
+    unknown = set(sources) - set(SOURCES)
+    if unknown:
+        typer.echo(t("error_unknown_source", names=", ".join(sorted(unknown))), err=True)
+        raise typer.Exit(code=1)
+    fetcher = Fetcher(
+        cache_dir or default_cache_dir(),
+        offline=offline,
+        max_age_hours=max_age,
+        min_interval={nvd.HOST: nvd.min_interval()},
+    )
+    report = run(sbom, fetcher, sources)
+    out = output or sbom.with_name(sbom.name.removesuffix(".spdx.json") + ".vulns.json")
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    for comp in report["components"]:
+        counts = ", ".join(
+            f"{name}: {r['count'] if r['status'] == 'ok' else r['status']}"
+            for name, r in comp["sources"].items()
+        )
+        reasons = "; ".join(
+            t("reason_" + r.replace(":", "_").replace("-", "_")) for r in comp["reasons"]
+        )
+        label = t("status_" + comp["status"].replace("-", "_"), count=len(comp["findings"]))
+        line = f"{comp['name']} {comp['version'] or '?'}: {label} [{counts}]"
+        typer.echo(line + (f" ({reasons})" if reasons else ""))
+    typer.echo(t("vulns_written", path=out, **report["summary"]))
+    if "nvd" in sources:
+        typer.echo(nvd.NOTICE)

@@ -1,0 +1,16 @@
+{
+ "body": {},
+ "fetched_at": "2026-12-21T23:27:39+00:00",
+ "request": {
+  "body": {
+   "package": {
+    "ecosystem": "GIT",
+    "name": "https://github.com/mbed-tls/mbedtls"
+   },
+   "version": "v3.6.5"
+  },
+  "method": "POST",
+  "url": "https://api.osv.dev/v1/query"
+ },
+ "status": 200
+}

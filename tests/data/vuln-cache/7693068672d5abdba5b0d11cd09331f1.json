@@ -1,0 +1,44 @@
+{
+ "body": {
+  "format": "NVD_CPE",
+  "products": [
+   {
+    "cpe": {
+     "cpeName": "cpe:2.3:o:amazon:freertos:11.1.0:*:*:*:-:*:*:*",
+     "cpeNameId": "3E5A0541-DE29-43AC-8AA0-D662F7BC6D13",
+     "created": "2026-08-26T12:05:18.200",
+     "deprecated": false,
+     "lastModified": "2026-08-26T12:05:18.200",
+     "refs": [
+      {
+       "ref": "https://github.com/FreeRTOS/FreeRTOS-Kernel/tags",
+       "type": "Version"
+      },
+      {
+       "ref": "https://aws.amazon.com/freertos/",
+       "type": "Product"
+      }
+     ],
+     "titles": [
+      {
+       "lang": "en",
+       "title": "Amazon FreeRTOS 11.1.0"
+      }
+     ]
+    }
+   }
+  ],
+  "resultsPerPage": 1,
+  "startIndex": 0,
+  "timestamp": "2026-12-21T23:27:54.358",
+  "totalResults": 1,
+  "version": "2.0"
+ },
+ "fetched_at": "2026-12-21T23:27:55+00:00",
+ "request": {
+  "body": null,
+  "method": "GET",
+  "url": "https://services.nvd.nist.gov/rest/json/cpes/2.0?cpeMatchString=cpe%3A2.3%3Ao%3Aamazon%3Afreertos%3A11.1.0"
+ },
+ "status": 200
+}

@@ -1,0 +1,25 @@
+{
+  "_comment": "Hand-written from tests/data/vuln-cache with jq. lwIP 2.2.0 is not in the NVD CPE dictionary (CPE API: 0) and has only a generic PURL, so it is unmatched, not 'no records'. The vendor driver has no identifier and is never queried.",
+  "summary": {"components": 3, "listed": 1, "no-records": 0, "unmatched": 2, "incomplete": 0, "unique_records": 4, "kev_listed": 0},
+  "components": {
+    "acme-sensor-driver": {
+      "status": "unmatched",
+      "reasons": ["nvd:no-cpe", "osv:no-purl"],
+      "sources": {"nvd": {"status": "not-applicable", "count": 0}, "osv": {"status": "not-applicable", "count": 0}},
+      "finding_ids": []
+    },
+    "FreeRTOS-Kernel": {
+      "status": "listed",
+      "reasons": [],
+      "sources": {"nvd": {"status": "ok", "count": 4}, "osv": {"status": "ok", "count": 0}},
+      "finding_count": 4,
+      "findings_include": {"CVE-2026-77234": {"sources": ["nvd"]}}
+    },
+    "lwip": {
+      "status": "unmatched",
+      "reasons": ["nvd:cpe-not-in-dictionary", "osv:purl-type-unsupported"],
+      "sources": {"nvd": {"status": "cpe-not-in-dictionary", "count": 0}, "osv": {"status": "not-applicable", "count": 0}},
+      "finding_ids": []
+    }
+  }
+}

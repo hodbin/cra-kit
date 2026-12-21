@@ -1,0 +1,46 @@
+{
+ "body": {
+  "format": "NVD_CPE",
+  "products": [
+   {
+    "cpe": {
+     "cpeName": "cpe:2.3:a:davegamble:cjson:1.7.18:*:*:*:*:*:*:*",
+     "cpeNameId": "51A73F69-854C-407A-BAD9-EBF27DCB991F",
+     "created": "2025-07-22T18:19:00.813",
+     "deprecated": false,
+     "deprecates": [
+      {
+       "cpeName": "cpe:2.3:a:cjson_project:cjson:1.7.18:*:*:*:*:*:*:*",
+       "cpeNameId": "BD2322BE-B27F-4AAB-AD72-906BF4936F72"
+      }
+     ],
+     "lastModified": "2025-07-22T18:19:00.813",
+     "refs": [
+      {
+       "ref": "https://github.com/DaveGamble/cJSON",
+       "type": "Product"
+      }
+     ],
+     "titles": [
+      {
+       "lang": "en",
+       "title": "DaveGamble cJSON 1.7.18"
+      }
+     ]
+    }
+   }
+  ],
+  "resultsPerPage": 1,
+  "startIndex": 0,
+  "timestamp": "2026-12-21T23:27:18.764",
+  "totalResults": 1,
+  "version": "2.0"
+ },
+ "fetched_at": "2026-12-21T23:27:20+00:00",
+ "request": {
+  "body": null,
+  "method": "GET",
+  "url": "https://services.nvd.nist.gov/rest/json/cpes/2.0?cpeMatchString=cpe%3A2.3%3Aa%3Adavegamble%3Acjson%3A1.7.18"
+ },
+ "status": 200
+}

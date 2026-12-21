@@ -1,0 +1,85 @@
+{
+ "body": {
+  "format": "NVD_CPE",
+  "products": [
+   {
+    "cpe": {
+     "cpeName": "cpe:2.3:o:zephyrproject:zephyr:3.7.2:-:*:*:*:*:*:*",
+     "cpeNameId": "5D9790CC-15CC-45DD-8422-41A1B377C6B1",
+     "created": "2026-07-06T14:30:59.287",
+     "deprecated": false,
+     "lastModified": "2026-07-06T14:30:59.287",
+     "refs": [
+      {
+       "ref": "https://github.com/zephyrproject-rtos/zephyr",
+       "type": "Product"
+      },
+      {
+       "ref": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-wx5j-q6f2-59p3",
+       "type": "Advisory"
+      },
+      {
+       "ref": "https://github.com/zephyrproject-rtos/zephyr/tags",
+       "type": "Version"
+      },
+      {
+       "ref": "https://zephyrproject.org/",
+       "type": "Vendor"
+      }
+     ],
+     "titles": [
+      {
+       "lang": "en",
+       "title": "Zephyrproject Zephyr 3.7.2 "
+      }
+     ]
+    }
+   },
+   {
+    "cpe": {
+     "cpeName": "cpe:2.3:o:zephyrproject:zephyr:3.7.2:rc2:*:*:*:*:*:*",
+     "cpeNameId": "14B233CF-9797-4972-9781-366A0F1D9931",
+     "created": "2026-07-06T14:30:59.287",
+     "deprecated": false,
+     "lastModified": "2026-07-06T14:30:59.287",
+     "refs": [
+      {
+       "ref": "https://github.com/zephyrproject-rtos/zephyr",
+       "type": "Product"
+      },
+      {
+       "ref": "https://github.com/zephyrproject-rtos/zephyr/security/advisories/GHSA-wx5j-q6f2-59p3",
+       "type": "Advisory"
+      },
+      {
+       "ref": "https://github.com/zephyrproject-rtos/zephyr/tags",
+       "type": "Version"
+      },
+      {
+       "ref": "https://zephyrproject.org/",
+       "type": "Vendor"
+      }
+     ],
+     "titles": [
+      {
+       "lang": "en",
+       "title": "Zephyrproject Zephyr 3.7.2 Release Candidate 2"
+      }
+     ]
+    }
+   }
+  ],
+  "resultsPerPage": 2,
+  "startIndex": 0,
+  "timestamp": "2026-12-21T23:27:43.739",
+  "totalResults": 2,
+  "version": "2.0"
+ },
+ "fetched_at": "2026-12-21T23:27:45+00:00",
+ "request": {
+  "body": null,
+  "method": "GET",
+  "url": "https://services.nvd.nist.gov/rest/json/cpes/2.0?cpeMatchString=cpe%3A2.3%3Ao%3Azephyrproject%3Azephyr%3A3.7.2"
+ },
+ "status": 200
+}

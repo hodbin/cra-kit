@@ -1,0 +1,24 @@
+{
+  "_comment": "Hand-written from tests/data/vuln-cache with jq. CMSIS and the STM32 HAL have no CPE (none in the NVD dictionary) and OSV answers 0 for both case variants of their repository URL: 'no records', with the missing CPE given as a reason. tinyprintf has neither PURL nor version.",
+  "summary": {"components": 3, "listed": 0, "no-records": 2, "unmatched": 1, "incomplete": 0, "unique_records": 0, "kev_listed": 0},
+  "components": {
+    "CMSIS": {
+      "status": "no-records",
+      "reasons": ["nvd:no-cpe"],
+      "sources": {"nvd": {"status": "not-applicable", "count": 0}, "osv": {"status": "ok", "count": 0}},
+      "finding_ids": []
+    },
+    "stm32f4xx-hal-driver": {
+      "status": "no-records",
+      "reasons": ["nvd:no-cpe"],
+      "sources": {"nvd": {"status": "not-applicable", "count": 0}, "osv": {"status": "ok", "count": 0}},
+      "finding_ids": []
+    },
+    "tinyprintf": {
+      "status": "unmatched",
+      "reasons": ["nvd:no-cpe", "osv:no-purl"],
+      "sources": {"nvd": {"status": "not-applicable", "count": 0}, "osv": {"status": "not-applicable", "count": 0}},
+      "finding_ids": []
+    }
+  }
+}
