@@ -24,9 +24,13 @@ notification to authorities, user accounts, databases.
    If something is not in those texts, do not invent it: ask the user.
 2. **The report never says "compliant".** It says which evidence exists and
    which does not. Every report carries a "this is not legal advice" notice.
-3. **Customer source code never leaves the machine.** Only component name and
-   version (and a public upstream commit id, only when it is verified locally
-   to exist upstream) may be sent out. `--offline` mode and a local cache exist.
+3. **Customer source code never leaves the machine.** Only public upstream
+   identifiers may be sent out: CPEs (from module.yml, cra-components.yaml or
+   the reviewed table) and, to OSV, repository URL + release tag of
+   repositories known to be public (declared identities, or
+   `vulns/public_repos.py`). A repository cra-kit derived itself (e.g. a
+   customer's private submodule on github.com) is never sent. No commit ids,
+   names, keyword searches or paths. `--offline` mode and a local cache exist.
 4. **No network in tests.** OSV/NVD responses come from recorded files.
    `tests/conftest.py` makes any socket connection fail.
 5. **Test first.** Fixture projects live in `tests/fixtures/`, hand-written
@@ -166,9 +170,13 @@ originally planned order "OSV, then NVD":
 - EUVD has no CPE/PURL lookup (product fields are often "n/a"): only the
   CVE-to-EUVD mapping and the KEV dump are downloaded (no component data sent).
 - Component status: `listed` (records exist; applicability is the
-  manufacturer's call, guidance point 235), `no-records` (every applicable
-  query ran and found nothing; never shown as "no vulnerabilities"),
-  `unmatched` (no query possible), `incomplete`. Reason codes say why.
+  manufacturer's call, guidance point 235), `no-records` (NVD ran with a
+  dictionary CPE and every source that ran found nothing; never shown as "no
+  vulnerabilities"; an OSV zero alone is not enough, since OSV also answers 0
+  for mbed TLS 2.28.0, which NVD lists 16 CVEs for), `unmatched` (no query
+  possible), `incomplete` (otherwise). Reason codes say why.
+- SBOM comments carry `cra-kit:identity-source` (read back by `vulns` for
+  rule 3) and `cra-kit:cpe-source=table` when the CPE came from the table.
 - Never sent: names, keyword searches, private hosts, commit ids, paths.
 - Tests and CI use `tests/data/vuln-cache/` with `--offline`; refresh with
   `tools/regen-vuln-recordings.sh <dir>` (EUVD dumps trimmed, documented).

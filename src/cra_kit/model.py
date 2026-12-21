@@ -57,6 +57,7 @@ class Component:
     cpe: str | None = None
     path: str | None = None  # project-relative directory of the component, if known
     comment: str | None = None  # free text from cra-components.yaml
+    cpe_from_table: bool = False  # CPE added from identity/cpe.py, not declared
 
     def to_dict(self) -> dict:
         return {

@@ -118,5 +118,48 @@ def test_cli_writes_report_and_prints_notice(sbom, tmp_path):
     )
     assert result.exit_code == 0, result.output
     assert "not endorsed or certified by the NVD" in result.output
-    assert "does not prove there are none" in result.output
+    assert "incomplete" in result.output
     assert json.loads(out.read_text())["summary"]["unmatched"] == 1
+
+
+def test_private_repository_on_a_public_host_is_never_sent(tmp_path, monkeypatch):
+    """Rule 3: a customer's own submodule on github.com, pinned at a tag, gets a
+    derived PURL; its organisation and repository name must not reach OSV."""
+    import shutil
+    import subprocess
+
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1767225600")
+    root = tmp_path / "project"
+    shutil.copytree(FIXTURES / "freertos-cmake-sample", root)
+    with (root / ".gitmodules").open("a") as f:
+        f.write(
+            '[submodule "vendor/secure-boot"]\n\tpath = vendor/secure-boot\n'
+            "\turl = https://github.com/customer-org/secure-boot.git\n"
+        )
+    sub = root / "vendor" / "secure-boot"
+    sub.mkdir(parents=True)
+    (sub / "boot.c").write_text("int boot;\n")
+
+    def git(cwd, *args):
+        subprocess.run(
+            ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+            cwd=cwd,
+            check=True,
+            capture_output=True,
+        )
+
+    git(sub, "init", "-q")
+    git(sub, "add", "-A")
+    git(sub, "commit", "-q", "-m", "boot")
+    git(sub, "tag", "v2.1")
+    out = tmp_path / "p.spdx.json"
+    result = CliRunner().invoke(app, ["sbom", str(root), "-o", str(out)])
+    assert result.exit_code == 0, result.output
+    assert "pkg:github/customer-org/secure-boot@v2.1" in out.read_text()
+
+    fetcher = Fetcher(tmp_path / "empty-cache", offline=True)
+    report = run(out, fetcher)
+    sent = json.dumps(fetcher.requests).lower()
+    assert "customer-org" not in sent and "secure-boot" not in sent
+    comp = next(c for c in report["components"] if c["name"] == "secure-boot")
+    assert "osv:repo-not-known-public" in comp["reasons"]

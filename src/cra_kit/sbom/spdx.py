@@ -68,6 +68,8 @@ def _comment(component: Component) -> str:
         f"cra-kit:usage={component.usage}",
         f"cra-kit:identity-source={component.identity_source}",
     ]
+    if component.cpe_from_table:
+        fields.append("cra-kit:cpe-source=table")
     if component.version is None:
         fields.append("cra-kit:version=unknown")
     text = " ".join(fields)

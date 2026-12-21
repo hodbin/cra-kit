@@ -81,7 +81,12 @@ def vulns(
 
     for comp in report["components"]:
         counts = ", ".join(
-            f"{name}: {r['count'] if r['status'] == 'ok' else r['status']}"
+            f"{name}: "
+            + (
+                str(r["count"])
+                if r["status"] == "ok"
+                else t("source_status_" + r["status"].replace("-", "_"))
+            )
             for name, r in comp["sources"].items()
         )
         reasons = "; ".join(

@@ -100,3 +100,28 @@ def test_some_sources_ran_but_others_could_not_is_incomplete():
         [],
     )
     assert result.status == ComponentStatus.INCOMPLETE
+
+
+def test_osv_zero_alone_is_not_no_records():
+    """OSV GIT-by-tag also answers 0 for libraries it does not index."""
+    result = ComponentResult(
+        target(),
+        {
+            "osv": SourceResult("osv", SourceStatus.OK),
+            "nvd": SourceResult("nvd", SourceStatus.NOT_APPLICABLE, reason="nvd:no-cpe"),
+        },
+        [],
+    )
+    assert result.status == ComponentStatus.INCOMPLETE
+
+
+def test_no_records_needs_a_successful_nvd_query():
+    result = ComponentResult(
+        target(),
+        {
+            "nvd": SourceResult("nvd", SourceStatus.OK),
+            "osv": SourceResult("osv", SourceStatus.NOT_APPLICABLE, reason="osv:no-purl"),
+        },
+        [],
+    )
+    assert result.status == ComponentStatus.NO_RECORDS

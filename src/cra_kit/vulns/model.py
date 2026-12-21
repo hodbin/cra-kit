@@ -93,6 +93,7 @@ class Target:
     cpe: str | None
     download_location: str | None
     usage: str | None
+    identity_source: str | None = None  # cra-kit SBOMs only: where the PURL came from
 
 
 @dataclass
@@ -103,15 +104,21 @@ class ComponentResult:
 
     @property
     def status(self) -> ComponentStatus:
-        applicable = [r for r in self.sources.values() if r.status != SourceStatus.NOT_APPLICABLE]
+        """`no-records` needs a successful NVD query: OSV's GIT-by-tag lookup also
+        answers 0 for libraries it does not index, so an OSV zero alone proves
+        nothing."""
+        results = list(self.sources.values())
         if self.findings:
             return ComponentStatus.LISTED
-        if applicable and all(r.status == SourceStatus.OK for r in applicable):
-            return ComponentStatus.NO_RECORDS
-        if any(
-            r.status in (SourceStatus.OK, SourceStatus.ERROR, SourceStatus.OFFLINE_MISS)
-            for r in applicable
+        nvd = self.sources.get("nvd")
+        if (
+            nvd is not None
+            and nvd.status == SourceStatus.OK
+            and all(r.status in (SourceStatus.OK, SourceStatus.NOT_APPLICABLE) for r in results)
         ):
+            return ComponentStatus.NO_RECORDS
+        ran = (SourceStatus.OK, SourceStatus.ERROR, SourceStatus.OFFLINE_MISS)
+        if any(r.status in ran for r in results):
             return ComponentStatus.INCOMPLETE
         return ComponentStatus.UNMATCHED
 

@@ -1,6 +1,10 @@
 """OSV.dev, queried by public git repository URL and release tag (GIT ecosystem).
 
-Only pkg:github/gitlab/bitbucket PURLs with a release version are queried;
+Only pkg:github/gitlab/bitbucket PURLs with a release version are queried,
+and only for repositories known to be public: identities declared by Zephyr's
+module.yml (west-spdx) or by the user (cra-components.yaml), or listed in
+public_repos.py. A PURL that cra-kit derived for any other repository (a
+customer's own submodule on github.com, say) is never sent (rule 3);
 OSV's purl queries return nothing for these types, commit queries are not
 sent (CLAUDE.md rule 3), and nothing is searched by name. OSV matches the
 repository URL case-sensitively, so the URL is sent as written and in lower
@@ -15,6 +19,7 @@ from urllib.parse import unquote
 
 from cra_kit.vulns.fetch import Fetcher, FetchError, OfflineMiss
 from cra_kit.vulns.model import Finding, SourceResult, SourceStatus, Target
+from cra_kit.vulns.public_repos import is_known_public
 
 API = "https://api.osv.dev/v1/query"
 _HOSTS = {"github": "github.com", "gitlab": "gitlab.com", "bitbucket": "bitbucket.org"}
@@ -34,8 +39,12 @@ def repo_queries(target: Target) -> tuple[list[tuple[str, str]], str | None]:
         return [], "osv:no-version"
     if _COMMIT.match(tag):
         return [], "osv:commit-version"
+    owner, repo = unquote(m.group("ns")), unquote(m.group("name"))
+    declared = target.identity_source in ("west-spdx", "cra-components")
+    if not declared and not is_known_public(owner, repo):
+        return [], "osv:repo-not-known-public"
     host = _HOSTS[m.group("type").lower()]
-    url = f"https://{host}/{unquote(m.group('ns'))}/{unquote(m.group('name'))}"
+    url = f"https://{host}/{owner}/{repo}"
     urls = {url, url.lower()}
     # The download location keeps the original case of a derived (lower-cased) PURL.
     loc = re.match(r"^(?:git\+)?(https://[^@]+?)(\.git)?(@.*)?$", target.download_location or "")

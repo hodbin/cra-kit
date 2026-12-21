@@ -57,5 +57,6 @@ def apply_cpe_table(components: list[Component]) -> None:
         cpe = table_cpe(component)
         if cpe:
             component.cpe = cpe
+            component.cpe_from_table = True
             if component.identity_source == IdentitySource.NONE:
                 component.identity_source = IdentitySource.DERIVED

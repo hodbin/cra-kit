@@ -10,6 +10,7 @@ from pathlib import Path
 from cra_kit.vulns.model import Target
 
 _USAGE = re.compile(r"cra-kit:usage=(\S+)")
+_IDENTITY = re.compile(r"cra-kit:identity-source=(\S+)")
 
 
 def read_sbom(path: Path) -> tuple[dict, list[Target]]:
@@ -29,6 +30,7 @@ def read_sbom(path: Path) -> tuple[dict, list[Target]]:
             continue
         refs = {r["referenceType"]: r["referenceLocator"] for r in pkg.get("externalRefs", [])}
         usage = _USAGE.search(pkg.get("comment", ""))
+        identity = _IDENTITY.search(pkg.get("comment", ""))
         location = pkg.get("downloadLocation")
         targets.append(
             Target(
@@ -39,6 +41,7 @@ def read_sbom(path: Path) -> tuple[dict, list[Target]]:
                 cpe=refs.get("cpe23Type"),
                 download_location=None if location in (None, "NOASSERTION", "NONE") else location,
                 usage=usage.group(1) if usage else None,
+                identity_source=identity.group(1) if identity else None,
             )
         )
     info = {

@@ -116,3 +116,10 @@ def test_edge_cases_produce_valid_spdx(tmp_path, monkeypatch):
     assert all("cra-kit:version=unknown" in p["comment"] for p in components)
     assert len({p["SPDXID"] for p in components}) == 2
     assert doc["hasExtractedLicensingInfos"][0]["licenseId"] == "LicenseRef-Vendor-Proprietary"
+
+
+def test_cpe_from_the_table_is_marked(run_sbom):
+    doc = json.loads(run_sbom().read_text())
+    cjson = packages_by_name(doc)["cJSON"]
+    assert "cra-kit:cpe-source=table" in cjson["comment"]
+    assert "cra-kit:cpe-source" not in packages_by_name(doc)["mbedtls"]["comment"]
