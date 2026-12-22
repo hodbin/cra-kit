@@ -35,7 +35,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - run: pip install -e .
+      - run: pip install -e '.[pdf]'
+      - run: sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Validator rejects known-invalid documents
         run: |
           for doc in tests/validator/*.spdx.json; do
@@ -71,7 +72,22 @@ jobs:
         env:
           SOURCE_DATE_EPOCH: "1767225600"
         run: cra-kit assess --answers tests/data/assess/sample-answers.yaml -o out/sample.assessment.json
+      - name: Report in both languages, with PDF
+        env:
+          SOURCE_DATE_EPOCH: "1767225600"
+        run: |
+          cra-kit assess --answers tests/data/assess/sample-answers.yaml -o out/zephyr-sample.assessment.json
+          cra-kit report --sbom out/zephyr-sample.spdx.json --vulns out/zephyr-sample.vulns.json \
+            --assessment out/zephyr-sample.assessment.json --pdf -o out/report
+          tr_text=$(pdftotext out/report/sample-sensor-1.0.0-report.tr.pdf - | tr '\n' ' ')
+          en_text=$(pdftotext out/report/sample-sensor-1.0.0-report.en.pdf - | tr '\n' ' ')
+          for needle in "Hukuki tavsiye değildir" "Ek I, Bölüm II(1)" "Madde 13(9)" "ğ" "ş" "ı" "ü" "ö" "ç"; do
+            grep -qF "$needle" <<<"$tr_text" || { echo "::error::Turkish PDF lacks: $needle"; exit 1; }
+          done
+          for needle in "Not legal advice" "Annex I, Part II(1)" "not endorsed or certified by the NVD"; do
+            grep -qF "$needle" <<<"$en_text" || { echo "::error::English PDF lacks: $needle"; exit 1; }
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: sboms
+          name: cra-kit-outputs
           path: out/

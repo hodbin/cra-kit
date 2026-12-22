@@ -44,7 +44,8 @@ notification to authorities, user accounts, databases.
 8. Code, comments and commit messages in English. User-facing text in
    Turkish and English (`src/cra_kit/i18n/`).
 9. Small commits. Run the tests at the end of every step and show the output.
-10. Stack: Python 3.11+, Typer, spdx-tools, Jinja2, pytest, ruff. Ask the user,
+10. Stack: Python 3.11+, Typer, spdx-tools, PyYAML, Jinja2, pytest, ruff;
+    optional WeasyPrint for PDF (`cra-kit[pdf]`). Ask the user,
     with reasons, before changing any of these or adding a runtime dependency.
 11. Work milestone by milestone. Stop at the end of each one; the user decides
     when the next one starts.
@@ -210,6 +211,25 @@ originally planned order "OSV, then NVD":
   it, then regenerate `docs/questionnaire-review.md`
   (`python3 tools/questionnaire_review.py`; a test checks it is current).
 
+### Report (M5)
+- `cra-kit report --sbom --vulns --assessment [--pdf] -o DIR` writes the report
+  in English and Turkish, as Markdown and HTML, and PDF with `cra-kit[pdf]`
+  (WeasyPrint 70.0, optional; chosen by the owner). One template per format
+  (`report/templates/`), all wording from the i18n catalogs (`r_*` keys).
+- Citations come from the questionnaire (already verified); the SBOM section
+  cites D1 (Annex I, Part II(1)), the vulnerability section C2/2a.
+- Banners: not-legal-advice notice, draft questionnaire, input mismatches
+  (SBOM hash, product), changed questionnaire, NVD notice. Missing inputs
+  are stated, never silently dropped; all components and records are listed.
+- Evidence is "referenced by the manufacturer", records are "listed by
+  NVD/OSV", never "affected" or "compliant".
+- Rendering fetches nothing (WeasyPrint `url_fetcher` refuses all but data:).
+- OSV records are credited by id prefix (`report/osv_sources.yaml`, evidence
+  in `tests/data/osv-attribution/`); unknown prefixes say "licence not
+  determined".
+- Turkish report: "Madde", "Ek", "Bölüm" in citations; the report's own
+  appendices are "Rapor eki" so they do not collide with the Regulation's Ek.
+
 ### Determinism
 `SOURCE_DATE_EPOCH` sets the SPDX `created` time. `documentNamespace` is
 derived from product name, version and a hash of the inputs, not a random UUID.
@@ -224,6 +244,9 @@ ruff check . && ruff format --check .
 cra-kit sbom tests/fixtures/zephyr-sample -o /tmp/sbom.spdx.json
 tools/validate-spdx.sh /tmp/sbom.spdx.json   # official validator (tools-java 2.0.7, pinned)
 ```
+
+Report: `cra-kit report --sbom S --vulns V --assessment A --pdf -o out/`
+(PDF needs `pip install -e '.[pdf]'`)
 
 Questionnaire: `cra-kit assess -i` (interactive, resumable) or
 `cra-kit assess --answers tests/data/assess/sample-answers.yaml`

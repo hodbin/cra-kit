@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ L.r_title }}: {{ product.name or "?" }} {{ product.version or "" }}</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; @bottom-right { content: counter(page) " / " counter(pages); font-size: 8pt; } }
+  body { font-family: "DejaVu Sans", "Noto Sans", Arial, sans-serif; font-size: 9.5pt; line-height: 1.35; color: #1d1d1b; }
+  h1 { font-size: 17pt; margin: 0 0 4pt; }
+  h2 { font-size: 13pt; margin: 18pt 0 6pt; border-bottom: 1px solid #999; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 10pt; }
+  th, td { border: 1px solid #bbb; padding: 3pt 4pt; vertical-align: top; text-align: left; }
+  th { background: #eee; }
+  td.mono, code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.5pt; word-break: break-all; }
+  .banner { border: 2px solid #a33; padding: 6pt 8pt; margin: 6pt 0; background: #fdf3f3; }
+  .meta { color: #555; }
+  .quote { font-style: italic; }
+</style>
+</head>
+<body>
+<h1>{{ L.r_title }}: {{ product.name or "?" }} {{ product.version or "" }}</h1>
+<p class="meta">{{ L.r_generated }}: {{ generated }} · cra-kit {{ version }}</p>
+{% for b in banners %}
+<div class="banner"><strong>{{ b.heading }}</strong> {{ b.text | lines }}</div>
+{% endfor %}
+
+<h2>1. {{ L.r_inputs }}</h2>
+<table><tr><th>{{ L.r_input_kind }}</th><th>{{ L.r_file }}</th><th>SHA-256</th></tr>
+{% for f in files %}<tr><td>{{ f.kind }}</td><td>{{ f.name }}</td><td class="mono">{{ f.sha256 }}</td></tr>{% endfor %}
+{% for m in missing %}<tr><td>{{ m }}</td><td>{{ L.r_not_provided }}</td><td></td></tr>{% endfor %}
+</table>
+
+<h2>2. {{ L.r_summary }}</h2>
+{% if assessment %}
+<table><tr><th>{{ L.r_evidence_state }}</th><th>{{ L.r_count }}</th></tr>
+{% for key, label in states %}<tr><td>{{ label }}</td><td>{{ assessment.summary.evidence[key] }}</td></tr>{% endfor %}
+<tr><th>{{ L.r_gaps }}</th><th>{{ assessment.summary.gaps }}</th></tr></table>
+{% else %}<p>{{ L.r_no_assessment }}</p>{% endif %}
+<p>{% if components is not none %}{{ L.r_components_count }}: {{ components | length }}. {% endif %}{% if vulns %}{{ vulns_summary }}{% else %}{{ L.r_no_vulns }}{% endif %}</p>
+
+<h2>3. {{ L.r_statements }}</h2>
+<p>{{ L.r_statements_intro }}</p>
+{% if assessment %}
+<table><tr><th>ID</th><th>{{ L.r_source }}</th><th>{{ L.r_question }}</th><th>{{ L.r_answer }}</th><th>{{ L.r_note }}</th></tr>
+{% for s in assessment.statements %}<tr><td>{{ s.id }}</td><td>{{ s.refs }}</td><td>{{ s.text }}</td><td>{{ s.answer }}</td><td>{{ s.note | lines }}</td></tr>{% endfor %}
+</table>
+{% else %}<p>{{ L.r_no_assessment }}</p>{% endif %}
+
+<h2>4. {{ L.r_evidence }}</h2>
+<p>{{ L.r_evidence_intro }}</p>
+{% if assessment %}
+{% for group in assessment.evidence %}
+<h3>{{ group.title }}</h3>
+<table><tr><th>ID</th><th>{{ L.r_source }}</th><th>{{ L.r_requirement }}</th><th>{{ L.r_status }}</th><th>{{ L.r_evidence_refs }}</th><th>{{ L.r_justification_note }}</th></tr>
+{% for r in group.rows %}<tr><td>{{ r.id }}</td><td>{{ r.refs }}</td><td>{{ r.text }}</td><td>{{ r.state }}</td><td>{{ r.evidence | lines }}</td><td>{{ r.comment | lines }}</td></tr>{% endfor %}
+</table>
+{% endfor %}
+{% else %}<p>{{ L.r_no_assessment }}</p>{% endif %}
+
+<h2>5. {{ L.r_gaps }}</h2>
+<p>{{ L.r_gaps_intro }}</p>
+{% if assessment %}
+<table><tr><th>ID</th><th>{{ L.r_source }}</th><th>{{ L.r_requirement }}</th><th>{{ L.r_status }}</th></tr>
+{% for g in assessment.gaps %}<tr><td>{{ g.id }}</td><td>{{ g.refs }}</td><td>{{ g.text }}</td><td>{{ g.state }}</td></tr>{% endfor %}
+</table>
+{% else %}<p>{{ L.r_no_assessment }}</p>{% endif %}
+
+<h2>6. {{ L.r_components }}</h2>
+<p>{{ L.r_cited }}: {{ sbom_cite.refs }}. {{ L.r_components_intro }}</p>
+{% if components is not none %}
+<table><tr><th>{{ L.r_name }}</th><th>{{ L.r_version }}</th><th>PURL</th><th>CPE</th><th>{{ L.r_origin }}</th><th>{{ L.r_usage }}</th><th>{{ L.r_identity }}</th></tr>
+{% for c in components %}<tr><td>{{ c.name }}</td><td>{{ c.version or L.r_unknown }}</td><td class="mono">{{ c.purl or "–" }}</td><td class="mono">{{ c.cpe or "–" }}</td><td>{{ L.get("r_origin_" ~ (c.origin or "")|replace("-", "_"), c.origin or "–") }}</td><td>{{ L.get("r_usage_" ~ (c.usage or "")|replace("-", "_"), c.usage or "–") }}</td><td>{{ L.get("r_identity_" ~ (c.identity_source or "")|replace("-", "_"), c.identity_source or "–") }}</td></tr>{% endfor %}
+</table>
+{% else %}<p>{{ L.r_no_sbom }}</p>{% endif %}
+
+<h2>7. {{ L.r_vulns }}</h2>
+<p>{{ L.r_cited }}: {{ vulns_cite.refs }}. {{ L.r_vulns_intro }}</p>
+{% if vulns %}
+<table><tr><th>{{ L.r_name }}</th><th>{{ L.r_version }}</th><th>{{ L.r_status }}</th><th>{{ L.r_per_source }}</th><th>{{ L.r_reasons }}</th></tr>
+{% for c in vulns.components %}<tr><td>{{ c.name }}</td><td class="mono">{{ c.version }}</td><td>{{ c.status }}</td><td>{{ c.sources }}</td><td>{{ c.reasons }}</td></tr>{% endfor %}
+</table>
+<p>{{ L.r_records_in_appendix }}</p>
+{% else %}<p>{{ L.r_no_vulns }}</p>{% endif %}
+
+<h2>{{ L.r_appendix }} A. {{ L.r_records }}</h2>
+{% if vulns %}
+<table><tr><th>{{ L.r_component }}</th><th>ID</th><th>{{ L.r_published }}</th><th>CVSS</th><th>{{ L.r_listed_by }}</th><th>EUVD</th><th>KEV</th></tr>
+{% for r in vulns.records %}<tr><td>{{ r.component }}</td><td><a href="{{ r.url }}">{{ r.id }}</a></td><td>{{ r.published }}</td><td>{{ r.cvss }}</td><td>{{ r.sources }}</td><td>{{ r.euvd }}</td><td>{{ r.kev }}</td></tr>{% endfor %}
+</table>
+{% else %}<p>{{ L.r_no_vulns }}</p>{% endif %}
+
+<h2>{{ L.r_appendix }} B. {{ L.r_not_asked }}</h2>
+<p>{{ L.r_not_asked_intro }} {{ not_asked | join(", ") }}.</p>
+
+<h2>{{ L.r_appendix }} C. {{ L.r_official_texts }}</h2>
+<p>{{ L.r_official_texts_intro }}</p>
+<ul>{% for r, quote in quotes %}<li><strong>{{ r }}</strong>: <span class="quote">“{{ quote }}”</span></li>{% endfor %}</ul>
+
+<h2>{{ L.r_appendix }} D. {{ L.r_sources }}</h2>
+<p><strong>NVD.</strong> {{ nvd_notice }}</p>
+{% if vulns and vulns.osv_credits %}
+<p><strong>OSV.dev.</strong> {{ L.r_osv_intro }}</p>
+<table><tr><th>{{ L.r_prefix }}</th><th>{{ L.r_database }}</th><th>{{ L.r_licence }}</th></tr>
+{% for c in vulns.osv_credits %}<tr><td>{{ c.prefix }}</td><td>{{ c.database }}</td><td>{% if c.licence_url %}<a href="{{ c.licence_url }}">{{ c.licence }}</a>{% else %}{{ c.licence }}{% endif %}</td></tr>{% endfor %}
+</table>
+{% endif %}
+<p><strong>EUVD (ENISA).</strong> {{ L.r_euvd_credit }}</p>
+<p>{{ L.r_reference_docs }}</p>
+<table><tr><th>{{ L.r_document }}</th><th>{{ L.r_file }}</th><th>SHA-256</th></tr>
+{% for s in sources %}<tr><td>{{ s.title }}</td><td>{{ s.file }}</td><td class="mono">{{ s.sha256 }}</td></tr>{% endfor %}
+</table>
+</body>
+</html>

@@ -1,0 +1,161 @@
+# {{ L.r_title }}: {{ product.name or "?" }} {{ product.version or "" }}
+
+{{ L.r_generated }}: {{ generated }} · cra-kit {{ version }}
+
+{% for b in banners %}
+> **{{ b.heading }}** {{ b.text | cell }}
+>
+{% endfor %}
+
+## 1. {{ L.r_inputs }}
+
+| {{ L.r_input_kind }} | {{ L.r_file }} | SHA-256 |
+|---|---|---|
+{% for f in files %}
+| {{ f.kind }} | {{ f.name | cell }} | `{{ f.sha256 }}` |
+{% endfor %}
+{% for m in missing %}
+| {{ m }} | {{ L.r_not_provided }} | |
+{% endfor %}
+
+## 2. {{ L.r_summary }}
+
+{% if assessment %}
+| {{ L.r_evidence_state }} | {{ L.r_count }} |
+|---|---|
+{% for key, label in states %}
+| {{ label }} | {{ assessment.summary.evidence[key] }} |
+{% endfor %}
+| **{{ L.r_gaps }}** | **{{ assessment.summary.gaps }}** |
+{% else %}
+{{ L.r_no_assessment }}
+{% endif %}
+
+{% if components is not none %}{{ L.r_components_count }}: {{ components | length }}. {% endif %}
+{% if vulns %}{{ vulns_summary }}{% else %}{{ L.r_no_vulns }}{% endif %}
+
+
+## 3. {{ L.r_statements }}
+
+{{ L.r_statements_intro }}
+
+{% if assessment %}
+| ID | {{ L.r_source }} | {{ L.r_question }} | {{ L.r_answer }} | {{ L.r_note }} |
+|---|---|---|---|---|
+{% for s in assessment.statements %}
+| {{ s.id }} | {{ s.refs | cell }} | {{ s.text | cell }} | {{ s.answer | cell }} | {{ s.note | cell }} |
+{% endfor %}
+{% else %}
+{{ L.r_no_assessment }}
+{% endif %}
+
+## 4. {{ L.r_evidence }}
+
+{{ L.r_evidence_intro }}
+
+{% if assessment %}
+{% for group in assessment.evidence %}
+### {{ group.title }}
+
+| ID | {{ L.r_source }} | {{ L.r_requirement }} | {{ L.r_status }} | {{ L.r_evidence_refs }} | {{ L.r_justification_note }} |
+|---|---|---|---|---|---|
+{% for r in group.rows %}
+| {{ r.id }} | {{ r.refs | cell }} | {{ r.text | cell }} | {{ r.state }} | {{ r.evidence | cell }} | {{ r.comment | cell }} |
+{% endfor %}
+
+{% endfor %}
+{% else %}
+{{ L.r_no_assessment }}
+{% endif %}
+
+## 5. {{ L.r_gaps }}
+
+{{ L.r_gaps_intro }}
+
+{% if assessment %}
+| ID | {{ L.r_source }} | {{ L.r_requirement }} | {{ L.r_status }} |
+|---|---|---|---|
+{% for g in assessment.gaps %}
+| {{ g.id }} | {{ g.refs | cell }} | {{ g.text | cell }} | {{ g.state }} |
+{% endfor %}
+{% else %}
+{{ L.r_no_assessment }}
+{% endif %}
+
+## 6. {{ L.r_components }}
+
+{{ L.r_cited }}: {{ sbom_cite.refs }}. {{ L.r_components_intro }}
+
+{% if components is not none %}
+| {{ L.r_name }} | {{ L.r_version }} | PURL | CPE | {{ L.r_origin }} | {{ L.r_usage }} | {{ L.r_identity }} |
+|---|---|---|---|---|---|---|
+{% for c in components %}
+| {{ c.name | cell }} | {{ (c.version or L.r_unknown) | cell }} | {{ (c.purl or "–") | cell }} | {{ (c.cpe or "–") | cell }} | {{ L.get("r_origin_" ~ (c.origin or "")|replace("-", "_"), c.origin or "–") }} | {{ L.get("r_usage_" ~ (c.usage or "")|replace("-", "_"), c.usage or "–") }} | {{ L.get("r_identity_" ~ (c.identity_source or "")|replace("-", "_"), c.identity_source or "–") }} |
+{% endfor %}
+{% else %}
+{{ L.r_no_sbom }}
+{% endif %}
+
+## 7. {{ L.r_vulns }}
+
+{{ L.r_cited }}: {{ vulns_cite.refs }}. {{ L.r_vulns_intro }}
+
+{% if vulns %}
+| {{ L.r_name }} | {{ L.r_version }} | {{ L.r_status }} | {{ L.r_per_source }} | {{ L.r_reasons }} |
+|---|---|---|---|---|
+{% for c in vulns.components %}
+| {{ c.name | cell }} | {{ c.version | cell }} | {{ c.status | cell }} | {{ c.sources }} | {{ c.reasons | cell }} |
+{% endfor %}
+
+{{ L.r_records_in_appendix }}
+{% else %}
+{{ L.r_no_vulns }}
+{% endif %}
+
+## {{ L.r_appendix }} A. {{ L.r_records }}
+
+{% if vulns %}
+| {{ L.r_component }} | ID | {{ L.r_published }} | CVSS | {{ L.r_listed_by }} | EUVD | KEV |
+|---|---|---|---|---|---|---|
+{% for r in vulns.records %}
+| {{ r.component | cell }} | [{{ r.id }}]({{ r.url }}) | {{ r.published }} | {{ r.cvss | cell }} | {{ r.sources }} | {{ r.euvd }} | {{ r.kev }} |
+{% endfor %}
+{% else %}
+{{ L.r_no_vulns }}
+{% endif %}
+
+## {{ L.r_appendix }} B. {{ L.r_not_asked }}
+
+{{ L.r_not_asked_intro }} {{ not_asked | join(", ") }}.
+
+## {{ L.r_appendix }} C. {{ L.r_official_texts }}
+
+{{ L.r_official_texts_intro }}
+
+{% for r, quote in quotes %}
+- **{{ r }}**: “{{ quote }}”
+{% endfor %}
+
+## {{ L.r_appendix }} D. {{ L.r_sources }}
+
+**NVD.** {{ nvd_notice }}
+
+{% if vulns and vulns.osv_credits %}
+**OSV.dev.** {{ L.r_osv_intro }}
+
+| {{ L.r_prefix }} | {{ L.r_database }} | {{ L.r_licence }} |
+|---|---|---|
+{% for c in vulns.osv_credits %}
+| {{ c.prefix }} | {{ c.database }} | {% if c.licence_url %}[{{ c.licence }}]({{ c.licence_url }}){% else %}{{ c.licence }}{% endif %} |
+{% endfor %}
+{% endif %}
+
+**EUVD (ENISA).** {{ L.r_euvd_credit }}
+
+{{ L.r_reference_docs }}
+
+| {{ L.r_document }} | {{ L.r_file }} | SHA-256 |
+|---|---|---|
+{% for s in sources %}
+| {{ s.title }} | {{ s.file }} | `{{ s.sha256 }}` |
+{% endfor %}

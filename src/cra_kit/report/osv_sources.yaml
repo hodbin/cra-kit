@@ -1,0 +1,34 @@
+# OSV id prefix -> home database (OSV schema, defined database prefixes) and
+# licence (osv.dev docs/data.md). Evidence: tests/data/osv-attribution/.
+CVE:
+  database: "NVD and CVEListV5 CVEs for open source software, converted by OSV.dev"
+  licence: "CC-BY 4.0"
+  licence_url: "https://github.com/google/osv.dev/blob/master/vulnfeeds/DATA_LICENSE.md"
+GHSA:
+  database: "GitHub Advisory Database"
+  licence: "CC-BY 4.0"
+  licence_url: "https://github.com/github/advisory-database/blob/main/LICENSE.md"
+PYSEC:
+  database: "PyPI Advisory Database"
+  licence: "CC-BY 4.0"
+  licence_url: "https://github.com/pypa/advisory-database/blob/main/LICENSE"
+GO:
+  database: "Go Vulnerability Database"
+  licence: "CC-BY 4.0"
+  licence_url: "https://github.com/golang/vulndb#license"
+RUSTSEC:
+  database: "Rust Advisory Database"
+  licence: "CC0 1.0"
+  licence_url: "https://github.com/rustsec/advisory-db/blob/main/LICENSE.txt"
+OSV:
+  database: "OSS-Fuzz (advisories allocated by OSV.dev)"
+  licence: "CC-BY 4.0"
+  licence_url: "https://github.com/google/oss-fuzz-vulns/blob/main/LICENSE"
+GSD:
+  database: "Global Security Database"
+  licence: "CC0 1.0"
+  licence_url: "https://github.com/cloudsecurityalliance/gsd-database/blob/main/LICENSE"
+CURL:
+  database: "Curl"
+  licence: "MIT"
+  licence_url: "https://github.com/curl/curl-www/blob/master/LICENSE"

@@ -157,3 +157,49 @@ def assess(
         )
     )
     typer.echo(report["notice"][current_language()])
+
+
+@app.command(help=t("report_help"))
+def report(
+    sbom: Annotated[Path | None, typer.Option("--sbom", exists=True, dir_okay=False)] = None,
+    vulns: Annotated[Path | None, typer.Option("--vulns", exists=True, dir_okay=False)] = None,
+    assessment: Annotated[
+        Path | None, typer.Option("--assessment", exists=True, dir_okay=False)
+    ] = None,
+    output_dir: Annotated[Path, typer.Option("--output-dir", "-o")] = Path("."),
+    pdf: Annotated[bool, typer.Option("--pdf")] = False,
+) -> None:
+    from cra_kit.report import render
+    from cra_kit.report.inputs import load_inputs, product_of
+
+    if pdf:
+        try:
+            import weasyprint  # noqa: F401
+        except ImportError as exc:
+            typer.echo(t("error_pdf_missing"), err=True)
+            raise typer.Exit(code=1) from exc
+    try:
+        inputs = load_inputs(sbom, vulns, assessment)
+    except CraKitError as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    for key, params in inputs.warnings:
+        typer.echo(t(key, **params), err=True)
+    product = product_of(inputs)
+    stem = "-".join(x for x in (product.get("name"), product.get("version")) if x) or "cra-kit"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for lang in render.LANGS:
+        ctx = render.build_context(inputs, lang)
+        md = output_dir / f"{stem}-report.{lang}.md"
+        md.write_text(render.render_markdown(ctx), encoding="utf-8")
+        html_text = render.render_html(ctx)
+        html = output_dir / f"{stem}-report.{lang}.html"
+        html.write_text(html_text, encoding="utf-8")
+        written += [md, html]
+        if pdf:
+            pdf_path = output_dir / f"{stem}-report.{lang}.pdf"
+            render.render_pdf(html_text, pdf_path)
+            written.append(pdf_path)
+    typer.echo(t("report_written", files=", ".join(p.name for p in written)))
+    typer.echo(t("r_notice_heading") + " " + t("r_notice_legal"))
