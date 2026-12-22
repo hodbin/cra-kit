@@ -250,9 +250,13 @@ sections:
             ref: "Art. 13(8)"
             element: "013.008"
             quote: "the support period shall be at least five years"
+          - source: cra
+            ref: "Art. 13(8)"
+            element: "013.008"
+            quote: "Where the product with digital elements is expected to be in use for less than five years, the support period shall correspond to the expected use time"
         text:
-          en: "Has the support period been determined, and is the information taken into account to determine it documented?"
-          tr: "Destek süresi belirlendi mi ve belirlenirken dikkate alınan bilgiler belgelendi mi?"
+          en: "Has the support period been determined (at least five years, or the expected time in use where that is shorter), and is the information taken into account to determine it documented?"
+          tr: "Destek süresi belirlendi mi (en az beş yıl; ürünün beklenen kullanım süresi daha kısaysa o süre kadar) ve belirlenirken dikkate alınan bilgiler belgelendi mi?"
       - id: B6
         type: evidence
         approved: false
@@ -453,8 +457,8 @@ sections:
           - id: 2b
             cite: [{source: cra, ref: "Annex I, Part I(2)(b)", element: anx_I, quote: "be made available on the market with a secure by default configuration"}]
             text:
-              en: "Secure-by-default configuration, including the possibility to reset the product to its original state."
-              tr: "Varsayılan olarak güvenli yapılandırma; ürünü özgün durumuna sıfırlama olanağı dahil."
+              en: "Secure-by-default configuration (unless otherwise agreed with a business user for a tailor-made product), including the possibility to reset the product to its original state."
+              tr: "Varsayılan olarak güvenli yapılandırma (ısmarlama bir ürün için ticari kullanıcıyla aksi kararlaştırılmadıkça); ürünü özgün durumuna sıfırlama olanağı dahil."
           - id: 2c
             cite: [{source: cra, ref: "Annex I, Part I(2)(c)", element: anx_I, quote: "ensure that vulnerabilities can be addressed through security updates"}]
             text:
@@ -610,8 +614,8 @@ sections:
             element: anx_I
             quote: "they are disseminated without delay and, unless otherwise agreed between a manufacturer and a business user in relation to a tailor-made product with digital elements, free of charge"
         text:
-          en: "Are available security updates disseminated without delay and free of charge, with advisory messages telling users what to do?"
-          tr: "Mevcut güvenlik güncellemeleri gecikmeden ve ücretsiz olarak, kullanıcılara ne yapmaları gerektiğini anlatan bilgilendirme mesajlarıyla dağıtılıyor mu?"
+          en: "Are available security updates disseminated without delay and free of charge (unless otherwise agreed with a business user for a tailor-made product), with advisory messages telling users what to do?"
+          tr: "Mevcut güvenlik güncellemeleri gecikmeden ve ücretsiz olarak (ısmarlama bir ürün için ticari kullanıcıyla aksi kararlaştırılmadıkça), kullanıcılara ne yapmaları gerektiğini anlatan bilgilendirme mesajlarıyla dağıtılıyor mu?"
 
   - id: E
     title:
@@ -866,8 +870,8 @@ sections:
             element: "030.001"
             quote: "The CE marking shall be affixed visibly, legibly and indelibly to the product with digital elements"
         text:
-          en: "Is the CE marking affixed visibly, legibly and indelibly to the product (or, where that is not possible, to the packaging and the EU declaration of conformity)?"
-          tr: "CE işareti ürüne görünür, okunaklı ve silinmez biçimde iliştirildi mi (bu mümkün değilse ambalaja ve AB uygunluk beyanına)?"
+          en: "Is the CE marking affixed visibly, legibly and indelibly to the product (where that is not possible or not warranted, to the packaging and the EU declaration of conformity; for software products, to the EU declaration of conformity or on the website accompanying the software)?"
+          tr: "CE işareti ürüne görünür, okunaklı ve silinmez biçimde iliştirildi mi (bu mümkün ya da ürünün niteliği gereği uygun değilse ambalaja ve AB uygunluk beyanına; yazılım ürünlerinde AB uygunluk beyanına ya da yazılıma eşlik eden internet sitesine)?"
       - id: G5
         type: evidence
         approved: false
@@ -877,8 +881,8 @@ sections:
             element: "013.013"
             quote: "keep the technical documentation and the EU declaration of conformity at the disposal of the market surveillance authorities for at least 10 years"
         text:
-          en: "Are the technical documentation and the EU declaration of conformity kept available to market surveillance authorities for at least 10 years, or for the support period if longer?"
-          tr: "Teknik dosya ve AB uygunluk beyanı piyasa gözetim otoritelerinin kullanımı için en az 10 yıl, ya da daha uzunsa destek süresi boyunca saklanıyor mu?"
+          en: "Are the technical documentation and the EU declaration of conformity kept available to market surveillance authorities for at least 10 years after the product is placed on the market, or for the support period if that is longer?"
+          tr: "Teknik dosya ve AB uygunluk beyanı piyasa gözetim otoritelerinin kullanımı için, ürünün piyasaya arz edilmesinden sonra en az 10 yıl ya da daha uzunsa destek süresi boyunca saklanıyor mu?"
       - id: G6
         type: evidence
         approved: false
@@ -901,3 +905,14 @@ sections:
         text:
           en: "Can the software bill of materials be provided when a market surveillance authority requests it for a Union-wide dependency assessment?"
           tr: "Bir piyasa gözetim otoritesi Birlik çapında bir bağımlılık değerlendirmesi için talep ettiğinde yazılım malzeme listesi (SBOM) sunulabiliyor mu?"
+      - id: G8
+        type: evidence
+        approved: false
+        cite:
+          - source: cra
+            ref: "Art. 31(2)"
+            element: "031.002"
+            quote: "shall be continuously updated, where appropriate, at least during the support period"
+        text:
+          en: "Is the technical documentation drawn up before the product is placed on the market and kept updated, where appropriate, at least during the support period?"
+          tr: "Teknik dosya ürün piyasaya arz edilmeden önce hazırlanıyor ve uygun olduğunda en azından destek süresi boyunca güncel tutuluyor mu?"
