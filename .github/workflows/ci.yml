@@ -38,12 +38,16 @@ jobs:
       - run: pip install -e '.[pdf]'
       - run: sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Validator rejects known-invalid documents
+        # A non-zero exit alone is not enough: it must be the validator's own
+        # verdict, not a failure to start it.
         run: |
           for doc in tests/validator/*.spdx.json; do
-            if tools/validate-spdx.sh "$doc"; then
-              echo "::error::validator accepted invalid document $doc"
-              exit 1
+            if out=$(tools/validate-spdx.sh "$doc" 2>&1); then
+              echo "::error::validator accepted invalid document $doc"; exit 1
             fi
+            echo "$out"
+            grep -qE "This SPDX Document is not valid|Analysis exception processing SPDX file" <<<"$out" \
+              || { echo "::error::validator did not run on $doc"; exit 1; }
           done
       - name: Generate SBOMs from fixtures
         env:

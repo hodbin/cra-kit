@@ -14,7 +14,7 @@ mkdir -p "$dir"
 if [ ! -f "$jar" ]; then
   curl -sSfL --retry 4 -o "$zip" \
     "https://github.com/spdx/tools-java/releases/download/v$version/tools-java-$version.zip"
-  echo "$sha256  $zip" | sha256sum -c -
+  echo "$sha256  $zip" | sha256sum -c - >&2
   unzip -o -q "$zip" "tools-java-$version-jar-with-dependencies.jar" -d "$dir"
 fi
 echo "$jar"
