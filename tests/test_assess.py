@@ -144,6 +144,7 @@ def test_interactive_resumes_and_saves(tmp_path, monkeypatch):
     monkeypatch.setenv("CRA_KIT_LANG", "tr")
     q = load_questionnaire()
     data = engine.empty_answers(q)
+    data["product"] = {"name": "sample-sensor", "version": "1.0.0"}
     data["answers"] = complete_answers(q)
     del data["answers"]["B7"]
     del data["answers"]["F1"]["items"]["3"]
@@ -186,3 +187,16 @@ def test_changed_questionnaire_is_reported(tmp_path):
     assert "questionnaire has changed" in result.output
     report = json.loads((tmp_path / "a").read_text())
     assert report["answers_given_for"]["questionnaire_changed_since"] is True
+
+
+def test_interactive_asks_for_the_product_when_missing(tmp_path, monkeypatch):
+    q = load_questionnaire()
+    data = engine.empty_answers(q)
+    data["answers"] = complete_answers(q)
+    path = tmp_path / "answers.yaml"
+    engine.save_answers(path, data)
+    result = CliRunner().invoke(
+        app, ["assess", "-i", "--answers", str(path)], input="sample-sensor\n1.0.0\n"
+    )
+    assert result.exit_code == 0, result.output
+    assert engine.load_answers(path)["product"] == {"name": "sample-sensor", "version": "1.0.0"}

@@ -77,6 +77,14 @@ def _ask_choice(question: Question, lang: str) -> list[str] | str:
 
 
 def run(q: Questionnaire, data: dict, save: Callable[[dict], None], lang: str) -> None:
+    product = data.get("product") or {}
+    if not product.get("name"):
+        # The report checks that SBOM, lookup and assessment describe one product.
+        data["product"] = {
+            "name": typer.prompt(t("prompt_product_name")).strip(),
+            "version": typer.prompt(t("prompt_product_version")).strip(),
+        }
+        save(data)
     answers = data.setdefault("answers", {})
     for section in q.sections:
         pending = [x for x in section.questions if not _complete(x, answers.get(x.id))]

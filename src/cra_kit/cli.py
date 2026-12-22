@@ -96,6 +96,8 @@ def vulns(
         line = f"{comp['name']} {comp['version'] or '?'}: {label} [{counts}]"
         typer.echo(line + (f" ({reasons})" if reasons else ""))
     typer.echo(t("vulns_written", path=out, **report["summary"]))
+    kev = report["summary"]["kev_listed"]
+    typer.echo(t("vulns_kev_count", count=kev) if kev is not None else t("vulns_kev_not_checked"))
     if "nvd" in sources:
         typer.echo(nvd.NOTICE)
 

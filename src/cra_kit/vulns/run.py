@@ -8,7 +8,7 @@ from pathlib import Path
 
 from cra_kit.vulns import euvd, nvd, osv
 from cra_kit.vulns.fetch import Fetcher
-from cra_kit.vulns.model import ComponentResult, ComponentStatus, Finding
+from cra_kit.vulns.model import ComponentResult, ComponentStatus, Finding, SourceStatus
 from cra_kit.vulns.sbom_input import read_sbom
 
 SOURCES = ("nvd", "osv", "euvd")
@@ -77,7 +77,12 @@ def run(sbom: Path, fetcher: Fetcher, sources: tuple[str, ...] = SOURCES) -> dic
             "components": len(components),
             **{str(s): statuses.count(s) for s in ComponentStatus},
             "unique_records": len(unique),
-            "kev_listed": len({_key(f) for c in components for f in c.findings if f.kev}),
+            # None, not 0, when the KEV dump was not read: a zero would look like "none listed".
+            "kev_listed": (
+                len({_key(f) for c in components for f in c.findings if f.kev})
+                if euvd_result is not None and euvd_result.status == SourceStatus.OK
+                else None
+            ),
         },
         "components": [c.to_dict() for c in components],
     }

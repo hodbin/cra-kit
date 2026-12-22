@@ -189,3 +189,63 @@ def test_cli_writes_both_languages(triple, tmp_path):
         for lang in ("en", "tr")
         for ext in ("html", "md")
     ]
+
+
+@pytest.mark.parametrize("variant", ["euvd-not-requested", "euvd-not-cached"])
+def test_kev_is_not_checked_rather_than_no_when_euvd_did_not_run(triple, tmp_path, variant):
+    sbom, _, assessment = triple()
+    vulns = tmp_path / "partial.vulns.json"
+    if variant == "euvd-not-requested":
+        cli(
+            "vulns",
+            sbom,
+            "--offline",
+            "--cache-dir",
+            CACHE,
+            "--source",
+            "nvd",
+            "--source",
+            "osv",
+            "-o",
+            vulns,
+        )
+    else:
+        cache = tmp_path / "cache-without-euvd"
+        cache.mkdir()
+        for p in CACHE.glob("*.json"):
+            if "euvdservices" not in p.read_text():
+                (cache / p.name).write_text(p.read_text())
+        cli("vulns", sbom, "--offline", "--cache-dir", cache, "-o", vulns)
+    assert json.loads(vulns.read_text())["summary"]["kev_listed"] is None
+    r = reports(sbom, vulns, assessment)
+    row = next(line for line in r["en"]["md"].splitlines() if "[CVE-2025-66442]" in line)
+    assert row.endswith("| not checked | not checked |")
+    assert "in KEV lists" not in r["en"]["md"]
+    assert "KEV listing was not checked" in section(r["en"]["md"], 7)
+    assert "kontrol edilmedi" in r["tr"]["md"]
+
+
+def test_assessment_without_product_cannot_be_matched_and_says_so(triple, tmp_path):
+    data = yaml.safe_load(ANSWERS.read_text())
+    data["product"] = {"name": None, "version": None}
+    answers = tmp_path / "anonymous.yaml"
+    answers.write_text(yaml.safe_dump(data, allow_unicode=True))
+    r = reports(*triple(answers=answers))
+    assert "The assessment names no product" in r["en"]["md"]
+    assert "Değerlendirme bir ürün adı içermiyor" in r["tr"]["md"]
+
+
+def test_questionnaire_changed_after_the_assessment_is_flagged(triple):
+    sbom, vulns, assessment = triple()
+    data = json.loads(assessment.read_text())
+    data["questionnaire"]["sha256"] = "0" * 64
+    data["questionnaire"]["version"] = "0.1-draft"
+    assessment.write_text(json.dumps(data))
+    md = reports(sbom, vulns, assessment)["en"]["md"]
+    assert "answered with questionnaire version 0.1-draft" in md
+
+
+def test_appendix_a_names_its_provision(triple):
+    md = reports(*triple())["en"]["md"]
+    appendix = md.split("## Appendix A.")[1].split("\n## ")[0]
+    assert "Annex I, Part I(2)(a)" in appendix

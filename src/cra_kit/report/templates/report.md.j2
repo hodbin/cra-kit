@@ -108,11 +108,17 @@
 {% endfor %}
 
 {{ L.r_records_in_appendix }}
+{% if euvd_note %}
+
+{{ euvd_note }}
+{% endif %}
 {% else %}
 {{ L.r_no_vulns }}
 {% endif %}
 
 ## {{ L.r_appendix }} A. {{ L.r_records }}
+
+{{ L.r_cited }}: {{ vulns_cite.refs }}. {{ L.r_records_intro }}
 
 {% if vulns %}
 | {{ L.r_component }} | ID | {{ L.r_published }} | CVSS | {{ L.r_listed_by }} | EUVD | KEV |

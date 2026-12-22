@@ -89,7 +89,20 @@ def load_inputs(sbom: Path | None, vulns: Path | None, assessment: Path | None) 
     if len(set(named.values())) > 1:
         detail = "; ".join(f"{k}: {n} {v}" for k, (n, v) in sorted(named.items()))
         inputs.warnings.append(("warn_report_product_mismatch", {"detail": detail}))
+    if inputs.assessment and not (inputs.assessment.data.get("product") or {}).get("name"):
+        inputs.warnings.append(("warn_report_assessment_no_product", {}))
     if inputs.assessment:
+        from cra_kit.assess.questionnaire import load_questionnaire
+
+        current = load_questionnaire()
+        used = inputs.assessment.data.get("questionnaire", {})
+        if used.get("sha256") != current.sha256:
+            inputs.warnings.append(
+                (
+                    "warn_report_questionnaire_changed",
+                    {"then": used.get("version"), "now": current.version},
+                )
+            )
         given = inputs.assessment.data.get("answers_given_for") or {}
         if given.get("questionnaire_changed_since"):
             inputs.warnings.append(

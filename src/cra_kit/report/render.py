@@ -154,9 +154,18 @@ def _answer_rows(q: Questionnaire, assessment: dict, lang: str) -> tuple[list, l
     return statements, list(evidence.values()), gaps
 
 
+def euvd_status(vulns: dict) -> str | None:
+    """None when the EUVD dumps were read; otherwise why not."""
+    result = vulns.get("sources", {}).get("euvd", {}).get("result")
+    if result is None:
+        return "not-requested"
+    return None if result.get("status") == "ok" else result.get("status")
+
+
 def _vuln_rows(vulns: dict, lang: str) -> tuple[list, list, list]:
     """(per-component rows, record rows, OSV attributions)."""
     components, records, credits = [], [], {}
+    unchecked = t("r_not_checked", lang=lang) if euvd_status(vulns) else None
     for c in vulns.get("components", []):
         reasons = "; ".join(
             t("reason_" + r.replace(":", "_").replace("-", "_"), lang=lang) for r in c["reasons"]
@@ -191,8 +200,9 @@ def _vuln_rows(vulns: dict, lang: str) -> tuple[list, list, list]:
                     "published": (f.get("published") or "")[:10],
                     "cvss": _cvss_label(f.get("cvss", [])),
                     "sources": ", ".join(s.upper() for s in f.get("sources", [])),
-                    "euvd": f.get("euvd_id") or "–",
-                    "kev": ", ".join(kev["sources"]) if kev else t("r_no", lang=lang),
+                    "euvd": unchecked or f.get("euvd_id") or "–",
+                    "kev": unchecked
+                    or (", ".join(kev["sources"]) if kev else t("r_no", lang=lang)),
                     "url": (f.get("urls") or [""])[0],
                 }
             )
@@ -304,9 +314,20 @@ def build_context(inputs: Inputs, lang: str) -> dict:
         (k, _state(k, lang))
         for k in ("documented", "partial", "none", "not_applicable", "unknown", "unanswered")
     ]
-    ctx["vulns_summary"] = (
-        t("r_vulns_summary", lang=lang, **inputs.vulns.data["summary"]) if inputs.vulns else ""
-    )
+    ctx["vulns_summary"] = ""
+    ctx["euvd_note"] = ""
+    if inputs.vulns:
+        summary = inputs.vulns.data["summary"]
+        kev = (
+            t("r_kev_count", lang=lang, count=summary["kev_listed"])
+            if summary.get("kev_listed") is not None
+            else t("r_kev_not_checked", lang=lang)
+        )
+        ctx["vulns_summary"] = t("r_vulns_summary", lang=lang, **summary) + " " + kev
+        reason = euvd_status(inputs.vulns.data)
+        if reason:
+            why = t("r_euvd_reason_" + reason.replace("-", "_"), lang=lang)
+            ctx["euvd_note"] = t("r_euvd_not_checked_note", lang=lang, reason=why)
     return ctx
 
 
