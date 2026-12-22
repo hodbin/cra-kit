@@ -60,6 +60,8 @@ def read_reply(reply_dir: Path) -> BuildEvidence | None:
     unattributed: set[str] = set()
     for tid in sorted(reachable):
         for source in targets[tid].get("sources", []):
+            if source.get("isGenerated"):
+                continue  # object files of OBJECT libraries, generated code: not third-party
             path = PurePosixPath(source["path"])
             absolute = path if path.is_absolute() else source_root / path
             if build_root == absolute or build_root in absolute.parents:

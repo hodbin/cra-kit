@@ -42,3 +42,20 @@ def test_generic_purl():
 @pytest.mark.parametrize("value", ["lwip", "pkg:", "pkg:generic", "pkg:generic/a b@1", "cpe:2.3:a"])
 def test_invalid_purls(value):
     assert not is_valid_purl(value)
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "git@github.com:FreeRTOS/FreeRTOS-Kernel.git",
+        "ssh://git@github.com/FreeRTOS/FreeRTOS-Kernel.git",
+        "git://github.com/FreeRTOS/FreeRTOS-Kernel",
+    ],
+)
+def test_git_purl_understands_ssh_and_git_urls(url):
+    assert git_purl(url, "V11.1.0") == "pkg:github/freertos/freertos-kernel@V11.1.0"
+
+
+def test_generic_git_purl_never_carries_credentials():
+    purl = git_purl("https://user:secret@git.example.com/team/lib.git", "v1")
+    assert "secret" not in purl and "user" not in purl

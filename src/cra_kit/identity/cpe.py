@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from cra_kit.model import Component, IdentitySource
 
 _COMMIT = re.compile(r"^[0-9a-f]{40}$")
+# A release version usable as a CPE version component; "2.2.0 (patched)" is not.
+_CPE_VERSION = re.compile(r"^[A-Za-z0-9._+~-]+$")
 
 
 def _strip_v(version: str) -> str:
@@ -46,6 +48,8 @@ def table_cpe(component: Component) -> str | None:
     entry = CPE_TABLE.get(component.name.casefold())
     version = component.version
     if entry is None or not version or _COMMIT.match(version):
+        return None
+    if not _CPE_VERSION.match(version):
         return None
     return entry.name(version)
 

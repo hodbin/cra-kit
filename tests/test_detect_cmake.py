@@ -97,3 +97,45 @@ def test_built_files_nobody_claims_are_reported(tmp_path):
     text = "\n".join(project.warnings)
     assert "/opt/sdk/vendor-x/src" in text
     assert "_deps/kernel-src" in text
+
+
+def test_generated_object_files_are_not_reported_as_unattributed(tmp_path):
+    """CMake lists the object files of OBJECT libraries as generated sources of
+    the consuming target (seen with the real FreeRTOS-Kernel V11.1.0 build)."""
+    import json
+
+    root = copy_fixture(tmp_path)
+    reply = root / "build" / ".cmake" / "api" / "v1" / "reply"
+    firmware = next(reply.glob("target-firmware-*.json"))
+    data = json.loads(firmware.read_text())
+    data["sources"].append(
+        {
+            "path": "/work/build/CMakeFiles/port.dir/port.c.o",
+            "isGenerated": True,
+            "sourceGroupIndex": 0,
+        }
+    )
+    firmware.write_text(json.dumps(data))
+    assert detect_project(root).warnings == []
+
+
+def test_credentials_in_a_submodule_url_never_reach_the_sbom(tmp_path):
+    """A token embedded in .gitmodules must not be copied into a document
+    that is handed to customers and authorities."""
+    from typer.testing import CliRunner
+
+    from cra_kit.cli import app
+
+    root = copy_fixture(tmp_path)
+    gitmodules = root / ".gitmodules"
+    gitmodules.write_text(
+        gitmodules.read_text().replace(
+            "https://github.com/", "https://oauth2:glpat-SECRETTOKEN@git.example.com/"
+        )
+    )
+    out = tmp_path / "o.spdx.json"
+    result = CliRunner().invoke(app, ["sbom", str(root), "-o", str(out)])
+    assert result.exit_code == 0, result.output
+    text = out.read_text()
+    assert "SECRETTOKEN" not in text and "oauth2" not in text
+    assert "git.example.com/FreeRTOS/FreeRTOS-Kernel" in text

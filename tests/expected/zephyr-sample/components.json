@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-written for Zephyr v3.7.2 (LTS3). Build output present: littlefs is in the manifest but none of its files were built, so it is not listed. Version and download location come from the '-sources' packages of zephyr.spdx; PURL/CPE from modules-deps.spdx (each module's zephyr/module.yml) where present. mbedtls therefore shows the pinned commit next to the upstream identity v3.6.5 that module.yml declares. Zephyr 3.7 writes its own PURL with the invalid type 'github.com'; cra-kit corrects the type to 'github'. CPEs of FreeRTOS-Kernel, lwIP and cJSON come from the reviewed table in identity/cpe.py (FreeRTOS: leading 'V' dropped, as in the NVD dictionary).",
+  "_comment": "Hand-written for Zephyr v3.7.2 (LTS3). Build output present: littlefs is in the manifest but none of its files were built, so it is not listed. Version and download location come from the '-sources' packages of zephyr.spdx; PURL/CPE from modules-deps.spdx (each module's zephyr/module.yml) where present. mbedtls therefore shows the pinned commit next to the upstream identity v3.6.5 that module.yml declares. Zephyr 3.7 writes its own PURL with the invalid type 'github.com'; cra-kit corrects the type to 'github'. CPEs of FreeRTOS-Kernel, lwIP and cJSON come from the reviewed table in identity/cpe.py (FreeRTOS: leading 'V' dropped, as in the NVD dictionary). Zephyr's own PURL is derived by west from the git remote, not declared in a module.yml, so its identity source is 'derived' (a private fork must not be sent to OSV); mbed TLS's PURL names another repository than its download location and is therefore a module.yml declaration ('west-spdx').",
   "product": {
     "name": "sample-sensor",
     "version": "1.0.0",
@@ -40,7 +40,7 @@
       "cpe": "cpe:2.3:o:zephyrproject:zephyr:3.7.2:-:*:*:*:*:*:*",
       "origin": "west-spdx",
       "usage": "built",
-      "identity_source": "west-spdx"
+      "identity_source": "derived"
     }
   ]
 }

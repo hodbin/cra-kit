@@ -44,10 +44,15 @@ def read_gitmodules(project_dir: Path) -> list[Submodule]:
     ]
 
 
+# cra-kit may be run on a tree received from someone else: repository-local
+# configuration must not be able to start programs (fsmonitor, hooks).
+_SAFE = ("-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null")
+
+
 def _git(cwd: Path, *args: str) -> str | None:
     try:
         result = subprocess.run(
-            ["git", *args], cwd=cwd, capture_output=True, text=True, timeout=30, check=False
+            ["git", *_SAFE, *args], cwd=cwd, capture_output=True, text=True, timeout=30, check=False
         )
     except (OSError, subprocess.TimeoutExpired):
         return None

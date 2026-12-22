@@ -150,3 +150,28 @@ def test_zephyr_without_analyzed_includes_warns(tmp_path):
     no_headers = HEADER_ONLY_SOURCES.replace("core_cm4.h", "core_cm4.c")
     project = zephyr_project(tmp_path, no_headers)
     assert any("--analyze-includes" in w for w in project.warnings)
+
+
+def test_zephyr_app_without_west_yml_is_still_a_zephyr_project(tmp_path):
+    """Workspace and freestanding applications have no west.yml of their own.
+    Treating them as plain CMake silently dropped Zephyr and every module."""
+    dst = tmp_path / "app"
+    shutil.copytree(FIXTURES / "zephyr-sample", dst)
+    (dst / "west.yml").unlink()
+    (dst / "west-resolved.yml").unlink()
+    project = detect_project(dst)
+    assert project.project_type == "zephyr"
+    assert project.to_dict() == load_expected("zephyr-sample")
+
+
+def test_zephyr_app_without_build_or_manifest_says_what_is_missing(tmp_path):
+    import pytest
+
+    from cra_kit.errors import CraKitError
+
+    dst = tmp_path / "app"
+    shutil.copytree(FIXTURES / "zephyr-sample", dst, ignore=shutil.ignore_patterns("build"))
+    (dst / "west.yml").unlink()
+    (dst / "west-resolved.yml").unlink()
+    with pytest.raises(CraKitError, match="west manifest --resolve"):
+        detect_project(dst)

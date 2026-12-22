@@ -11,6 +11,7 @@ URL and revision.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path, PurePosixPath
 
 import yaml
@@ -21,7 +22,7 @@ from cra_kit.detect.manifest import load_components
 from cra_kit.detect.merge import merge
 from cra_kit.errors import CraKitError
 from cra_kit.i18n import t
-from cra_kit.identity.purl import git_purl
+from cra_kit.identity.purl import git_purl, normalize_git_url
 from cra_kit.model import Component, IdentitySource, Origin, Project, Usage
 
 RESOLVED_MANIFEST = "west-resolved.yml"
@@ -31,8 +32,20 @@ class ZephyrError(CraKitError):
     pass
 
 
-def is_zephyr_project(project_dir: Path) -> bool:
-    return (project_dir / "west.yml").is_file() or (project_dir / RESOLVED_MANIFEST).is_file()
+_FIND_ZEPHYR = re.compile(r"find_package\s*\(\s*Zephyr\b", re.IGNORECASE)
+
+
+def is_zephyr_project(project_dir: Path, build_dir: Path | None = None) -> bool:
+    """West manifest repositories, and applications that only use Zephyr:
+    workspace and freestanding applications have no west.yml of their own."""
+    if (project_dir / "west.yml").is_file() or (project_dir / RESOLVED_MANIFEST).is_file():
+        return True
+    if ((build_dir or project_dir / "build") / "spdx" / "zephyr.spdx").is_file():
+        return True
+    cmakelists = project_dir / "CMakeLists.txt"
+    return cmakelists.is_file() and bool(
+        _FIND_ZEPHYR.search(cmakelists.read_text(encoding="utf-8", errors="replace"))
+    )
 
 
 def detect(
@@ -111,6 +124,11 @@ def _modules_from_build(spdx_dir: Path) -> list[Component]:
         else:
             purl, cpe = src.purl, src.cpe
         purl = normalize_west_purl(purl)
+        if purl and _names_fetch_location(purl, src.download_location):
+            # west built this PURL from the git remote; nothing declares it public.
+            identity = IdentitySource.DERIVED
+        else:
+            identity = IdentitySource.WEST_SPDX if (purl or cpe) else IdentitySource.NONE
         components.append(
             Component(
                 name=name,
@@ -121,12 +139,26 @@ def _modules_from_build(spdx_dir: Path) -> list[Component]:
                 cpe=cpe,
                 origin=Origin.WEST_SPDX,
                 usage=Usage.BUILT,
-                identity_source=(
-                    IdentitySource.WEST_SPDX if (purl or cpe) else IdentitySource.NONE
-                ),
+                identity_source=identity,
             )
         )
     return components
+
+
+def _repo_of(text: str | None) -> str | None:
+    """'host-or-type/owner/repo' in lower case, from a PURL or a git download location."""
+    m = re.search(r"(?:pkg:|://)([^/@\s]+)/([^/@\s]+)/([^/@?#\s]+)", text or "")
+    if not m:
+        return None
+    host = m.group(1).lower().removesuffix(".com").removesuffix(".org")
+    return f"{host}/{m.group(2).lower()}/{m.group(3).lower().removesuffix('.git')}"
+
+
+def _names_fetch_location(purl: str, download_location: str | None) -> bool:
+    """True when the PURL names the repository the code was fetched from. Such a
+    PURL is what west derives on its own; a module.yml that maps a Zephyr fork to
+    its upstream project (mbedtls -> Mbed-TLS/mbedtls) names another repository."""
+    return download_location is None or _repo_of(purl) == _repo_of(download_location)
 
 
 def _includes_analyzed(spdx_dir: Path) -> bool:
@@ -165,7 +197,9 @@ def _modules_from_manifest(path: Path) -> list[Component]:
             Component(
                 name=name,
                 version=revision,
-                download_location=f"git+{url}@{revision}" if url else None,
+                download_location=(
+                    f"git+{normalize_git_url(url) or url}@{revision}" if url else None
+                ),
                 purl=purl,
                 origin=Origin.WEST_MANIFEST,
                 usage=Usage.DECLARED_UNVERIFIED,
