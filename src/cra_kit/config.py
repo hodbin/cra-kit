@@ -17,11 +17,18 @@ class ConfigError(CraKitError):
     pass
 
 
+def _one_line(exc: Exception) -> str:
+    return " ".join(str(exc).split())
+
+
 def load_product(project_dir: Path) -> Product:
     path = project_dir / CONFIG_FILE
     if not path.is_file():
         raise ConfigError(t("error_config_missing", path=path))
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as exc:
+        raise ConfigError(t("error_yaml", path=path, detail=_one_line(exc))) from exc
     product = data.get("product") if isinstance(data, dict) else None
     product = product if isinstance(product, dict) else {}
     values = {}

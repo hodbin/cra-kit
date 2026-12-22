@@ -123,6 +123,12 @@ class ComponentResult:
         return ComponentStatus.UNMATCHED
 
     @property
+    def lookup_complete(self) -> bool:
+        """False when a source failed or was not cached: the list may be partial."""
+        failed = (SourceStatus.ERROR, SourceStatus.OFFLINE_MISS)
+        return not any(r.status in failed for r in self.sources.values())
+
+    @property
     def reasons(self) -> list[str]:
         return sorted(r.reason for r in self.sources.values() if r.reason)
 
@@ -135,6 +141,7 @@ class ComponentResult:
             "cpe": t.cpe,
             "usage": t.usage,
             "status": str(self.status),
+            "lookup_complete": self.lookup_complete,
             "reasons": self.reasons,
             "sources": {name: r.to_dict() for name, r in sorted(self.sources.items())},
             "findings": [f.to_dict() for f in sorted(self.findings, key=lambda f: f.id)],

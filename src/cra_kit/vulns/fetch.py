@@ -23,6 +23,8 @@ from urllib.parse import urlsplit
 from cra_kit import __version__
 
 USER_AGENT = f"cra-kit/{__version__}"
+RETRIES = 2
+TRANSIENT = (403, 429, 500, 502, 503, 504)
 
 
 class OfflineMiss(Exception):
@@ -109,8 +111,7 @@ class Fetcher:
         all_headers = {"User-Agent": USER_AGENT, **(headers or {})}
         if body is not None:
             all_headers["Content-Type"] = "application/json"
-        status, raw = self.transport(method, url, body, all_headers)
-        self._last[host] = time.monotonic()
+        status, raw = self._send(method, url, body, all_headers, host)
         try:
             parsed: object = json.loads(raw)
         except (json.JSONDecodeError, UnicodeDecodeError):
@@ -126,6 +127,23 @@ class Fetcher:
             }
             path.write_text(json.dumps(record, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         return Response(status, parsed, fetched_at)
+
+    def _send(self, method: str, url: str, body, headers: dict, host: str) -> tuple[int, bytes]:
+        """One request, retried after a pause when the server is busy or rate limiting
+        (NVD answers 403 or 503). The last answer or error is returned as it is."""
+        pause = max(self.min_interval.get(host, 0), 2.0)
+        for attempt in range(RETRIES + 1):
+            try:
+                status, raw = self.transport(method, url, body, headers)
+            except FetchError:
+                if attempt == RETRIES:
+                    raise
+            else:
+                if status not in TRANSIENT or attempt == RETRIES:
+                    self._last[host] = time.monotonic()
+                    return status, raw
+            self.sleep(pause * (attempt + 1) * 2)
+        raise AssertionError("unreachable")
 
     def get(self, url: str, headers: dict | None = None) -> Response:
         return self.request("GET", url, headers=headers)

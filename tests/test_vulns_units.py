@@ -125,3 +125,29 @@ def test_no_records_needs_a_successful_nvd_query():
         [],
     )
     assert result.status == ComponentStatus.NO_RECORDS
+
+
+def test_transient_failures_are_retried_with_a_pause(tmp_path):
+    """NVD answers 403/503 when rate limited or busy."""
+    answers = [(503, b"busy"), (403, b"slow down"), (200, b'{"totalResults": 0}')]
+    waits = []
+
+    def transport(method, url, body, headers):
+        return answers.pop(0)
+
+    fetcher = Fetcher(tmp_path, transport=transport, sleep=waits.append)
+    assert fetcher.get("https://services.nvd.nist.gov/x").status == 200
+    assert len(waits) == 2 and all(w > 0 for w in waits)
+
+
+def test_a_permanent_failure_is_reported_after_the_retries(tmp_path):
+    calls = []
+
+    def transport(method, url, body, headers):
+        calls.append(url)
+        return 503, b"busy"
+
+    fetcher = Fetcher(tmp_path, transport=transport, sleep=lambda s: None)
+    assert fetcher.get("https://services.nvd.nist.gov/x").status == 503
+    assert len(calls) == 3
+    assert list(tmp_path.glob("*.json")) == []

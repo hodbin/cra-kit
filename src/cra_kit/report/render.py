@@ -179,13 +179,14 @@ def _vuln_rows(vulns: dict, lang: str) -> tuple[list, list, list]:
             )
             for name, r in c["sources"].items()
         )
+        status = t("status_" + c["status"].replace("-", "_"), lang=lang, count=len(c["findings"]))
+        if c["status"] == "listed" and not c.get("lookup_complete", True):
+            status += " " + t("status_listed_incomplete", lang=lang)
         components.append(
             {
                 "name": c["name"],
                 "version": c.get("version") or "?",
-                "status": t(
-                    "status_" + c["status"].replace("-", "_"), lang=lang, count=len(c["findings"])
-                ),
+                "status": status,
                 "sources": per_source,
                 "reasons": reasons,
                 "count": len(c["findings"]),
@@ -316,6 +317,7 @@ def build_context(inputs: Inputs, lang: str) -> dict:
     ]
     ctx["vulns_summary"] = ""
     ctx["euvd_note"] = ""
+    ctx["vulns_data_date"] = ""
     if inputs.vulns:
         summary = inputs.vulns.data["summary"]
         kev = (
@@ -324,6 +326,24 @@ def build_context(inputs: Inputs, lang: str) -> dict:
             else t("r_kev_not_checked", lang=lang)
         )
         ctx["vulns_summary"] = t("r_vulns_summary", lang=lang, **summary) + " " + kev
+        dates = sorted(
+            r["fetched_at"][:10]
+            for c in inputs.vulns.data["components"]
+            for r in c["sources"].values()
+            if r.get("fetched_at")
+        )
+        # The lookup may have run offline on cached answers: say how old the data is.
+        ctx["vulns_data_date"] = (
+            t(
+                "r_vulns_data_date",
+                lang=lang,
+                first=dates[0],
+                last=dates[-1],
+                run=inputs.vulns.data["generated"][:10],
+            )
+            if dates
+            else t("r_vulns_no_data", lang=lang)
+        )
         reason = euvd_status(inputs.vulns.data)
         if reason:
             why = t("r_euvd_reason_" + reason.replace("-", "_"), lang=lang)

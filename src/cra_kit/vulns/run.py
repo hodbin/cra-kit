@@ -76,6 +76,12 @@ def run(sbom: Path, fetcher: Fetcher, sources: tuple[str, ...] = SOURCES) -> dic
         "summary": {
             "components": len(components),
             **{str(s): statuses.count(s) for s in ComponentStatus},
+            # Records were found, but a source failed: the list may be partial.
+            "listed_incomplete": sum(
+                1
+                for c in components
+                if c.status == ComponentStatus.LISTED and not c.lookup_complete
+            ),
             "unique_records": len(unique),
             # None, not 0, when the KEV dump was not read: a zero would look like "none listed".
             "kev_listed": (
@@ -86,3 +92,29 @@ def run(sbom: Path, fetcher: Fetcher, sources: tuple[str, ...] = SOURCES) -> dic
         },
         "components": [c.to_dict() for c in components],
     }
+
+
+def plan(sbom: Path, sources: tuple[str, ...] = SOURCES) -> dict:
+    """What a lookup would send, without sending anything (`vulns --dry-run`)."""
+    _, targets = read_sbom(sbom)
+    out: dict = {"nvd": [], "osv": [], "euvd": [], "not_sent": []}
+    for target in targets:
+        reasons = []
+        if "nvd" in sources:
+            cpe, reason = nvd.planned(target)
+            if cpe:
+                out["nvd"].append(cpe)
+            else:
+                reasons.append(reason)
+        if "osv" in sources:
+            pairs, reason = osv.repo_queries(target)
+            out["osv"] += [f"{url} @ {tag}" for url, tag in pairs]
+            if not pairs:
+                reasons.append(reason)
+        if len(reasons) == len([s for s in sources if s in ("nvd", "osv")]):
+            out["not_sent"].append((target.name, reasons))
+    if "euvd" in sources:
+        out["euvd"] = [euvd.MAPPING_URL, euvd.KEV_URL]
+    for key in ("nvd", "osv"):
+        out[key] = sorted(set(out[key]))
+    return out

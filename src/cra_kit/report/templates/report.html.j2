@@ -77,6 +77,7 @@
 <h2>7. {{ L.r_vulns }}</h2>
 <p>{{ L.r_cited }}: {{ vulns_cite.refs }}. {{ L.r_vulns_intro }}</p>
 {% if vulns %}
+<p>{{ vulns_data_date }}</p>
 <table><tr><th>{{ L.r_name }}</th><th>{{ L.r_version }}</th><th>{{ L.r_status }}</th><th>{{ L.r_per_source }}</th><th>{{ L.r_reasons }}</th></tr>
 {% for c in vulns.components %}<tr><td>{{ c.name }}</td><td class="mono">{{ c.version }}</td><td>{{ c.status }}</td><td>{{ c.sources }}</td><td>{{ c.reasons }}</td></tr>{% endfor %}
 </table>

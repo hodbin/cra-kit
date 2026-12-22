@@ -98,6 +98,8 @@ def run(q: Questionnaire, data: dict, save: Callable[[dict], None], lang: str) -
             _show_citations(question.cite)
             label = f" ({t('translation_label')})" if lang != "en" else ""
             typer.echo(question.text[lang] + label)
+            if question.tool_note:
+                typer.echo(f"  ({t('tool_note_label')}: {question.tool_note[lang]})")
             if question.type == "statement":
                 answer = _menu([(s, t(f"statement_{s}")) for s in STATEMENT], t("prompt_answer"))
                 answers[question.id] = {"answer": answer}
@@ -115,6 +117,8 @@ def run(q: Questionnaire, data: dict, save: Callable[[dict], None], lang: str) -
                         continue
                     typer.echo(f"\n{question.id}/{item.id}  {item.text[lang]}")
                     _show_citations(item.cite)
+                    if item.tool_note:
+                        typer.echo(f"  ({t('tool_note_label')}: {item.tool_note[lang]})")
                     items[item.id] = _ask_evidence(
                         question.item_allows_not_applicable(item), cites_art13_4(question)
                     )

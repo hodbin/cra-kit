@@ -66,6 +66,17 @@ def render() -> str:
                 f"**TR:** {question.text['tr']}",
                 "",
             ]
+            notes = [(question.id, question.tool_note)] + [
+                (f"{question.id}/{s.id}", s.tool_note) for s in question.items
+            ]
+            for where, note in notes:
+                if note:
+                    lines += [
+                        f"> {where}, cra-kit note (not from the Regulation): EN: {note['en']}",
+                        ">",
+                        f"> TR: {note['tr']}",
+                        "",
+                    ]
             subs = question.items or question.options
             if subs:
                 kind = "Item" if question.items else "Option"

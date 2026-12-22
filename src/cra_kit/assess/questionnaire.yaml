@@ -8,7 +8,7 @@
 # official wording.
 format: cra-kit-questionnaire
 schema_version: 0
-version: "0.2-draft"
+version: "0.3-draft"
 
 # The official texts the citations were checked against (docs/reference/).
 sources:
@@ -445,8 +445,11 @@ sections:
             cite: [{source: cra, ref: "Annex I, Part I(2)(a)", element: anx_I, quote: "be made available on the market without known exploitable vulnerabilities"}]
             see_also: [{source: guidance, ref: "C/2026/6013, point 233", element: "point 233", quote: "A vulnerability should be regarded as known when it is listed in relevant publicly accessible vulnerability databases"}]
             text:
-              en: "Made available on the market without known exploitable vulnerabilities. (A cra-kit vulns file may be attached; records it lists still need to be assessed for exploitability.)"
-              tr: "Bilinen ve istismar edilebilir açık olmadan piyasaya sunulması. (cra-kit vulns çıktısı eklenebilir; listelediği kayıtların istismar edilebilirliği ayrıca değerlendirilmelidir.)"
+              en: "Made available on the market without known exploitable vulnerabilities."
+              tr: "Bilinen ve istismar edilebilir açık olmadan piyasaya sunulması."
+            tool_note:
+              en: "The output of 'cra-kit vulns' can be referenced as evidence. It lists records; whether each one is exploitable in this product still has to be assessed."
+              tr: "'cra-kit vulns' çıktısı kanıt olarak gösterilebilir. Çıktı kayıtları listeler; her birinin bu üründe istismar edilebilir olup olmadığı ayrıca değerlendirilmelidir."
           - id: 2b
             cite: [{source: cra, ref: "Annex I, Part I(2)(b)", element: anx_I, quote: "be made available on the market with a secure by default configuration"}]
             text:
@@ -522,8 +525,11 @@ sections:
             element: anx_I
             quote: "identify and document vulnerabilities and components contained in products with digital elements, including by drawing up a software bill of materials in a commonly used and machine-readable format"
         text:
-          en: "Are the components and vulnerabilities of the product identified and documented, including a software bill of materials (SBOM) in a commonly used, machine-readable format covering at least the top-level dependencies? (A cra-kit SBOM may be attached.)"
-          tr: "Ürünün bileşenleri ve açıkları tanımlanıp belgeleniyor mu; en az üst düzey bağımlılıkları kapsayan, yaygın kullanılan ve makinece okunabilir biçimde bir yazılım malzeme listesi (SBOM) dahil? (cra-kit SBOM'u eklenebilir.)"
+          en: "Are the components and vulnerabilities of the product identified and documented, including a software bill of materials (SBOM) in a commonly used, machine-readable format covering at least the top-level dependencies?"
+          tr: "Ürünün bileşenleri ve açıkları tanımlanıp belgeleniyor mu; en az üst düzey bağımlılıkları kapsayan, yaygın kullanılan ve makinece okunabilir biçimde bir yazılım malzeme listesi (SBOM) dahil?"
+        tool_note:
+          en: "The SBOM written by 'cra-kit sbom' (SPDX 2.3 JSON) can be referenced as evidence."
+          tr: "'cra-kit sbom' ile üretilen SBOM (SPDX 2.3 JSON) kanıt olarak gösterilebilir."
       - id: D2
         type: evidence
         approved: false

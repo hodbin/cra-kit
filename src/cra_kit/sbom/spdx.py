@@ -28,9 +28,12 @@ from spdx_tools.spdx.model import (
     RelationshipType,
     SpdxNoAssertion,
 )
+from spdx_tools.spdx.validation.document_validator import validate_full_spdx_document
 from spdx_tools.spdx.writer.json.json_writer import write_document_to_file
 
 from cra_kit import __version__
+from cra_kit.errors import CraKitError
+from cra_kit.i18n import t
 from cra_kit.model import Component, Project
 
 NAMESPACE_PREFIX = "https://spdx.org/spdxdocs/cra-kit"
@@ -163,5 +166,23 @@ def build_document(project: Project) -> Document:
     )
 
 
+class SbomError(CraKitError):
+    pass
+
+
 def write_spdx_json(project: Project, path: Path) -> None:
-    write_document_to_file(build_document(project), str(path), validate=True)
+    """Write the SBOM, or explain which component value would make it invalid SPDX.
+    Values cra-kit detects are well-formed, so a problem comes from cra-components.yaml."""
+    document = build_document(project)
+    problems = validate_full_spdx_document(document)
+    if problems:
+        names = {p.spdx_id: p.name for p in document.packages}
+        lines = []
+        for problem in problems:
+            ctx = problem.context
+            name = names.get(ctx.parent_id) or names.get(ctx.spdx_id) or "?"
+            line = f"{name}: {' '.join(problem.validation_message.split())}"
+            if line not in lines:
+                lines.append(line)
+        raise SbomError(t("error_sbom_invalid", details="; ".join(lines)))
+    write_document_to_file(document, str(path), validate=False)

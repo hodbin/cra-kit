@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import functools
 from pathlib import Path
 from typing import Annotated
 
@@ -10,8 +11,26 @@ import typer
 from cra_kit import __version__
 from cra_kit.errors import CraKitError
 from cra_kit.i18n import t
+from cra_kit.naming import file_stem
 
 app = typer.Typer(help=t("app_help"), no_args_is_help=True, add_completion=False)
+
+
+def user_errors(command):
+    """Problems with the user's files end in one clear line and exit code 1."""
+
+    @functools.wraps(command)
+    def wrapper(*args, **kwargs):
+        try:
+            return command(*args, **kwargs)
+        except CraKitError as exc:
+            typer.echo(str(exc), err=True)
+            raise typer.Exit(code=1) from exc
+        except OSError as exc:
+            typer.echo(t("error_file", detail=f"{exc.strerror}: {exc.filename}"), err=True)
+            raise typer.Exit(code=1) from exc
+
+    return wrapper
 
 
 def _version(value: bool) -> None:
@@ -28,6 +47,7 @@ def main(
 
 
 @app.command(help=t("sbom_help"))
+@user_errors
 def sbom(
     project: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
     output: Annotated[Path | None, typer.Option("--output", "-o")] = None,
@@ -37,19 +57,17 @@ def sbom(
     from cra_kit.detect import detect_project
     from cra_kit.sbom.spdx import write_spdx_json
 
-    try:
-        detected = detect_project(project, build_dir=build_dir, west_manifest=west_manifest)
-    except CraKitError as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(code=1) from exc
+    detected = detect_project(project, build_dir=build_dir, west_manifest=west_manifest)
     for warning in detected.warnings:
         typer.echo(warning, err=True)
-    out = output or Path(f"{detected.product.name}-{detected.product.version}.spdx.json")
+    stem = file_stem(detected.product.name, detected.product.version)
+    out = output or Path(f"{stem}.spdx.json")
     write_spdx_json(detected, out)
     typer.echo(t("sbom_written", path=out, count=len(detected.components)))
 
 
 @app.command(help=t("vulns_help"))
+@user_errors
 def vulns(
     sbom: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
     output: Annotated[Path | None, typer.Option("--output", "-o")] = None,
@@ -57,18 +75,34 @@ def vulns(
     cache_dir: Annotated[Path | None, typer.Option("--cache-dir")] = None,
     max_age: Annotated[float, typer.Option("--max-age", help=t("vulns_max_age_help"))] = 24.0,
     source: Annotated[list[str] | None, typer.Option("--source", help="nvd, osv, euvd")] = None,
+    dry_run: Annotated[bool, typer.Option("--dry-run", help=t("vulns_dry_run_help"))] = False,
 ) -> None:
     import json
 
     from cra_kit.vulns import nvd
     from cra_kit.vulns.fetch import Fetcher, default_cache_dir
-    from cra_kit.vulns.run import SOURCES, run
+    from cra_kit.vulns.run import SOURCES, plan, run
 
     sources = tuple(source) if source else SOURCES
     unknown = set(sources) - set(SOURCES)
     if unknown:
         typer.echo(t("error_unknown_source", names=", ".join(sorted(unknown))), err=True)
         raise typer.Exit(code=1)
+    if dry_run:
+        planned = plan(sbom, sources)
+        for key, host in (("nvd", nvd.HOST), ("osv", "api.osv.dev")):
+            if key in sources:
+                typer.echo(t(f"dry_run_{key}", host=host, count=len(planned[key])))
+                for item in planned[key]:
+                    typer.echo(f"  {item}")
+        if "euvd" in sources:
+            typer.echo(t("dry_run_euvd", host="euvdservices.enisa.europa.eu"))
+        typer.echo(t("dry_run_not_sent", count=len(planned["not_sent"])))
+        for name, reasons in planned["not_sent"]:
+            text = "; ".join(t("reason_" + r.replace(":", "_").replace("-", "_")) for r in reasons)
+            typer.echo(f"  {name}: {text}")
+        typer.echo(t("dry_run_footer"))
+        return
     fetcher = Fetcher(
         cache_dir or default_cache_dir(),
         offline=offline,
@@ -93,6 +127,8 @@ def vulns(
             t("reason_" + r.replace(":", "_").replace("-", "_")) for r in comp["reasons"]
         )
         label = t("status_" + comp["status"].replace("-", "_"), count=len(comp["findings"]))
+        if comp["status"] == "listed" and not comp["lookup_complete"]:
+            label += " " + t("status_listed_incomplete")
         line = f"{comp['name']} {comp['version'] or '?'}: {label} [{counts}]"
         typer.echo(line + (f" ({reasons})" if reasons else ""))
     typer.echo(t("vulns_written", path=out, **report["summary"]))
@@ -103,6 +139,7 @@ def vulns(
 
 
 @app.command(help=t("assess_help"))
+@user_errors
 def assess(
     answers: Annotated[Path, typer.Option("--answers", "-a")] = Path("cra-kit-answers.yaml"),
     interactive: Annotated[bool, typer.Option("--interactive", "-i")] = False,
@@ -118,26 +155,22 @@ def assess(
     questionnaire = load_questionnaire()
     if questionnaire.unapproved:
         typer.echo(t("assess_draft_banner", count=len(questionnaire.unapproved)), err=True)
-    try:
-        if interactive:
-            data = (
-                engine.load_answers(answers)
-                if answers.is_file()
-                else engine.empty_answers(questionnaire)
-            )
-            dialog.run(
-                questionnaire,
-                data,
-                lambda d: engine.save_answers(answers, d),
-                current_language(),
-            )
-            engine.save_answers(answers, data)
-        elif not answers.is_file():
-            raise engine.AnswersError(t("error_answers_missing", path=answers))
-        data = engine.load_answers(answers)
-    except CraKitError as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(code=1) from exc
+    if interactive:
+        data = (
+            engine.load_answers(answers)
+            if answers.is_file()
+            else engine.empty_answers(questionnaire)
+        )
+        dialog.run(
+            questionnaire,
+            data,
+            lambda d: engine.save_answers(answers, d),
+            current_language(),
+        )
+        engine.save_answers(answers, data)
+    elif not answers.is_file():
+        raise engine.AnswersError(t("error_answers_missing", path=answers))
+    data = engine.load_answers(answers)
     if engine.questionnaire_changed(questionnaire, data):
         typer.echo(
             t("warn_questionnaire_changed", version=data.get("questionnaire_version")), err=True
@@ -162,6 +195,7 @@ def assess(
 
 
 @app.command(help=t("report_help"))
+@user_errors
 def report(
     sbom: Annotated[Path | None, typer.Option("--sbom", exists=True, dir_okay=False)] = None,
     vulns: Annotated[Path | None, typer.Option("--vulns", exists=True, dir_okay=False)] = None,
@@ -180,15 +214,11 @@ def report(
         except ImportError as exc:
             typer.echo(t("error_pdf_missing"), err=True)
             raise typer.Exit(code=1) from exc
-    try:
-        inputs = load_inputs(sbom, vulns, assessment)
-    except CraKitError as exc:
-        typer.echo(str(exc), err=True)
-        raise typer.Exit(code=1) from exc
+    inputs = load_inputs(sbom, vulns, assessment)
     for key, params in inputs.warnings:
         typer.echo(t(key, **params), err=True)
     product = product_of(inputs)
-    stem = "-".join(x for x in (product.get("name"), product.get("version")) if x) or "cra-kit"
+    stem = file_stem(product.get("name"), product.get("version"))
     output_dir.mkdir(parents=True, exist_ok=True)
     written = []
     for lang in render.LANGS:

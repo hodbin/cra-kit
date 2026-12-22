@@ -64,7 +64,7 @@ def test_notices_and_banners_in_every_language_and_format(triple):
         for text in docs.values():
             assert NVD in text
             assert ("Not legal advice." if lang == "en" else "Hukuki tavsiye değildir.") in text
-            assert "0.2-draft" in text  # draft questionnaire banner
+            assert "0.3-draft" in text  # draft questionnaire banner
 
 
 def test_gap_and_evidence_lines_carry_their_provision(triple):
@@ -249,3 +249,14 @@ def test_appendix_a_names_its_provision(triple):
     md = reports(*triple())["en"]["md"]
     appendix = md.split("## Appendix A.")[1].split("\n## ")[0]
     assert "Annex I, Part I(2)(a)" in appendix
+
+
+def test_report_says_when_the_vulnerability_data_was_retrieved(triple):
+    """The recorded answers are from 2026-12-21/22; an offline run weeks later
+    must not look like today's data."""
+    r = reports(*triple())
+    assert re.search(
+        r"retrieved from the sources between 2026-12-2[12] and 2026-12-2[12]",
+        section(r["en"]["md"], 7),
+    )
+    assert re.search(r"2026-12-2[12] ile 2026-12-2[12] arasında", section(r["tr"]["md"], 7))

@@ -1,30 +1,99 @@
 {
   "_comment": "Hand-written from the raw recordings in tests/data/vuln-cache with jq (not from cra-kit output). OSV answers 0 for Zephyr v3.7.2 and mbed TLS v3.6.5 while NVD lists 61 and 1: shown side by side. cJSON: OSV finds 6 only with the lower-case repository URL; union with NVD's 4 is 6 CVEs.",
-  "summary": {"components": 3, "listed": 3, "no-records": 0, "unmatched": 0, "incomplete": 0, "unique_records": 68, "kev_listed": 0},
+  "summary": {
+    "components": 3,
+    "listed": 3,
+    "no-records": 0,
+    "unmatched": 0,
+    "incomplete": 0,
+    "unique_records": 68,
+    "kev_listed": 0,
+    "listed_incomplete": 0
+  },
   "components": {
     "cJSON": {
       "status": "listed",
       "reasons": [],
-      "sources": {"nvd": {"status": "ok", "count": 4}, "osv": {"status": "ok", "count": 6}},
-      "finding_ids": ["CVE-2025-57052", "CVE-2026-29036", "CVE-2026-67215", "CVE-2026-67216", "CVE-2026-67217", "CVE-2026-87933"],
+      "sources": {
+        "nvd": {
+          "status": "ok",
+          "count": 4
+        },
+        "osv": {
+          "status": "ok",
+          "count": 6
+        }
+      },
+      "finding_ids": [
+        "CVE-2025-57052",
+        "CVE-2026-29036",
+        "CVE-2026-67215",
+        "CVE-2026-67216",
+        "CVE-2026-67217",
+        "CVE-2026-87933"
+      ],
       "findings_include": {
-        "CVE-2025-57052": {"sources": ["nvd", "osv"], "euvd_id": "EUVD-2025-26527", "kev": null},
-        "CVE-2026-29036": {"sources": ["osv"]}
+        "CVE-2025-57052": {
+          "sources": [
+            "nvd",
+            "osv"
+          ],
+          "euvd_id": "EUVD-2025-26527",
+          "kev": null
+        },
+        "CVE-2026-29036": {
+          "sources": [
+            "osv"
+          ]
+        }
       }
     },
     "mbedtls": {
       "status": "listed",
       "reasons": [],
-      "sources": {"nvd": {"status": "ok", "count": 1}, "osv": {"status": "ok", "count": 0}},
-      "finding_ids": ["CVE-2025-66442"],
-      "findings_include": {"CVE-2025-66442": {"sources": ["nvd"], "euvd_id": "EUVD-2025-209171"}}
+      "sources": {
+        "nvd": {
+          "status": "ok",
+          "count": 1
+        },
+        "osv": {
+          "status": "ok",
+          "count": 0
+        }
+      },
+      "finding_ids": [
+        "CVE-2025-66442"
+      ],
+      "findings_include": {
+        "CVE-2025-66442": {
+          "sources": [
+            "nvd"
+          ],
+          "euvd_id": "EUVD-2025-209171"
+        }
+      }
     },
     "zephyr": {
       "status": "listed",
       "reasons": [],
-      "sources": {"nvd": {"status": "ok", "count": 61}, "osv": {"status": "ok", "count": 0}},
+      "sources": {
+        "nvd": {
+          "status": "ok",
+          "count": 61
+        },
+        "osv": {
+          "status": "ok",
+          "count": 0
+        }
+      },
       "finding_count": 61,
-      "findings_include": {"CVE-2025-10456": {"sources": ["nvd"]}}
+      "findings_include": {
+        "CVE-2025-10456": {
+          "sources": [
+            "nvd"
+          ]
+        }
+      }
     }
   }
 }

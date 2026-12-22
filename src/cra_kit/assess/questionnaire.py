@@ -44,6 +44,7 @@ class Sub:
     cite: list[Citation]
     see_also: list[Citation] = field(default_factory=list)
     not_applicable_allowed: bool = False
+    tool_note: dict[str, str] | None = None  # cra-kit's own hint, not from the Regulation
 
 
 @dataclass
@@ -59,6 +60,7 @@ class Question:
     options: list[Sub] = field(default_factory=list)
     multiple: bool = False
     not_applicable_basis: list[Citation] = field(default_factory=list)
+    tool_note: dict[str, str] | None = None  # cra-kit's own hint, not from the Regulation
 
     @property
     def not_applicable_allowed(self) -> bool:
@@ -133,6 +135,7 @@ def _subs(raw, where: str) -> list[Sub]:
             cite=_citations(s.get("cite"), f"{where}/{sid}", requirement=True),
             see_also=_citations(s.get("see_also"), f"{where}/{sid}", requirement=False),
             not_applicable_allowed=bool(s.get("not_applicable_allowed", False)),
+            tool_note=_text(s["tool_note"], f"{where}/{sid}") if s.get("tool_note") else None,
         )
         if sub.not_applicable_allowed and not any(_CONDITIONAL.search(c.quote) for c in sub.cite):
             raise _fail(f"{where}/{sid}", "'not applicable' needs a conditional in the cited text")
@@ -170,6 +173,7 @@ def parse(text: str) -> Questionnaire:
                 options=_subs(q.get("options"), qid),
                 multiple=bool(q.get("multiple", False)),
                 not_applicable_basis=_citations(na.get("basis"), qid, requirement=False),
+                tool_note=_text(q["tool_note"], qid) if q.get("tool_note") else None,
             )
             if (qtype == "evidence_checklist") != bool(question.items):
                 raise _fail(qid, "items are required for, and only for, evidence_checklist")

@@ -7,7 +7,14 @@ import json
 import re
 from pathlib import Path
 
+from cra_kit.errors import CraKitError
+from cra_kit.i18n import t
 from cra_kit.vulns.model import Target
+
+
+class SbomInputError(CraKitError):
+    pass
+
 
 _USAGE = re.compile(r"cra-kit:usage=(\S+)")
 _IDENTITY = re.compile(r"cra-kit:identity-source=(\S+)")
@@ -15,7 +22,12 @@ _IDENTITY = re.compile(r"cra-kit:identity-source=(\S+)")
 
 def read_sbom(path: Path) -> tuple[dict, list[Target]]:
     raw = path.read_bytes()
-    doc = json.loads(raw)
+    try:
+        doc = json.loads(raw)
+    except (json.JSONDecodeError, UnicodeDecodeError) as exc:
+        raise SbomInputError(t("error_not_spdx", path=path)) from exc
+    if not isinstance(doc, dict) or not str(doc.get("spdxVersion", "")).startswith("SPDX-2."):
+        raise SbomInputError(t("error_not_spdx", path=path))
     described = {
         r["relatedSpdxElement"]
         for r in doc.get("relationships", [])

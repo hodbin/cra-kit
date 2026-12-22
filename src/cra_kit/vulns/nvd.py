@@ -70,14 +70,21 @@ def _finding(item: dict) -> Finding:
     )
 
 
-def query(fetcher: Fetcher, target: Target) -> tuple[SourceResult, list[Finding]]:
+def planned(target: Target) -> tuple[str | None, str | None]:
+    """(CPE that would be sent, None) or (None, reason code)."""
     if not target.cpe:
-        return SourceResult("nvd", SourceStatus.NOT_APPLICABLE, reason="nvd:no-cpe"), []
+        return None, "nvd:no-cpe"
     fields = _fields(target.cpe)
     if len(fields) < 6 or fields[5] in ("*", "-", ""):
-        return SourceResult(
-            "nvd", SourceStatus.NOT_APPLICABLE, reason="nvd:cpe-without-version"
-        ), []
+        return None, "nvd:cpe-without-version"
+    return target.cpe, None
+
+
+def query(fetcher: Fetcher, target: Target) -> tuple[SourceResult, list[Finding]]:
+    cpe, reason = planned(target)
+    if cpe is None:
+        return SourceResult("nvd", SourceStatus.NOT_APPLICABLE, reason=reason), []
+    fields = _fields(target.cpe)
 
     result = SourceResult("nvd", SourceStatus.OK)
     match = ":".join(fields[:6])

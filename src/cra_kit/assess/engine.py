@@ -48,10 +48,19 @@ def questionnaire_changed(q: Questionnaire, data: dict) -> bool:
 
 
 def load_answers(path: Path) -> dict:
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as exc:
+        raise AnswersError(t("error_yaml", path=path, detail=" ".join(str(exc).split()))) from exc
     if not isinstance(data, dict) or data.get("format") != ANSWERS_FORMAT:
         raise AnswersError(t("error_answers_format", path=path))
-    data.setdefault("answers", {})
+    if data.get("answers") is None:
+        data["answers"] = {}
+    if not isinstance(data["answers"], dict):
+        raise AnswersError(t("error_answers_structure", path=path))
+    product = data.get("product")
+    if product is not None and not isinstance(product, dict):
+        raise AnswersError(t("error_answers_structure", path=path))
     return data
 
 

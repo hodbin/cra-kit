@@ -7,7 +7,8 @@
     "unmatched": 1,
     "incomplete": 2,
     "unique_records": 0,
-    "kev_listed": 0
+    "kev_listed": 0,
+    "listed_incomplete": 0
   },
   "components": {
     "CMSIS": {

@@ -163,3 +163,54 @@ def test_private_repository_on_a_public_host_is_never_sent(tmp_path, monkeypatch
     assert "customer-org" not in sent and "secure-boot" not in sent
     comp = next(c for c in report["components"] if c["name"] == "secure-boot")
     assert "osv:repo-not-known-public" in comp["reasons"]
+
+
+def test_private_zephyr_fork_is_never_sent(tmp_path, monkeypatch):
+    """west derives Zephyr's own PURL from the git remote; a company's private
+    fork at a release tag must not reach OSV (rule 3)."""
+    import shutil
+
+    monkeypatch.setenv("SOURCE_DATE_EPOCH", "1767225600")
+    root = tmp_path / "app"
+    shutil.copytree(FIXTURES / "zephyr-sample", root)
+    for name in ("zephyr.spdx", "modules-deps.spdx"):
+        path = root / "build" / "spdx" / name
+        path.write_text(
+            path.read_text().replace("zephyrproject-rtos/zephyr", "acme-devices/zephyr-fork")
+        )
+    out = tmp_path / "fork.spdx.json"
+    assert CliRunner().invoke(app, ["sbom", str(root), "-o", str(out)]).exit_code == 0
+    fetcher = Fetcher(CACHE, offline=True)
+    report = run(out, fetcher)
+    assert "acme" not in json.dumps(fetcher.requests).lower()
+    zephyr = next(c for c in report["components"] if c["name"] == "zephyr")
+    assert "osv:repo-not-known-public" in zephyr["reasons"]
+    # The module.yml identity of mbed TLS names another repository: declared, still sent.
+    assert any("Mbed-TLS/mbedtls" in json.dumps(r) for r in fetcher.requests)
+
+
+def test_dry_run_lists_what_would_be_sent_and_sends_nothing(sbom, tmp_path):
+    path = sbom("freertos-cmake-sample")
+    empty = tmp_path / "empty-cache"
+    result = CliRunner().invoke(app, ["vulns", str(path), "--dry-run", "--cache-dir", str(empty)])
+    assert result.exit_code == 0, result.output
+    assert "cpe:2.3:o:amazon:freertos:11.1.0" in result.output
+    assert "https://github.com/FreeRTOS/FreeRTOS-Kernel @ V11.1.0" in result.output
+    assert "acme-sensor-driver" in result.output and "nothing sent" in result.output
+    assert not empty.exists()
+    assert not path.with_name("freertos-cmake-sample.vulns.json").exists()
+
+
+def test_listed_component_with_a_failed_source_is_marked_incomplete(sbom, tmp_path):
+    """cJSON has NVD and OSV records; without the OSV answers the list is partial."""
+    cache = tmp_path / "cache-without-osv"
+    cache.mkdir()
+    for p in CACHE.glob("*.json"):
+        if "api.osv.dev" not in p.read_text():
+            (cache / p.name).write_text(p.read_text())
+    report = run(sbom("zephyr-sample"), Fetcher(cache, offline=True))
+    cjson = next(c for c in report["components"] if c["name"] == "cJSON")
+    assert cjson["status"] == "listed" and cjson["lookup_complete"] is False
+    assert report["summary"]["listed_incomplete"] == 3
+    complete = run(sbom("zephyr-sample"), Fetcher(CACHE, offline=True))
+    assert complete["summary"]["listed_incomplete"] == 0

@@ -200,3 +200,15 @@ def test_interactive_asks_for_the_product_when_missing(tmp_path, monkeypatch):
     )
     assert result.exit_code == 0, result.output
     assert engine.load_answers(path)["product"] == {"name": "sample-sensor", "version": "1.0.0"}
+
+
+def test_tool_notes_are_kept_apart_from_the_requirement_text():
+    """What cra-kit can attach is not part of the Regulation's requirement."""
+    q = load_questionnaire()
+    d1 = q.question("D1")
+    item = next(i for i in q.question("C2").items if i.id == "2a")
+    for obj in (d1, item):
+        assert "cra-kit" not in obj.text["en"] and "cra-kit" not in obj.text["tr"]
+        assert "cra-kit" in obj.tool_note["en"] and "cra-kit" in obj.tool_note["tr"]
+    review = (TESTS.parent / "docs" / "questionnaire-review.md").read_text()
+    assert "cra-kit note (not from the Regulation)" in review

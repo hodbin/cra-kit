@@ -101,6 +101,8 @@
 {{ L.r_cited }}: {{ vulns_cite.refs }}. {{ L.r_vulns_intro }}
 
 {% if vulns %}
+{{ vulns_data_date }}
+
 | {{ L.r_name }} | {{ L.r_version }} | {{ L.r_status }} | {{ L.r_per_source }} | {{ L.r_reasons }} |
 |---|---|---|---|---|
 {% for c in vulns.components %}
