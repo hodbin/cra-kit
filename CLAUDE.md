@@ -28,9 +28,11 @@ notification to authorities, user accounts, databases.
    identifiers may be sent out: CPEs (from module.yml, cra-components.yaml or
    the reviewed table) and, to OSV, repository URL + release tag of
    repositories known to be public (declared identities, or
-   `vulns/public_repos.py`). A repository cra-kit derived itself (e.g. a
-   customer's private submodule on github.com) is never sent. No commit ids,
-   names, keyword searches or paths. `--offline` mode and a local cache exist.
+   `vulns/public_repos.py`). A repository cra-kit or west derived from a git
+   remote (a customer's private submodule, a private Zephyr fork) is never
+   sent. No commit ids, names, keyword searches or paths. Credentials in git
+   URLs never reach the SBOM. `vulns --dry-run` shows what would be sent;
+   `--offline` mode and a local cache exist.
 4. **No network in tests.** OSV/NVD responses come from recorded files.
    `tests/conftest.py` makes any socket connection fail.
 5. **Test first.** Fixture projects live in `tests/fixtures/`, hand-written
@@ -44,6 +46,8 @@ notification to authorities, user accounts, databases.
 8. Code, comments and commit messages in English. User-facing text in
    Turkish and English (`src/cra_kit/i18n/`).
 9. Small commits. Run the tests at the end of every step and show the output.
+   Bad user input ends in one clear message and exit code 1, never a
+   traceback (`cli.user_errors`, `tests/test_robustness.py`).
 10. Stack: Python 3.11+, Typer, spdx-tools, PyYAML, Jinja2, pytest, ruff;
     optional WeasyPrint for PDF (`cra-kit[pdf]`). Ask the user,
     with reasons, before changing any of these or adding a runtime dependency.
@@ -57,6 +61,7 @@ src/cra_kit/
   cli.py            Typer app; one subcommand per command
   model.py          Product, Component, Identity: neutral internal model
   config.py         cra-kit.yaml (product name, version, manufacturer)
+  naming.py         safe file names from product names
   detect/           project directory -> list[Component]
     __init__.py     project type detection and dispatch
     zephyr.py       resolved west manifest + `west spdx` output
@@ -88,9 +93,9 @@ src/cra_kit/
     engine.py       answers file -> assessment (evidence states, gaps)
     interactive.py  resumable prompts; saves after every answer
   i18n/{en,tr}.yaml user-facing messages
-schemas/            JSON Schema of cra-components.yaml (the questionnaire is checked
-                    in code and tests).
-                    Schema 0 of cra-components.yaml is validated in code.
+schemas/            JSON Schema of cra-components.yaml (validated in code; the
+                    questionnaire is checked in code and tests).
+docs/user-guide.{en,tr}.md  user guide; a test checks its commands exist
 docs/reference/     official texts; the only source of requirements
 tests/
   conftest.py       network guard
@@ -104,6 +109,10 @@ attaches PURLs; `sbom` serialises. Detectors never run builds and never touch
 the network. Running `west` is optional and never used in tests.
 
 ### Inputs read for a Zephyr project
+- A project is Zephyr when it has `west.yml` or `west-resolved.yml`, or
+  `<build>/spdx/zephyr.spdx`, or its CMakeLists.txt calls
+  `find_package(Zephyr ...)` (workspace and freestanding applications have
+  no west.yml of their own).
 - `cra-kit.yaml` (required): product name, version, manufacturer.
 - `west spdx` output (`<build>/spdx/*.spdx`, SPDX 2.3 tag-value); default
   build dir `build/`, or `--build-dir`. When present, only modules with at
@@ -115,7 +124,10 @@ the network. Running `west` is optional and never used in tests.
   version, PURL or CPE). On 4.x, SPDX 2.3 is the default; SPDX 3.x output
   (`--spdx-version 3.1`) is rejected with an error.
   Zephyr 3.7 writes its own PURL as `pkg:github.com/...`; cra-kit corrects
-  the type to `github`. Customers run `west spdx --analyze-includes` so that
+  the type to `github`. A PURL that names the repository the code was
+  fetched from is what west derives itself: identity source `derived`. Only
+  a PURL naming another repository (module.yml mapping a fork to its
+  upstream) counts as declared (`west-spdx`). Customers run `west spdx --analyze-includes` so that
   header-only modules (e.g. CMSIS) have files and are listed; output without
   any header file triggers a warning.
 - Resolved west manifest, used only when there is no build output:
@@ -131,7 +143,8 @@ the network. Running `west` is optional and never used in tests.
   `build/`, or `--build-dir`). The customer creates
   `<build>/.cmake/api/v1/query/codemodel-v2` before running cmake. A file is
   built when it belongs to an executable target or to a target it depends on.
-  Without a reply nothing is marked built (warning).
+  Generated sources (`isGenerated`, e.g. object files of OBJECT libraries)
+  are ignored. Without a reply nothing is marked built (warning).
 - `.gitmodules`: submodule version is the tag at the submodule checkout, else
   the gitlink commit in the superproject index, else the version file of a
   known library (exported trees). Only local git commands are run.
@@ -186,6 +199,9 @@ originally planned order "OSV, then NVD":
 - SBOM comments carry `cra-kit:identity-source` (read back by `vulns` for
   rule 3) and `cra-kit:cpe-source=table` when the CPE came from the table.
 - Never sent: names, keyword searches, private hosts, commit ids, paths.
+- Transient failures (403, 429, 5xx, network errors) are retried twice with
+  a pause. A component with records but a failed source keeps status
+  `listed` with `lookup_complete: false` (summary `listed_incomplete`).
 - Tests and CI use `tests/data/vuln-cache/` with `--offline`; refresh with
   `tools/regen-vuln-recordings.sh <dir>` (EUVD dumps trimmed, documented).
 - Output carries the NVD notice and OSV licence note (M5 needs attribution).
@@ -207,6 +223,9 @@ originally planned order "OSV, then NVD":
   "Bölüm" for Part.
 - Every Article 13 and 14 paragraph is asked about, except those addressed
   to the Commission (`not_asked`: 13(24), 14(9), 14(10)).
+- cra-kit's own hints (what output can serve as evidence) live in
+  `tool_note`, never in the question text, and are labelled as not from the
+  Regulation.
 - Wording approval: set `approved: true` per question after the user approves
   it, then regenerate `docs/questionnaire-review.md`
   (`python3 tools/questionnaire_review.py`; a test checks it is current).
@@ -223,6 +242,8 @@ originally planned order "OSV, then NVD":
   are stated, never silently dropped; all components and records are listed.
 - Evidence is "referenced by the manufacturer", records are "listed by
   NVD/OSV", never "affected" or "compliant".
+- The vulnerability section states when the data was retrieved (a lookup may
+  run offline on an old cache).
 - Rendering fetches nothing (WeasyPrint `url_fetcher` refuses all but data:).
 - OSV records are credited by id prefix (`report/osv_sources.yaml`, evidence
   in `tests/data/osv-attribution/`); unknown prefixes say "licence not
@@ -264,9 +285,18 @@ euvdservices.enisa.europa.eu; optional `CRA_KIT_NVD_API_KEY`).
 - M1: skeleton, three fixtures, `sbom` for Zephyr, SPDX validation, CI.
 - M2: CMake/FreeRTOS and bare-metal support, full `cra-components.yaml` schema.
 - M3: `vulns` (NVD by CPE, OSV by repo + tag, EUVD enrichment), cache, `--offline`.
-- M4: `assess`: questionnaire schema and ~30 draft questions, each tied to a
+- M4: `assess`: questionnaire (47 questions, draft wording), each tied to a
   source Article/Annex point; the user approves question wording.
-- M5: `report`: tr and en templates, Markdown and PDF (PDF tool to be agreed).
+- M5: `report`: tr and en, Markdown, HTML and PDF (WeasyPrint, optional).
+- M6 (review): hardening found by a critical review and a real FreeRTOS
+  build; user guide; `vulns --dry-run`.
 
-Deferred by the user: triage/VEX file for listed vulnerability records;
-FetchContent support. CPE table (FreeRTOS, lwIP, cJSON) approved.
+Decided: the report's own appendices are "Rapor eki"; one report file per
+language; approval is per question (its items and options included); scope
+answers never skip questions; a declared version wins over a version macro;
+known libraries without an upstream URL keep a generic PURL.
+
+Open: the owner's approval of the question wording (all questions are
+`approved: false`). Deferred by the user: triage/VEX file for listed
+vulnerability records; FetchContent support. CPE table (FreeRTOS, lwIP,
+cJSON) approved.
