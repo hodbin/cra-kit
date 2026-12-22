@@ -127,9 +127,10 @@ the network. Running `west` is optional and never used in tests.
   the type to `github`. A PURL that names the repository the code was
   fetched from is what west derives itself: identity source `derived`. Only
   a PURL naming another repository (module.yml mapping a fork to its
-  upstream) counts as declared (`west-spdx`). Customers run `west spdx --analyze-includes` so that
-  header-only modules (e.g. CMSIS) have files and are listed; output without
-  any header file triggers a warning.
+  upstream) counts as declared (`west-spdx`).
+  Customers run `west spdx --analyze-includes` so that header-only modules
+  (e.g. CMSIS) have files and are listed; output without any header file
+  triggers a warning.
 - Resolved west manifest, used only when there is no build output:
   `west-resolved.yml` in the project directory, or `--west-manifest <file>`
   (produced with `west manifest --resolve`). Every project is then listed
