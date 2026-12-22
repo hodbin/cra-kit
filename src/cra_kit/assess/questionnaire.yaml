@@ -8,7 +8,7 @@
 # official wording.
 format: cra-kit-questionnaire
 schema_version: 0
-version: "0.1-draft"
+version: "0.2-draft"
 
 # The official texts the citations were checked against (docs/reference/).
 sources:
@@ -795,7 +795,7 @@ sections:
             text: {en: "General description (hardware): photographs or illustrations of external features, marking and internal layout.", tr: "Genel tanım (donanım): dış özellikleri, işaretlemeyi ve iç yerleşimi gösteren fotoğraf veya çizimler."}
           - id: 1d
             cite: [{source: cra, ref: "Annex VII, 1(d)", element: anx_VII, quote: "user information and instructions as set out in Annex II"}]
-            text: {en: "General description: user information and instructions (Ek II).", tr: "Genel tanım: kullanıcı bilgi ve talimatları (Ek II)."}
+            text: {en: "General description: user information and instructions (Annex II).", tr: "Genel tanım: kullanıcı bilgi ve talimatları (Ek II)."}
           - id: 2a
             cite: [{source: cra, ref: "Annex VII, 2(a)", element: anx_VII, quote: "a description of the system architecture explaining how software components build on or feed into each other"}]
             text: {en: "Design and development information, including a description of the system architecture.", tr: "Tasarım ve geliştirme bilgileri, sistem mimarisinin açıklaması dahil."}

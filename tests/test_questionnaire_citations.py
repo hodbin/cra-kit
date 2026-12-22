@@ -102,3 +102,11 @@ def test_turkish_text_uses_ek_and_bolum():
         texts += [sub.text["tr"] for sub in question.items + question.options]
     offending = [t for t in texts if re.search(r"\bAnnex\b|\bPart\b", t)]
     assert offending == []
+
+
+def test_english_text_never_uses_the_turkish_terms():
+    texts = [s.title["en"] for s in Q.sections] + [s.note["en"] for s in Q.sections if s.note]
+    for question in Q.questions:
+        texts.append(question.text["en"])
+        texts += [sub.text["en"] for sub in question.items + question.options]
+    assert [t for t in texts if re.search(r"\bEk\b|Bölüm|Sınıf", t)] == []
