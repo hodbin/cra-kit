@@ -170,9 +170,10 @@ class SbomError(CraKitError):
     pass
 
 
-def write_spdx_json(project: Project, path: Path) -> None:
-    """Write the SBOM, or explain which component value would make it invalid SPDX.
-    Values cra-kit detects are well-formed, so a problem comes from cra-components.yaml."""
+def check_valid(project: Project) -> Document:
+    """The SPDX document, or an error naming the component value that would make it
+    invalid. Values cra-kit detects are well-formed, so a problem comes from
+    cra-components.yaml."""
     document = build_document(project)
     problems = validate_full_spdx_document(document)
     if problems:
@@ -185,4 +186,8 @@ def write_spdx_json(project: Project, path: Path) -> None:
             if line not in lines:
                 lines.append(line)
         raise SbomError(t("error_sbom_invalid", details="; ".join(lines)))
-    write_document_to_file(document, str(path), validate=False)
+    return document
+
+
+def write_spdx_json(project: Project, path: Path) -> None:
+    write_document_to_file(check_valid(project), str(path), validate=False)

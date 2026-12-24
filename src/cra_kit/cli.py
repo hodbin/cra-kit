@@ -115,16 +115,26 @@ def sbom(
     output: Annotated[Path | None, typer.Option("--output", "-o")] = None,
     build_dir: Annotated[Path | None, typer.Option("--build-dir")] = None,
     west_manifest: Annotated[Path | None, typer.Option("--west-manifest", dir_okay=False)] = None,
+    sbom_format: Annotated[str, typer.Option("--format", help="spdx, cyclonedx")] = "spdx",
 ) -> None:
     from cra_kit.detect import detect_project
+    from cra_kit.sbom.cyclonedx import write_cyclonedx_json
     from cra_kit.sbom.spdx import write_spdx_json
+
+    if sbom_format not in ("spdx", "cyclonedx"):
+        typer.echo(t("error_sbom_format", name=sbom_format), err=True)
+        raise typer.Exit(code=1)
 
     detected = detect_project(project, build_dir=build_dir, west_manifest=west_manifest)
     for warning in detected.warnings:
         typer.echo(warning, err=True)
     stem = file_stem(detected.product.name, detected.product.version)
-    out = output or Path(f"{stem}.spdx.json")
-    write_spdx_json(detected, out)
+    if sbom_format == "cyclonedx":
+        out = output or Path(f"{stem}.cdx.json")
+        write_cyclonedx_json(detected, out)
+    else:
+        out = output or Path(f"{stem}.spdx.json")
+        write_spdx_json(detected, out)
     typer.echo(t("sbom_written", path=out, count=len(detected.components)))
 
 
