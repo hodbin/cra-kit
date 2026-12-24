@@ -46,6 +46,68 @@ def main(
     pass
 
 
+@app.command(help=t("init_help"))
+@user_errors
+def init(
+    project: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
+    name: Annotated[str | None, typer.Option("--name")] = None,
+    product_version: Annotated[str | None, typer.Option("--product-version")] = None,
+    manufacturer: Annotated[str | None, typer.Option("--manufacturer")] = None,
+) -> None:
+    import json
+
+    from cra_kit.config import CONFIG_FILE
+    from cra_kit.detect import project_type
+    from cra_kit.detect.candidates import find_candidates
+    from cra_kit.detect.manifest import MANIFEST_FILE, load_components
+    from cra_kit.detect.sources import source_components
+
+    kind = project_type(project)
+    typer.echo(t("init_type_" + (kind or "unknown")))
+
+    config = project / CONFIG_FILE
+    if config.is_file():
+        typer.echo(t("init_exists", path=config))
+    else:
+        values = {
+            "name": name or typer.prompt(t("prompt_product_name")).strip(),
+            "version": product_version or typer.prompt(t("prompt_product_version")).strip(),
+            "manufacturer": manufacturer or typer.prompt(t("prompt_manufacturer")).strip(),
+        }
+        lines = ["product:"] + [
+            f"  {k}: {json.dumps(v, ensure_ascii=False)}" for k, v in values.items()
+        ]
+        config.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        typer.echo(t("init_written", path=config))
+
+    detected = source_components(project, None)
+    manifest = project / MANIFEST_FILE
+    if manifest.is_file():
+        typer.echo(t("init_exists", path=manifest))
+        covered = [c.path for c in detected if c.path]
+        covered += [c.path for c in load_components(project) if c.path]
+        missing = find_candidates(project, covered)
+        if missing:
+            typer.echo(t("init_not_covered", paths=", ".join(missing)))
+    else:
+        candidates = find_candidates(project)
+        lines = [t("init_manifest_header").rstrip(), "schema_version: 0"]
+        if detected:
+            lines.append(t("init_manifest_detected"))
+            lines += [f"#   {c.name} {c.version or '?'} ({c.path})" for c in detected]
+        lines.append("components:" if candidates else "components: []")
+        for path in candidates:
+            lines += [
+                f"  - name: {json.dumps(Path(path).name)}",
+                f"    path: {json.dumps(path)}",
+                f"    comment: {json.dumps(t('init_candidate_comment'), ensure_ascii=False)}",
+            ]
+        manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        typer.echo(t("init_manifest_written", path=manifest, count=len(candidates)))
+    if kind:
+        typer.echo(t("init_next_" + kind))
+
+
 @app.command(help=t("sbom_help"))
 @user_errors
 def sbom(

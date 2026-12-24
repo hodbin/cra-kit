@@ -18,6 +18,18 @@ class DetectError(CraKitError):
     pass
 
 
+def project_type(project_dir: Path, build_dir: Path | None = None) -> str | None:
+    from cra_kit.detect import cmake, make, zephyr
+
+    if zephyr.is_zephyr_project(project_dir, build_dir):
+        return "zephyr"
+    if cmake.is_cmake_project(project_dir):
+        return "cmake"
+    if make.is_make_project(project_dir):
+        return "make"
+    return None
+
+
 def detect_project(
     project_dir: Path, build_dir: Path | None = None, west_manifest: Path | None = None
 ) -> Project:
