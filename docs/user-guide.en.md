@@ -31,6 +31,15 @@ product:
   manufacturer: Example Devices Ltd.
 ```
 
+`cra-kit init <project>` writes both files for you: it asks for the product
+details and lists directories that look like third-party code (under
+`third_party`, `vendor`, `Middlewares` and similar) as candidates to confirm,
+complete or delete. It never changes a file that already exists.
+
+```sh
+cra-kit init . --name sample-sensor --product-version 1.0.0 --manufacturer "Example Devices Ltd."
+```
+
 `cra-components.yaml` (optional): third-party code cra-kit cannot detect, and
 corrections to what it detects. Libraries in embedded C are usually copied in as
 source, so this file is often where most components come from.
@@ -94,7 +103,13 @@ configure time (FetchContent) is reported in a warning; declare it in
 known libraries are found; declare everything else in `cra-components.yaml`.
 
 The SBOM is SPDX 2.3 JSON. `tools/validate-spdx.sh product.spdx.json` checks it
-with the official SPDX validator (needs Java).
+with the official SPDX validator (needs Java). For tools that read CycloneDX,
+the same content can be written as CycloneDX 1.6 JSON; the later steps of
+cra-kit read the SPDX file.
+
+```sh
+cra-kit sbom . --format cyclonedx -o product.cdx.json
+```
 
 ## 4. `cra-kit vulns`
 
@@ -116,6 +131,24 @@ Per component you get one of:
 Without an NVD API key the lookup waits six seconds between NVD requests (two
 per component). With a key in `CRA_KIT_NVD_API_KEY` it is ten times faster.
 Answers are cached for 24 hours (`--max-age`).
+
+### Recording your assessment: `cra-kit triage`
+
+A lookup can list dozens of records for one component. `cra-kit triage` keeps
+your decision for each of them in `cra-triage.yaml`:
+
+```sh
+cra-kit triage product.vulns.json --triage cra-triage.yaml    # adds an entry per listed record
+cra-kit triage product.vulns.json --triage cra-triage.yaml --vex product.openvex.json
+```
+
+Edit the file: set `status` to `under_investigation`, `not_affected` (with a
+`justification` or an `impact_statement`), `affected` (with an
+`action_statement`) or `fixed`. Run the command again after a new lookup: new
+records are added as `not_assessed`, your decisions are kept. `--vex` writes the
+decided records as an OpenVEX 0.2.0 document (needs `author` in the file);
+records nobody assessed are not exported. cra-kit records your decisions and
+shows them in the report as your statements; it does not make or check them.
 
 ## 5. What leaves your machine
 
@@ -148,12 +181,13 @@ The scope questions record your statements; cra-kit concludes nothing from them.
 
 ```sh
 cra-kit report --sbom product.spdx.json --vulns product.vulns.json \
-  --assessment answers.assessment.json --pdf -o report/
+  --assessment answers.assessment.json --triage cra-triage.yaml --pdf -o report/
 ```
 
 Writes the report in English and Turkish as Markdown and HTML, and PDF with
 `--pdf`. It lists your statements, the evidence and the gaps per provision, all
-components and all vulnerability records with the date the data was retrieved.
+components and all vulnerability records with the date the data was retrieved,
+and next to each record your triage decision when `--triage` is given.
 It warns when the three inputs do not describe the same product or SBOM.
 
 ## 8. Limits to keep in mind

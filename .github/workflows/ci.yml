@@ -72,6 +72,14 @@ jobs:
             cra-kit vulns "out/$p.spdx.json" --offline --cache-dir tests/data/vuln-cache \
               -o "out/$p.vulns.json"
           done
+      - name: CycloneDX output and triage with OpenVEX export
+        env:
+          SOURCE_DATE_EPOCH: "1767225600"
+        run: |
+          cra-kit sbom tests/fixtures/zephyr-sample --format cyclonedx -o out/zephyr-sample.cdx.json
+          cp tests/data/triage/sample-triage.yaml out/cra-triage.yaml
+          cra-kit triage out/zephyr-sample.vulns.json --triage out/cra-triage.yaml \
+            --vex out/zephyr-sample.openvex.json
       - name: Assessment from the sample answers
         env:
           SOURCE_DATE_EPOCH: "1767225600"
@@ -82,7 +90,8 @@ jobs:
         run: |
           cra-kit assess --answers tests/data/assess/sample-answers.yaml -o out/zephyr-sample.assessment.json
           cra-kit report --sbom out/zephyr-sample.spdx.json --vulns out/zephyr-sample.vulns.json \
-            --assessment out/zephyr-sample.assessment.json --pdf -o out/report
+            --assessment out/zephyr-sample.assessment.json --triage out/cra-triage.yaml \
+            --pdf -o out/report
           tr_text=$(pdftotext out/report/sample-sensor-1.0.0-report.tr.pdf - | tr '\n' ' ')
           en_text=$(pdftotext out/report/sample-sensor-1.0.0-report.en.pdf - | tr '\n' ' ')
           for needle in "Hukuki tavsiye değildir" "Ek I, Bölüm II(1)" "Madde 13(9)" "ğ" "ş" "ı" "ü" "ö" "ç"; do

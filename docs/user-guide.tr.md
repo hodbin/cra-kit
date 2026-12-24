@@ -31,6 +31,15 @@ product:
   manufacturer: Example Devices Ltd.
 ```
 
+`cra-kit init <proje>` iki dosyayı da sizin için yazar: ürün bilgilerini sorar
+ve üçüncü taraf koda benzeyen dizinleri (`third_party`, `vendor`, `Middlewares`
+ve benzerlerinin altındakileri) doğrulanacak, tamamlanacak ya da silinecek
+adaylar olarak listeler. Var olan bir dosyayı hiçbir zaman değiştirmez.
+
+```sh
+cra-kit init . --name sample-sensor --product-version 1.0.0 --manufacturer "Example Devices Ltd."
+```
+
 `cra-components.yaml` (isteğe bağlı): cra-kit'in tespit edemediği üçüncü taraf
 kodlar ve tespit ettiklerine yapılan düzeltmeler. Gömülü C'de kütüphaneler çoğu
 zaman kaynak olarak kopyalanır; bu yüzden bileşenlerin çoğu genellikle bu
@@ -96,7 +105,13 @@ bildirilir; bunu `cra-components.yaml` içinde beyan edin.
 kütüphaneler bulunur; geri kalan her şeyi `cra-components.yaml` içinde beyan edin.
 
 SBOM, SPDX 2.3 JSON biçimindedir. `tools/validate-spdx.sh product.spdx.json`
-komutu onu resmi SPDX doğrulayıcısıyla denetler (Java gerekir).
+komutu onu resmi SPDX doğrulayıcısıyla denetler (Java gerekir). CycloneDX okuyan
+araçlar için aynı içerik CycloneDX 1.6 JSON olarak da yazılabilir; cra-kit'in
+sonraki adımları SPDX dosyasını okur.
+
+```sh
+cra-kit sbom . --format cyclonedx -o product.cdx.json
+```
 
 ## 4. `cra-kit vulns`
 
@@ -118,6 +133,24 @@ Her bileşen için şu durumlardan biri çıkar:
 NVD API anahtarı yoksa tarama NVD istekleri arasında altı saniye bekler (bileşen
 başına iki istek). `CRA_KIT_NVD_API_KEY` değişkeninde bir anahtar varsa on kat
 hızlanır. Yanıtlar 24 saat önbellekte tutulur (`--max-age`).
+
+### Değerlendirmenizi kaydetmek: `cra-kit triage`
+
+Bir tarama tek bir bileşen için onlarca kayıt listeleyebilir. `cra-kit triage`,
+her biri için kararınızı `cra-triage.yaml` dosyasında tutar:
+
+```sh
+cra-kit triage product.vulns.json --triage cra-triage.yaml    # listelenen her kayıt için bir girdi ekler
+cra-kit triage product.vulns.json --triage cra-triage.yaml --vex product.openvex.json
+```
+
+Dosyayı düzenleyin: `status` alanını `under_investigation`, `not_affected`
+(`justification` ya da `impact_statement` ile), `affected` (`action_statement`
+ile) ya da `fixed` yapın. Yeni bir taramadan sonra komutu yeniden çalıştırın:
+yeni kayıtlar `not_assessed` olarak eklenir, kararlarınız korunur. `--vex`,
+karar verilmiş kayıtları OpenVEX 0.2.0 belgesi olarak yazar (dosyada `author`
+gerekir); değerlendirilmemiş kayıtlar dışa aktarılmaz. cra-kit kararlarınızı
+kaydeder ve raporda sizin beyanınız olarak gösterir; karar vermez ve denetlemez.
 
 ## 5. Makinenizden ne çıkar
 
@@ -153,13 +186,14 @@ Kapsam soruları beyanınızı kaydeder; cra-kit bunlardan bir sonuç çıkarmaz
 
 ```sh
 cra-kit report --sbom product.spdx.json --vulns product.vulns.json \
-  --assessment answers.assessment.json --pdf -o report/
+  --assessment answers.assessment.json --triage cra-triage.yaml --pdf -o report/
 ```
 
 Raporu İngilizce ve Türkçe olarak Markdown ve HTML biçiminde, `--pdf` ile ayrıca
 PDF olarak yazar. Beyanlarınızı, hüküm bazında kanıtları ve eksikleri, bütün
 bileşenleri ve bütün güvenlik açığı kayıtlarını, verinin alındığı tarihle
-birlikte listeler. Üç girdi aynı ürünü ya da aynı SBOM'u anlatmıyorsa uyarır.
+birlikte listeler; `--triage` verilirse her kaydın yanında triyaj kararınız da
+yer alır. Üç girdi aynı ürünü ya da aynı SBOM'u anlatmıyorsa uyarır.
 
 ## 8. Akılda tutulacak sınırlar
 

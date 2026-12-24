@@ -8,8 +8,10 @@ Commands (MVP):
 
 | Command | Milestone | What it does |
 |---|---|---|
-| `cra-kit sbom <project>` | M1 (Zephyr), M2 (CMake/FreeRTOS, Makefile) | Builds an SBOM (SPDX 2.3 JSON; CycloneDX later) from a firmware project |
+| `cra-kit init <project>` | M8 | Writes cra-kit.yaml and a cra-components.yaml with third-party candidates |
+| `cra-kit sbom <project>` | M1, M2, M9 | Builds an SBOM (SPDX 2.3 JSON; CycloneDX 1.6 with `--format cyclonedx`) from a firmware project |
 | `cra-kit vulns <sbom>` | M3 | Lists known vulnerability records for SBOM components (NVD by CPE, OSV by repo + tag, EUVD enrichment) |
+| `cra-kit triage <vulns>` | M7 | Keeps the manufacturer's decision per listed record (cra-triage.yaml); OpenVEX export |
 | `cra-kit assess` | M4 | Scope and gap questionnaire defined in YAML (interactive or from file) |
 | `cra-kit report` | M5 | Turns the three outputs into one report, tr and en, Markdown and PDF |
 
@@ -78,6 +80,10 @@ src/cra_kit/
   identity/known.py reviewed table of libraries whose version file cra-kit reads
                     (FreeRTOS-Kernel, lwIP, CMSIS-Core, STM32F4 HAL)
   sbom/spdx.py      internal model -> spdx-tools Document -> JSON
+  sbom/cyclonedx.py internal model -> CycloneDX 1.6 JSON (same input checks)
+  detect/candidates.py  directories that look like third-party code (`init`)
+  triage/file.py    cra-triage.yaml: load, validate, sync with a lookup, apply
+  triage/openvex.py OpenVEX 0.2.0 export of decided records
   vulns/            `cra-kit vulns`
     fetch.py        the only network code: urllib + one-JSON-file-per-request cache,
                     --offline, NVD rate limit; records what would leave the machine
@@ -252,6 +258,25 @@ originally planned order "OSV, then NVD":
 - Turkish report: "Madde", "Ek", "Bölüm" in citations; the report's own
   appendices are "Rapor eki" so they do not collide with the Regulation's Ek.
 
+### Triage and VEX (M7)
+- One decision per (component, record id) in `cra-triage.yaml`. Statuses and
+  justifications are OpenVEX 0.2.0's, plus `not_assessed`. Required fields
+  follow the OpenVEX spec: `not_affected` needs `justification` or
+  `impact_statement`; `affected` needs `action_statement`.
+- `cra-kit triage` adds `not_assessed` entries for new records and never
+  drops a decision; decisions for records no longer listed are kept and
+  reported. `info` (summary, CVSS, URL) is written for the reader only.
+- cra-kit never makes or checks a decision. Report wording: "stated by the
+  manufacturer: ...". `not_assessed` is never exported to OpenVEX
+  (exporting it as `under_investigation` would be a statement nobody made).
+- Official schemas for output checks are in `tests/data/schemas/` (OpenVEX,
+  CycloneDX 1.6); `jsonschema` is a dev dependency only.
+
+### init (M8) and CycloneDX (M9)
+- `init` guesses nothing about a candidate (no version, no origin) and never
+  changes an existing file.
+- CycloneDX is an export; `vulns` and `report` read the SPDX file.
+
 ### Determinism
 `SOURCE_DATE_EPOCH` sets the SPDX `created` time. `documentNamespace` is
 derived from product name, version and a hash of the inputs, not a random UUID.
@@ -291,6 +316,7 @@ euvdservices.enisa.europa.eu; optional `CRA_KIT_NVD_API_KEY`).
 - M5: `report`: tr and en, Markdown, HTML and PDF (WeasyPrint, optional).
 - M6 (review): hardening found by a critical review and a real FreeRTOS
   build; user guide; `vulns --dry-run`.
+- M7: `triage` and OpenVEX export. M8: `init`. M9: CycloneDX 1.6 output.
 
 Decided: the report's own appendices are "Rapor eki"; one report file per
 language; approval is per question (its items and options included); scope
@@ -298,6 +324,5 @@ answers never skip questions; a declared version wins over a version macro;
 known libraries without an upstream URL keep a generic PURL.
 
 Open: the owner's approval of the question wording (all questions are
-`approved: false`). Deferred by the user: triage/VEX file for listed
-vulnerability records; FetchContent support. CPE table (FreeRTOS, lwIP,
-cJSON) approved.
+`approved: false`). Deferred by the user: FetchContent support. CPE table
+(FreeRTOS, lwIP, cJSON) approved.
