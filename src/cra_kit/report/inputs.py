@@ -29,11 +29,13 @@ class Inputs:
     sbom: InputFile | None = None
     vulns: InputFile | None = None
     assessment: InputFile | None = None
+    triage: object | None = None  # cra_kit.triage.file.Triage
+    triage_file: InputFile | None = None
     warnings: list[tuple[str, dict]] = field(default_factory=list)  # (i18n key, params)
 
     @property
     def files(self) -> list[InputFile]:
-        return [f for f in (self.sbom, self.vulns, self.assessment) if f]
+        return [f for f in (self.sbom, self.vulns, self.assessment, self.triage_file) if f]
 
 
 def _load(kind: str, path: Path | None, expected_format: str | None) -> InputFile | None:
@@ -61,7 +63,16 @@ def sbom_product(sbom: dict) -> dict | None:
     return {"name": root.get("name"), "version": root.get("versionInfo")} if root else None
 
 
-def load_inputs(sbom: Path | None, vulns: Path | None, assessment: Path | None) -> Inputs:
+def load_vulns(path: Path) -> dict:
+    return _load("vulns", path, "cra-kit-vulns").data
+
+
+def load_inputs(
+    sbom: Path | None,
+    vulns: Path | None,
+    assessment: Path | None,
+    triage: Path | None = None,
+) -> Inputs:
     if not (sbom or vulns or assessment):
         raise ReportInputError(t("error_report_no_input"))
     inputs = Inputs(
@@ -69,6 +80,14 @@ def load_inputs(sbom: Path | None, vulns: Path | None, assessment: Path | None) 
         vulns=_load("vulns", vulns, "cra-kit-vulns"),
         assessment=_load("assessment", assessment, "cra-kit-assessment"),
     )
+    if triage is not None:
+        from cra_kit.triage import file as triage_file
+
+        if inputs.vulns is None:
+            raise ReportInputError(t("error_triage_needs_vulns"))
+        inputs.triage = triage_file.load(triage)
+        raw = triage.read_bytes()
+        inputs.triage_file = InputFile("triage", triage, hashlib.sha256(raw).hexdigest(), {})
     # The lookup must have been run on this very SBOM.
     if inputs.sbom and inputs.vulns:
         recorded = inputs.vulns.data.get("sbom", {}).get("sha256")
@@ -81,6 +100,8 @@ def load_inputs(sbom: Path | None, vulns: Path | None, assessment: Path | None) 
         products["vulns"] = inputs.vulns.data.get("sbom", {}).get("product")
     if inputs.assessment:
         products["assessment"] = inputs.assessment.data.get("product")
+    if inputs.triage is not None:
+        products["triage"] = inputs.triage.product
     named = {
         k: (str(v.get("name")), str(v.get("version")))
         for k, v in products.items()

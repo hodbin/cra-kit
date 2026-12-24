@@ -82,15 +82,22 @@
 {% for c in vulns.components %}<tr><td>{{ c.name }}</td><td class="mono">{{ c.version }}</td><td>{{ c.status }}</td><td>{{ c.sources }}</td><td>{{ c.reasons }}</td></tr>{% endfor %}
 </table>
 <p>{{ L.r_records_in_appendix }}</p>
+<p>{% if triage %}{{ triage.summary }}{% else %}{{ L.r_no_triage }}{% endif %}</p>
 {% if euvd_note %}<p>{{ euvd_note }}</p>{% endif %}
 {% else %}<p>{{ L.r_no_vulns }}</p>{% endif %}
 
 <h2>{{ L.r_appendix }} A. {{ L.r_records }}</h2>
 <p>{{ L.r_cited }}: {{ vulns_cite.refs }}. {{ L.r_records_intro }}</p>
 {% if vulns %}
-<table><tr><th>{{ L.r_component }}</th><th>ID</th><th>{{ L.r_published }}</th><th>CVSS</th><th>{{ L.r_listed_by }}</th><th>EUVD</th><th>KEV</th></tr>
-{% for r in vulns.records %}<tr><td>{{ r.component }}</td><td><a href="{{ r.url }}">{{ r.id }}</a></td><td>{{ r.published }}</td><td>{{ r.cvss }}</td><td>{{ r.sources }}</td><td>{{ r.euvd }}</td><td>{{ r.kev }}</td></tr>{% endfor %}
+<table><tr><th>{{ L.r_component }}</th><th>ID</th><th>{{ L.r_published }}</th><th>CVSS</th><th>{{ L.r_listed_by }}</th><th>EUVD</th><th>KEV</th>{% if triage %}<th>{{ L.r_triage_assessment }}</th><th>{{ L.r_triage_words }}</th>{% endif %}</tr>
+{% for r in vulns.records %}<tr><td>{{ r.component }}</td><td><a href="{{ r.url }}">{{ r.id }}</a></td><td>{{ r.published }}</td><td>{{ r.cvss }}</td><td>{{ r.sources }}</td><td>{{ r.euvd }}</td><td>{{ r.kev }}</td>{% if triage %}<td>{{ r.assessment }}</td><td>{{ r.words | lines }}</td>{% endif %}</tr>{% endfor %}
 </table>
+{% if triage and triage.stale %}
+<p>{{ L.r_triage_stale }}</p>
+<table><tr><th>{{ L.r_component }}</th><th>ID</th><th>{{ L.r_triage_assessment }}</th><th>{{ L.r_triage_words }}</th></tr>
+{% for d in triage.stale %}<tr><td>{{ d.component }}</td><td>{{ d.id }}</td><td>{{ d.assessment }}</td><td>{{ d.words | lines }}</td></tr>{% endfor %}
+</table>
+{% endif %}
 {% else %}<p>{{ L.r_no_vulns }}</p>{% endif %}
 
 <h2>{{ L.r_appendix }} B. {{ L.r_not_asked }}</h2>

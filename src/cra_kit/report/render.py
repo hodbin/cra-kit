@@ -162,7 +162,25 @@ def euvd_status(vulns: dict) -> str | None:
     return None if result.get("status") == "ok" else result.get("status")
 
 
-def _vuln_rows(vulns: dict, lang: str) -> tuple[list, list, list]:
+def _decision_cells(decision: dict | None, lang: str) -> tuple[str, str]:
+    """(assessment label, the manufacturer's own words) for one record."""
+    if decision is None or decision["status"] == "not_assessed":
+        return t("r_triage_not_assessed", lang=lang), ""
+    label = t("r_triage_stated", lang=lang, status=t(f"r_vex_{decision['status']}", lang=lang))
+    if decision.get("justification"):
+        label += f" ({t('r_vexj_' + decision['justification'], lang=lang)})"
+    words = [
+        decision.get(k)
+        for k in ("impact_statement", "action_statement", "status_notes")
+        if decision.get(k)
+    ]
+    who = " ".join(str(x) for x in (decision.get("decided_by"), decision.get("decided_on")) if x)
+    if who:
+        words.append(f"[{who}]")
+    return label, " ".join(words)
+
+
+def _vuln_rows(vulns: dict, lang: str, applied=None) -> tuple[list, list, list]:
     """(per-component rows, record rows, OSV attributions)."""
     components, records, credits = [], [], {}
     unchecked = t("r_not_checked", lang=lang) if euvd_status(vulns) else None
@@ -194,8 +212,12 @@ def _vuln_rows(vulns: dict, lang: str) -> tuple[list, list, list]:
         )
         for f in c["findings"]:
             kev = f.get("kev")
+            decision = applied.decision(c["name"], f["id"]) if applied else None
+            assessment, words = _decision_cells(decision, lang)
             records.append(
                 {
+                    "assessment": assessment,
+                    "words": words,
                     "component": c["name"],
                     "id": f["id"],
                     "published": (f.get("published") or "")[:10],
@@ -278,7 +300,28 @@ def build_context(inputs: Inputs, lang: str) -> dict:
         ctx["quotes"] = []
     ctx["components"] = sbom_components(inputs.sbom.data) if inputs.sbom else None
     if inputs.vulns:
-        comps, records, credits = _vuln_rows(inputs.vulns.data, lang)
+        applied = None
+        ctx["triage"] = None
+        if inputs.triage is not None:
+            from cra_kit.triage import file as triage_file
+
+            applied = triage_file.apply(inputs.vulns.data, inputs.triage)
+            stale = []
+            for d in applied.stale:
+                label, words = _decision_cells(d, lang)
+                stale.append(
+                    {
+                        "component": d["component"],
+                        "id": d["id"],
+                        "assessment": label,
+                        "words": words,
+                    }
+                )
+            ctx["triage"] = {
+                "summary": t("r_triage_summary", lang=lang, **applied.counts),
+                "stale": stale,
+            }
+        comps, records, credits = _vuln_rows(inputs.vulns.data, lang, applied)
         ctx["vulns"] = {
             "summary": inputs.vulns.data["summary"],
             "components": comps,
@@ -287,6 +330,7 @@ def build_context(inputs: Inputs, lang: str) -> dict:
         }
     else:
         ctx["vulns"] = None
+        ctx["triage"] = None
 
     banners = [
         {"heading": t("r_notice_heading", lang=lang), "text": t("r_notice_legal", lang=lang)}
@@ -309,7 +353,9 @@ def build_context(inputs: Inputs, lang: str) -> dict:
     ctx["banners"] = banners
     present = {f.kind for f in inputs.files}
     ctx["missing"] = [
-        t(f"r_kind_{k}", lang=lang) for k in ("sbom", "vulns", "assessment") if k not in present
+        t(f"r_kind_{k}", lang=lang)
+        for k in ("sbom", "vulns", "assessment", "triage")
+        if k not in present
     ]
     ctx["states"] = [
         (k, _state(k, lang))

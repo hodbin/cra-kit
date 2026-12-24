@@ -110,6 +110,9 @@
 {% endfor %}
 
 {{ L.r_records_in_appendix }}
+
+{% if triage %}{{ triage.summary }}{% else %}{{ L.r_no_triage }}{% endif %}
+
 {% if euvd_note %}
 
 {{ euvd_note }}
@@ -123,11 +126,24 @@
 {{ L.r_cited }}: {{ vulns_cite.refs }}. {{ L.r_records_intro }}
 
 {% if vulns %}
-| {{ L.r_component }} | ID | {{ L.r_published }} | CVSS | {{ L.r_listed_by }} | EUVD | KEV |
-|---|---|---|---|---|---|---|
+| {{ L.r_component }} | ID | {{ L.r_published }} | CVSS | {{ L.r_listed_by }} | EUVD | KEV |{% if triage %} {{ L.r_triage_assessment }} | {{ L.r_triage_words }} |{% endif %}
+
+|---|---|---|---|---|---|---|{% if triage %}---|---|{% endif %}
+
 {% for r in vulns.records %}
-| {{ r.component | cell }} | [{{ r.id }}]({{ r.url }}) | {{ r.published }} | {{ r.cvss | cell }} | {{ r.sources }} | {{ r.euvd }} | {{ r.kev }} |
+| {{ r.component | cell }} | [{{ r.id }}]({{ r.url }}) | {{ r.published }} | {{ r.cvss | cell }} | {{ r.sources }} | {{ r.euvd }} | {{ r.kev }} |{% if triage %} {{ r.assessment }} | {{ r.words | cell }} |{% endif %}
+
 {% endfor %}
+{% if triage and triage.stale %}
+
+{{ L.r_triage_stale }}
+
+| {{ L.r_component }} | ID | {{ L.r_triage_assessment }} | {{ L.r_triage_words }} |
+|---|---|---|---|
+{% for d in triage.stale %}
+| {{ d.component | cell }} | {{ d.id | cell }} | {{ d.assessment }} | {{ d.words | cell }} |
+{% endfor %}
+{% endif %}
 {% else %}
 {{ L.r_no_vulns }}
 {% endif %}

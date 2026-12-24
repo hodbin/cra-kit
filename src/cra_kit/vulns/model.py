@@ -136,6 +136,7 @@ class ComponentResult:
         t = self.target
         return {
             "name": t.name,
+            "spdx_id": t.spdx_id,
             "version": t.version,
             "purl": t.purl,
             "cpe": t.cpe,

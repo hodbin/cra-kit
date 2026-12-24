@@ -194,6 +194,36 @@ def assess(
     typer.echo(report["notice"][current_language()])
 
 
+@app.command(help=t("triage_help"))
+@user_errors
+def triage(
+    vulns: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    triage_path: Annotated[Path, typer.Option("--triage", "-t")] = Path("cra-triage.yaml"),
+    sync: Annotated[bool, typer.Option("--sync/--no-sync", help=t("triage_sync_help"))] = True,
+    vex: Annotated[Path | None, typer.Option("--vex", help=t("triage_vex_help"))] = None,
+) -> None:
+    import json
+
+    from cra_kit.report.inputs import load_vulns
+    from cra_kit.triage import file as triage_file
+    from cra_kit.triage.openvex import to_openvex
+
+    lookup = load_vulns(vulns)
+    current = triage_file.load(triage_path) if triage_path.is_file() else triage_file.Triage()
+    if sync:
+        current = triage_file.sync(lookup, current)
+        triage_file.save(triage_path, current)
+    applied = triage_file.apply(lookup, current)
+    typer.echo(t("triage_summary", path=triage_path, **applied.counts))
+    if applied.stale:
+        typer.echo(t("triage_stale", count=len(applied.stale)))
+    if vex:
+        document = to_openvex(lookup, current)
+        vex.write_text(json.dumps(document, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        typer.echo(t("triage_vex_written", path=vex, count=len(document["statements"])))
+    typer.echo(t("triage_notice"))
+
+
 @app.command(help=t("report_help"))
 @user_errors
 def report(
@@ -201,6 +231,9 @@ def report(
     vulns: Annotated[Path | None, typer.Option("--vulns", exists=True, dir_okay=False)] = None,
     assessment: Annotated[
         Path | None, typer.Option("--assessment", exists=True, dir_okay=False)
+    ] = None,
+    triage_path: Annotated[
+        Path | None, typer.Option("--triage", exists=True, dir_okay=False)
     ] = None,
     output_dir: Annotated[Path, typer.Option("--output-dir", "-o")] = Path("."),
     pdf: Annotated[bool, typer.Option("--pdf")] = False,
@@ -214,7 +247,7 @@ def report(
         except ImportError as exc:
             typer.echo(t("error_pdf_missing"), err=True)
             raise typer.Exit(code=1) from exc
-    inputs = load_inputs(sbom, vulns, assessment)
+    inputs = load_inputs(sbom, vulns, assessment, triage_path)
     for key, params in inputs.warnings:
         typer.echo(t(key, **params), err=True)
     product = product_of(inputs)

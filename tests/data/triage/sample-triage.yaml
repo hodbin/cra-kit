@@ -1,0 +1,25 @@
+# Hand-written sample decisions for the zephyr-sample lookup (tests and CI).
+# Nothing here describes a real product or a real assessment.
+format: cra-kit-triage
+author: Example Devices Ltd.
+product: {name: sample-sensor, version: "1.0.0"}
+decisions:
+  - id: CVE-2025-66442
+    component: mbedtls
+    status: not_affected
+    justification: vulnerable_code_not_present
+    impact_statement: "Only SHA-256 is built; the RSA and CBC code named in the record is not compiled."
+    decided_by: A. Engineer
+    decided_on: "2026-12-20"
+  - id: CVE-2025-57052
+    component: cJSON
+    status: affected
+    action_statement: "Update cJSON to the fixed release in firmware 1.0.1."
+    decided_on: "2026-12-20"
+  - id: CVE-2025-10456
+    component: zephyr
+    status: under_investigation
+  - id: CVE-1999-0001
+    component: zephyr
+    status: fixed
+    status_notes: "No longer listed by the sources."
